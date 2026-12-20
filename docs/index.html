@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <title>チームみらいのプロダクトの AI を Sarashina に差し替えて、海外の低価格モデルと比べてみた</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="author" content="Ina299">
+<meta name="author" content="稲原宗能">
+<meta name="twitter:creator" content="@InaharaM_mirai">
 <meta name="description" content="「予算100億円以上」は成功。「さらに予算100億円以上」で府省の指定が消えた。政府予算ビュー、AI あんの、MIRAI G Bot の公開コードを使い、4 つの AI 機能で延べ 2,335 件を評価しました。">
 <link rel="canonical" href="https://ina299.github.io/sarashina/">
 <meta property="og:type" content="article">
@@ -12,10 +13,10 @@
 <meta property="og:url" content="https://ina299.github.io/sarashina/">
 <meta property="og:title" content="チームみらいのプロダクトの AI を Sarashina に差し替えて、海外の低価格モデルと比べてみた">
 <meta property="og:description" content="「予算100億円以上」は成功。「さらに予算100億円以上」で府省の指定が消えた。政府予算ビュー、AI あんの、MIRAI G Bot の公開コードを使い、4 つの AI 機能で延べ 2,335 件を評価しました。">
-<meta property="og:image" content="https://ina299.github.io/sarashina/og.png">
+<meta property="og:image" content="https://ina299.github.io/sarashina/og.png?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="チームみらいのプロダクトの AI を Sarashina に差し替えて、海外の低価格モデルと比べてみた。3 プロダクト、4 機能、延べ 2,335 件の評価。">
+<meta property="og:image:alt" content="稲原宗能「チームみらいのプロダクトの AI を Sarashina に差し替えて、海外の低価格モデルと比べてみた」。3 プロダクト、4 機能、延べ 2,335 件の評価。">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -265,8 +266,11 @@ h4 { font-size: 16px; margin: 28px 0 12px; }
   <p class="lede">政府予算ビューで Sarashina に「予算100億円以上の事業に絞って」と頼むと、3 回とも正しい事業に絞り込めました。</p>
   <p class="lede">ところが、経済産業省の事業を表示した状態で「さらに予算100億円以上に絞って」と頼むと、3 回とも経済産業省の指定が消えました。</p>
   <p class="scope">政府予算ビュー、AI あんの、MIRAI G Bot の公開コードを使い、4 つの AI 機能で延べ 2,335 件を評価しました。</p>
-  <p class="byline"><span>個人検証・執筆　<a rel="author" href="https://github.com/Ina299">Ina299</a></span><a href="https://github.com/Ina299/sarashina">評価コードと結果を見る（GitHub）</a></p>
+  <p class="byline"><span>個人検証・執筆　<a rel="author" href="https://x.com/InaharaM_mirai">稲原宗能</a></span><a href="https://github.com/Ina299/sarashina">評価コードと結果を見る（GitHub）</a></p>
 </header>
+
+<p>チームみらいでエンジニアをしている稲原です。今回は、SB Intuitions で国産 LLM を開発している福地さんに誘われて、この記事を書くことになりました。</p>
+<p>福地さんとは『<a href="https://www.ohmsha.co.jp/book/9784274233616.html">LLMとハルシネーション 基礎と対策</a>』を一緒に書いた仲です。こう書くと「身内じゃないか」と言われそうですが、そこは忖度なく、フラットに評価しました。ぜひご一読ください。</p>
 
 <section class="tldr" aria-labelledby="tldr">
   <h2 id="tldr">4 つの機能で分かったこと</h2>
@@ -296,7 +300,7 @@ h4 { font-size: 16px; margin: 28px 0 12px; }
   </ul>
 </section>
 
-<h2 id="intro"><span class="en">Introduction</span>はじめに</h2>
+<h2 id="intro"><span class="en">Introduction</span>今回取り上げた 3 つのプロダクト</h2>
 <p>チームみらいと<a href="https://team-mir.ai/about/">前身のチーム安野</a>が公開してきたプロダクトから、AI の使い方が異なる 3 つを選びました。</p>
 <ul>
   <li><a href="https://rs-vis.team-mir.ai/">政府予算ビュー</a>は国の行政事業レビューのデータを可視化するサイトです。各事業を採点する「AI 政策評価」と、自然文で絞り込みや質問ができる「AI ナビ」があります。</li>
@@ -731,8 +735,10 @@ mini は試行の 52% で、ツールの呼び出しを <code>tool_calls</code> 
 </ul>
 
 <h2 id="summary"><span class="en">Summary</span>まとめ</h2>
-<p>今回の設定で thinking が比較モデルに近い結果を出したのは、支出先の特定可能性の判定や AI ナビの単独の絞り込みでした。AI あんのでも、検索と選択を Sarashina に替えたときの回答の平均点はほぼ変わりませんでした。</p>
-<p>一方、G Bot が検索せずに行政の質問に答えたときは、採点に疑問が残る 4 問を除いても、モデル間で誤り率に差が残りました。</p>
+<p>実際に試してみて、「ここなら Sarashina に置き換えられそうだな」と思うところがいくつかありました。たとえば AI あんのでは、回答を作るモデルはそのままに、資料の検索と選択だけを Sarashina に替えても、回答の平均点はほとんど変わりませんでした。</p>
+<p>支出先の特定可能性の判定や、AI ナビで一度に条件を指定する絞り込みでも、thinking は比較した 2 モデルに近い結果を出しました。</p>
+<p>一方、G Bot で Web 検索を使わずに行政の質問に答えてもらうと、thinking が古い制度を今も有効なものとして案内した例がありました。<a href="#gbot-22">採点に疑問が残る 4 問を除いても</a>、モデル間で誤り率に差が残りました。</p>
+<p>行政手続きの案内には、直近の制度改正も含めて幅広い背景知識が必要です。個人的には、こうした質問を Web 検索なしで Sarashina に任せるのは、現状ではまだ厳しそうだと感じました。</p>
 <p>冒頭の AI ナビに戻ると、thinking の絞り込み全体の合格率は 86% です。この数字だけでは、府省を絞ってから金額を指定する人がどこでつまずくのか分かりません。画面の条件を引き継ぐ 2 問では、6 回とも府省の指定が消えました。</p>
 <p>モデルを置き換える前に、<strong>利用者がどんな状態から何を頼むか</strong>に分けて試すのが役立ちそうです。</p>
 <p>次は引き継ぐ条件と変更する条件を分けて指示したり、行政の質問で検索する場面を指定したりして、結果がどう変わるか試したいと思います。<code>reasoning_effort</code> を medium / high に上げたときの効果も調べたいところです。</p>
