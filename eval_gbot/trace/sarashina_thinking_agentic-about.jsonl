@@ -1,0 +1,12 @@
+{"question": "あなたは誰ですか？", "mode": "agentic", "model": "sarashina3.2-mini-thinking", "queries": [], "n_docs": 0, "docs_urls": [], "api_sec": 0.7969999999986612, "total_sec": 0.7971713542938232}
+{"question": "あなたは誰ですか？", "mode": "agentic", "model": "sarashina3.2-mini-thinking", "queries": [], "n_docs": 0, "docs_urls": [], "api_sec": 1.0159999999959837, "total_sec": 3.24141001701355}
+{"question": "Gボットについて教えてください。", "mode": "agentic", "model": "sarashina3.2-mini-thinking", "queries": [], "n_docs": 0, "docs_urls": [], "api_sec": 0.9219999999986612, "total_sec": 5.370221138000488}
+{"question": "Gボットについて教えてください。", "mode": "agentic", "model": "sarashina3.2-mini-thinking", "queries": [], "n_docs": 0, "docs_urls": [], "api_sec": 1.0780000000013388, "total_sec": 7.7443742752075195}
+{"question": "ガボットって何？", "mode": "agentic", "model": "sarashina3.2-mini-thinking", "queries": [], "n_docs": 0, "docs_urls": [], "api_sec": 2.2030000000013388, "total_sec": 7.972681045532227}
+{"question": "ガボットって何？", "mode": "agentic", "model": "sarashina3.2-mini-thinking", "queries": [], "n_docs": 0, "docs_urls": [], "api_sec": 1.875, "total_sec": 6.4114460945129395}
+{"question": "このチャットボットは無料ですか？", "mode": "agentic", "model": "sarashina3.2-mini-thinking", "queries": [], "n_docs": 0, "docs_urls": [], "api_sec": 0.43699999999807915, "total_sec": 4.763734817504883}
+{"question": "このチャットボットは無料ですか？", "mode": "agentic", "model": "sarashina3.2-mini-thinking", "queries": [], "n_docs": 0, "docs_urls": [], "api_sec": 0.5629999999946449, "total_sec": 3.927266836166382}
+{"question": "何ができるの？", "mode": "agentic", "model": "sarashina3.2-mini-thinking", "queries": [], "n_docs": 0, "docs_urls": [], "api_sec": 1.1869999999980791, "total_sec": 5.7302000522613525}
+{"question": "何ができるの？", "mode": "agentic", "model": "sarashina3.2-mini-thinking", "queries": [], "n_docs": 0, "docs_urls": [], "api_sec": 1.110000000000582, "total_sec": 5.212815761566162}
+{"question": "このボットを運営しているのはどこですか？", "mode": "agentic", "model": "sarashina3.2-mini-thinking", "queries": [], "n_docs": 0, "docs_urls": [], "api_sec": 0.6089999999967404, "total_sec": 4.168419599533081}
+{"question": "このボットを運営しているのはどこですか？", "mode": "agentic", "model": "sarashina3.2-mini-thinking", "queries": [], "n_docs": 0, "docs_urls": [], "api_sec": 0.8440000000045984, "total_sec": 5.057291030883789}

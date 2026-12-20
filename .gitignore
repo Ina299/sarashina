@@ -1,0 +1,14 @@
+.env
+refs/
+results/calls.jsonl
+__pycache__/
+node_modules/
+results/anno/index_*.npy
+results/quality/log-*.txt
+article/outline.md
+eval_gbot/.prod_done
+
+eval_gbot/search_cache.jsonl
+*.log
+results/**/log-*.txt
+.venv/

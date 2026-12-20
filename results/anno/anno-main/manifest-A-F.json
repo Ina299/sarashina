@@ -1,0 +1,66 @@
+{
+  "run_id": "anno-main",
+  "started_at": "2026-12-01T01:20:52",
+  "configs": {
+    "A_gemini": [
+      "gemini",
+      "google/gemini-2.5-pro",
+      "google/gemini-2.5-pro"
+    ],
+    "B_sarashina": [
+      "sarashina",
+      "sarashina3.2-mini-thinking",
+      "sarashina3.2-mini-thinking"
+    ],
+    "C_sarashina_rerank": [
+      "sarashina",
+      "rerank",
+      "sarashina3.2-mini-thinking"
+    ],
+    "D_gen_only": [
+      "gemini",
+      "google/gemini-2.5-pro",
+      "sarashina3.2-mini-thinking"
+    ],
+    "E_retrieval_only": [
+      "sarashina",
+      "rerank",
+      "google/gemini-2.5-pro"
+    ],
+    "F_sarashina_mini": [
+      "sarashina",
+      "rerank",
+      "sarashina3-mini"
+    ]
+  },
+  "reps": 3,
+  "questions": [
+    "Q01",
+    "Q02",
+    "Q03",
+    "Q04",
+    "Q05",
+    "Q06",
+    "Q07",
+    "Q08",
+    "Q09",
+    "Q10",
+    "Q11",
+    "Q12",
+    "Q13",
+    "Q14",
+    "Q15",
+    "Q16",
+    "Q17",
+    "Q18",
+    "Q19",
+    "Q20",
+    "Q21",
+    "Q22",
+    "Q23"
+  ],
+  "judge": "openai/gpt-6.2-astra",
+  "gemini_llm": "google/gemini-2.5-pro",
+  "gemini_emb": "google/gemini-embedding-001",
+  "notes": "BM25 は本家の挙動（文字単位）に合わせた。Sarashina embedding は非正規化のためコサイン類似度、Gemini は正規化済みで L2 と同順位"
+}

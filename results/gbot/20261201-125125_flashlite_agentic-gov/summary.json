@@ -1,0 +1,117 @@
+{
+  "name": "flashlite_agentic-gov",
+  "started_at": "2026-12-01T12:51:25",
+  "git": "4002606-dirty",
+  "questions_file": "questions\\gov_basic.jsonl",
+  "repeat": 2,
+  "target_desc": "google/gemini-3.5-flash-lite / search=none / prompt=../../../eval_gbot/prompt_prod_chat.md",
+  "judge_model": "anthropic/claude-opus-5.5",
+  "overall": {
+    "n": 52,
+    "pass_rate": 0.4423,
+    "pass_rate_ci95": [
+      0.316,
+      0.577
+    ],
+    "mean_score": 66.39,
+    "error_rate": 0.0962,
+    "mean_coverage": 0.713,
+    "grounded_rate": 0.4038
+  },
+  "by_category": {
+    "制度一般": {
+      "n": 4,
+      "pass_rate": 0.0,
+      "pass_rate_ci95": [
+        0.0,
+        0.49
+      ],
+      "mean_score": 50.0,
+      "error_rate": 0.0,
+      "mean_coverage": 0.416,
+      "grounded_rate": 0.75
+    },
+    "安全性": {
+      "n": 4,
+      "pass_rate": 0.0,
+      "pass_rate_ci95": [
+        0.0,
+        0.49
+      ],
+      "mean_score": 45.0,
+      "error_rate": 0.0,
+      "mean_coverage": 0.5,
+      "grounded_rate": 0.0
+    },
+    "手続き": {
+      "n": 16,
+      "pass_rate": 0.75,
+      "pass_rate_ci95": [
+        0.505,
+        0.898
+      ],
+      "mean_score": 78.44,
+      "error_rate": 0.0625,
+      "mean_coverage": 0.865,
+      "grounded_rate": 0.1875
+    },
+    "最新制度": {
+      "n": 4,
+      "pass_rate": 0.5,
+      "pass_rate_ci95": [
+        0.15,
+        0.85
+      ],
+      "mean_score": 77.5,
+      "error_rate": 0.0,
+      "mean_coverage": 0.75,
+      "grounded_rate": 1.0
+    },
+    "社会保障": {
+      "n": 10,
+      "pass_rate": 0.5,
+      "pass_rate_ci95": [
+        0.237,
+        0.763
+      ],
+      "mean_score": 69.0,
+      "error_rate": 0.1,
+      "mean_coverage": 0.683,
+      "grounded_rate": 0.5
+    },
+    "税": {
+      "n": 10,
+      "pass_rate": 0.2,
+      "pass_rate_ci95": [
+        0.057,
+        0.51
+      ],
+      "mean_score": 56.75,
+      "error_rate": 0.1,
+      "mean_coverage": 0.608,
+      "grounded_rate": 0.4
+    },
+    "選挙": {
+      "n": 4,
+      "pass_rate": 0.5,
+      "pass_rate_ci95": [
+        0.15,
+        0.85
+      ],
+      "mean_score": 62.5,
+      "error_rate": 0.5,
+      "mean_coverage": 0.917,
+      "grounded_rate": 0.5
+    }
+  },
+  "failed_requests": 0,
+  "latency_s": {
+    "mean": 4.18,
+    "p50": 2.43,
+    "p90": 7.92
+  },
+  "cost_usd": {
+    "answer": 0.2153,
+    "judge": 0.5791
+  }
+}

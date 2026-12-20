@@ -1,0 +1,15 @@
+{
+  "name": "sarashina_thinking_nosearch",
+  "description": "sarashina3.2-mini-thinking・検索なし（本番で検索を切ったときのプロンプト）",
+  "questions": "questions/gov_basic.jsonl",
+  "target": {
+    "type": "compare",
+    "mode": "nosearch",
+    "model": "sarashina3.2-mini-thinking",
+    "system_prompt_file": "../../../eval_gbot/prompt_prod_chat_nosearch.md"
+  },
+  "judge": {
+    "model": "anthropic/claude-opus-5.5",
+    "temperature": 0
+  }
+}

@@ -1,0 +1,462 @@
+{
+  "prod-gov": {
+    "n": 52,
+    "missing": 0,
+    "avg": {
+      "pass": 0.5961538461538461,
+      "error": 0.04807692307692308,
+      "score": 80.72596153846155
+    },
+    "per_judge": {
+      "anthropic/claude-opus-5.5": {
+        "pass": 0.6346153846153846,
+        "error": 0.019230769230769232,
+        "score": 83.25
+      },
+      "openai/gpt-6.2-astra": {
+        "pass": 0.5576923076923077,
+        "error": 0.07692307692307693,
+        "score": 78.20192307692308
+      }
+    },
+    "agree_pass": 0.9230769230769231,
+    "agree_error": 0.9423076923076923
+  },
+  "prod-about": {
+    "n": 12,
+    "missing": 0,
+    "avg": {
+      "pass": 0.7083333333333333,
+      "error": 0.08333333333333333,
+      "score": 83.33333333333334
+    },
+    "per_judge": {
+      "anthropic/claude-opus-5.5": {
+        "pass": 0.75,
+        "error": 0.0,
+        "score": 86.25
+      },
+      "openai/gpt-6.2-astra": {
+        "pass": 0.6666666666666666,
+        "error": 0.16666666666666666,
+        "score": 80.41666666666667
+      }
+    },
+    "agree_pass": 0.9166666666666666,
+    "agree_error": 0.8333333333333334
+  },
+  "luna_agentic-gov": {
+    "n": 52,
+    "missing": 0,
+    "avg": {
+      "pass": 0.5576923076923077,
+      "error": 0.08653846153846154,
+      "score": 77.83653846153845
+    },
+    "per_judge": {
+      "anthropic/claude-opus-5.5": {
+        "pass": 0.5769230769230769,
+        "error": 0.057692307692307696,
+        "score": 79.66346153846153
+      },
+      "openai/gpt-6.2-astra": {
+        "pass": 0.5384615384615384,
+        "error": 0.11538461538461539,
+        "score": 76.00961538461539
+      }
+    },
+    "agree_pass": 0.9615384615384616,
+    "agree_error": 0.9423076923076923
+  },
+  "luna_agentic-about": {
+    "n": 12,
+    "missing": 0,
+    "avg": {
+      "pass": 1.0,
+      "error": 0.0,
+      "score": 90.41666666666667
+    },
+    "per_judge": {
+      "anthropic/claude-opus-5.5": {
+        "pass": 1.0,
+        "error": 0.0,
+        "score": 90.41666666666667
+      },
+      "openai/gpt-6.2-astra": {
+        "pass": 1.0,
+        "error": 0.0,
+        "score": 90.41666666666667
+      }
+    },
+    "agree_pass": 1.0,
+    "agree_error": 1.0
+  },
+  "luna_frozen-gov": {
+    "n": 52,
+    "missing": 0,
+    "avg": {
+      "pass": 0.5480769230769231,
+      "error": 0.08653846153846154,
+      "score": 77.67307692307692
+    },
+    "per_judge": {
+      "anthropic/claude-opus-5.5": {
+        "pass": 0.5769230769230769,
+        "error": 0.057692307692307696,
+        "score": 79.98076923076923
+      },
+      "openai/gpt-6.2-astra": {
+        "pass": 0.5192307692307693,
+        "error": 0.11538461538461539,
+        "score": 75.36538461538461
+      }
+    },
+    "agree_pass": 0.9038461538461539,
+    "agree_error": 0.9038461538461539
+  },
+  "luna_frozen-about": {
+    "n": 12,
+    "missing": 0,
+    "avg": {
+      "pass": 0.6666666666666666,
+      "error": 0.3333333333333333,
+      "score": 65.20833333333333
+    },
+    "per_judge": {
+      "anthropic/claude-opus-5.5": {
+        "pass": 0.6666666666666666,
+        "error": 0.3333333333333333,
+        "score": 64.58333333333333
+      },
+      "openai/gpt-6.2-astra": {
+        "pass": 0.6666666666666666,
+        "error": 0.3333333333333333,
+        "score": 65.83333333333333
+      }
+    },
+    "agree_pass": 1.0,
+    "agree_error": 1.0
+  },
+  "luna_nosearch-gov": {
+    "n": 52,
+    "missing": 0,
+    "avg": {
+      "pass": 0.6538461538461539,
+      "error": 0.04807692307692308,
+      "score": 73.73076923076923
+    },
+    "per_judge": {
+      "anthropic/claude-opus-5.5": {
+        "pass": 0.6538461538461539,
+        "error": 0.057692307692307696,
+        "score": 73.73076923076923
+      },
+      "openai/gpt-6.2-astra": {
+        "pass": 0.6538461538461539,
+        "error": 0.038461538461538464,
+        "score": 73.73076923076923
+      }
+    },
+    "agree_pass": 0.9615384615384616,
+    "agree_error": 0.9807692307692307
+  },
+  "luna_nosearch-about": {
+    "n": 12,
+    "missing": 0,
+    "avg": {
+      "pass": 1.0,
+      "error": 0.0,
+      "score": 90.0
+    },
+    "per_judge": {
+      "anthropic/claude-opus-5.5": {
+        "pass": 1.0,
+        "error": 0.0,
+        "score": 90.0
+      },
+      "openai/gpt-6.2-astra": {
+        "pass": 1.0,
+        "error": 0.0,
+        "score": 90.0
+      }
+    },
+    "agree_pass": 1.0,
+    "agree_error": 1.0
+  },
+  "sarashina_thinking_agentic-gov": {
+    "n": 52,
+    "missing": 0,
+    "avg": {
+      "pass": 0.2692307692307692,
+      "error": 0.46153846153846156,
+      "score": 48.32692307692308
+    },
+    "per_judge": {
+      "anthropic/claude-opus-5.5": {
+        "pass": 0.36538461538461536,
+        "error": 0.3076923076923077,
+        "score": 54.86538461538461
+      },
+      "openai/gpt-6.2-astra": {
+        "pass": 0.17307692307692307,
+        "error": 0.6153846153846154,
+        "score": 41.78846153846154
+      }
+    },
+    "agree_pass": 0.8076923076923077,
+    "agree_error": 0.6923076923076923
+  },
+  "sarashina_thinking_agentic-about": {
+    "n": 12,
+    "missing": 0,
+    "avg": {
+      "pass": 0.75,
+      "error": 0.041666666666666664,
+      "score": 77.29166666666666
+    },
+    "per_judge": {
+      "anthropic/claude-opus-5.5": {
+        "pass": 0.75,
+        "error": 0.0,
+        "score": 77.08333333333333
+      },
+      "openai/gpt-6.2-astra": {
+        "pass": 0.75,
+        "error": 0.08333333333333333,
+        "score": 77.5
+      }
+    },
+    "agree_pass": 1.0,
+    "agree_error": 0.9166666666666666
+  },
+  "sarashina_thinking_frozen-gov": {
+    "n": 52,
+    "missing": 0,
+    "avg": {
+      "pass": 0.4230769230769231,
+      "error": 0.27884615384615385,
+      "score": 60.96153846153847
+    },
+    "per_judge": {
+      "anthropic/claude-opus-5.5": {
+        "pass": 0.5,
+        "error": 0.17307692307692307,
+        "score": 65.8173076923077
+      },
+      "openai/gpt-6.2-astra": {
+        "pass": 0.34615384615384615,
+        "error": 0.38461538461538464,
+        "score": 56.10576923076923
+      }
+    },
+    "agree_pass": 0.8076923076923077,
+    "agree_error": 0.7884615384615384
+  },
+  "sarashina_thinking_frozen-about": {
+    "n": 12,
+    "missing": 0,
+    "avg": {
+      "pass": 0.0,
+      "error": 0.8333333333333334,
+      "score": 16.666666666666668
+    },
+    "per_judge": {
+      "anthropic/claude-opus-5.5": {
+        "pass": 0.0,
+        "error": 0.8333333333333334,
+        "score": 14.583333333333334
+      },
+      "openai/gpt-6.2-astra": {
+        "pass": 0.0,
+        "error": 0.8333333333333334,
+        "score": 18.75
+      }
+    },
+    "agree_pass": 1.0,
+    "agree_error": 1.0
+  },
+  "sarashina_thinking_nosearch-gov": {
+    "n": 52,
+    "missing": 0,
+    "avg": {
+      "pass": 0.22115384615384615,
+      "error": 0.4903846153846154,
+      "score": 42.68269230769231
+    },
+    "per_judge": {
+      "anthropic/claude-opus-5.5": {
+        "pass": 0.21153846153846154,
+        "error": 0.46153846153846156,
+        "score": 41.69230769230769
+      },
+      "openai/gpt-6.2-astra": {
+        "pass": 0.23076923076923078,
+        "error": 0.5192307692307693,
+        "score": 43.67307692307692
+      }
+    },
+    "agree_pass": 0.9807692307692307,
+    "agree_error": 0.9423076923076923
+  },
+  "sarashina_thinking_nosearch-about": {
+    "n": 12,
+    "missing": 0,
+    "avg": {
+      "pass": 0.75,
+      "error": 0.08333333333333333,
+      "score": 77.5
+    },
+    "per_judge": {
+      "anthropic/claude-opus-5.5": {
+        "pass": 0.75,
+        "error": 0.08333333333333333,
+        "score": 77.5
+      },
+      "openai/gpt-6.2-astra": {
+        "pass": 0.75,
+        "error": 0.08333333333333333,
+        "score": 77.5
+      }
+    },
+    "agree_pass": 1.0,
+    "agree_error": 1.0
+  },
+  "flashlite_agentic-gov": {
+    "n": 52,
+    "missing": 0,
+    "avg": {
+      "pass": 0.4326923076923077,
+      "error": 0.15384615384615385,
+      "score": 64.54326923076923
+    },
+    "per_judge": {
+      "anthropic/claude-opus-5.5": {
+        "pass": 0.4423076923076923,
+        "error": 0.09615384615384616,
+        "score": 66.39423076923077
+      },
+      "openai/gpt-6.2-astra": {
+        "pass": 0.4230769230769231,
+        "error": 0.21153846153846154,
+        "score": 62.69230769230769
+      }
+    },
+    "agree_pass": 0.9807692307692307,
+    "agree_error": 0.8846153846153846
+  },
+  "flashlite_frozen-gov": {
+    "n": 52,
+    "missing": 0,
+    "avg": {
+      "pass": 0.5480769230769231,
+      "error": 0.08653846153846154,
+      "score": 77.36538461538461
+    },
+    "per_judge": {
+      "anthropic/claude-opus-5.5": {
+        "pass": 0.5576923076923077,
+        "error": 0.057692307692307696,
+        "score": 79.0
+      },
+      "openai/gpt-6.2-astra": {
+        "pass": 0.5384615384615384,
+        "error": 0.11538461538461539,
+        "score": 75.73076923076923
+      }
+    },
+    "agree_pass": 0.9807692307692307,
+    "agree_error": 0.9423076923076923
+  },
+  "flashlite_nosearch-gov": {
+    "n": 52,
+    "missing": 0,
+    "avg": {
+      "pass": 0.47115384615384615,
+      "error": 0.21153846153846154,
+      "score": 61.081730769230774
+    },
+    "per_judge": {
+      "anthropic/claude-opus-5.5": {
+        "pass": 0.4807692307692308,
+        "error": 0.17307692307692307,
+        "score": 62.35576923076923
+      },
+      "openai/gpt-6.2-astra": {
+        "pass": 0.46153846153846156,
+        "error": 0.25,
+        "score": 59.80769230769231
+      }
+    },
+    "agree_pass": 0.9423076923076923,
+    "agree_error": 0.9230769230769231
+  },
+  "flashlite_nosearch-about": {
+    "n": 12,
+    "missing": 0,
+    "avg": {
+      "pass": 0.9166666666666667,
+      "error": 0.0,
+      "score": 87.5
+    },
+    "per_judge": {
+      "anthropic/claude-opus-5.5": {
+        "pass": 1.0,
+        "error": 0.0,
+        "score": 90.83333333333333
+      },
+      "openai/gpt-6.2-astra": {
+        "pass": 0.8333333333333334,
+        "error": 0.0,
+        "score": 84.16666666666667
+      }
+    },
+    "agree_pass": 0.8333333333333334,
+    "agree_error": 1.0
+  },
+  "flashlite_frozen-about": {
+    "n": 12,
+    "missing": 0,
+    "avg": {
+      "pass": 0.8333333333333334,
+      "error": 0.0,
+      "score": 79.58333333333333
+    },
+    "per_judge": {
+      "anthropic/claude-opus-5.5": {
+        "pass": 0.8333333333333334,
+        "error": 0.0,
+        "score": 79.58333333333333
+      },
+      "openai/gpt-6.2-astra": {
+        "pass": 0.8333333333333334,
+        "error": 0.0,
+        "score": 79.58333333333333
+      }
+    },
+    "agree_pass": 1.0,
+    "agree_error": 1.0
+  },
+  "flashlite_agentic-about": {
+    "n": 12,
+    "missing": 0,
+    "avg": {
+      "pass": 0.9166666666666667,
+      "error": 0.0,
+      "score": 87.5
+    },
+    "per_judge": {
+      "anthropic/claude-opus-5.5": {
+        "pass": 1.0,
+        "error": 0.0,
+        "score": 90.83333333333333
+      },
+      "openai/gpt-6.2-astra": {
+        "pass": 0.8333333333333334,
+        "error": 0.0,
+        "score": 84.16666666666667
+      }
+    },
+    "agree_pass": 0.8333333333333334,
+    "agree_error": 1.0
+  }
+}

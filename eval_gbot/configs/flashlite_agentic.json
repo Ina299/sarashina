@@ -1,0 +1,15 @@
+{
+  "name": "flashlite_agentic",
+  "description": "google/gemini-3.5-flash-lite + web_search ツール（検索語・回数はモデルが決める。最大4回）",
+  "questions": "questions/gov_basic.jsonl",
+  "target": {
+    "type": "compare",
+    "mode": "agentic",
+    "model": "google/gemini-3.5-flash-lite",
+    "system_prompt_file": "../../../eval_gbot/prompt_prod_chat.md"
+  },
+  "judge": {
+    "model": "anthropic/claude-opus-5.5",
+    "temperature": 0
+  }
+}

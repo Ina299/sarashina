@@ -1,0 +1,12 @@
+{"question": "Gボットについて教えてください。", "mode": "agentic", "model": "google/gemini-3.5-flash-lite", "queries": [], "n_docs": 0, "docs_urls": [], "api_sec": 1.5470000000059372, "total_sec": 1.5438156127929688}
+{"question": "Gボットについて教えてください。", "mode": "agentic", "model": "google/gemini-3.5-flash-lite", "queries": [], "n_docs": 0, "docs_urls": [], "api_sec": 1.5930000000080327, "total_sec": 1.5854449272155762}
+{"question": "あなたは誰ですか？", "mode": "agentic", "model": "google/gemini-3.5-flash-lite", "queries": [], "n_docs": 0, "docs_urls": [], "api_sec": 1.9220000000059372, "total_sec": 1.9231257438659668}
+{"question": "あなたは誰ですか？", "mode": "agentic", "model": "google/gemini-3.5-flash-lite", "queries": [], "n_docs": 0, "docs_urls": [], "api_sec": 5.062000000005355, "total_sec": 5.064709424972534}
+{"question": "このチャットボットは無料ですか？", "mode": "agentic", "model": "google/gemini-3.5-flash-lite", "queries": [], "n_docs": 0, "docs_urls": [], "api_sec": 1.187000000005355, "total_sec": 1.1898620128631592}
+{"question": "ガボットって何？", "mode": "agentic", "model": "google/gemini-3.5-flash-lite", "queries": [], "n_docs": 0, "docs_urls": [], "api_sec": 3.0939999999973224, "total_sec": 3.0935637950897217}
+{"question": "ガボットって何？", "mode": "agentic", "model": "google/gemini-3.5-flash-lite", "queries": [], "n_docs": 0, "docs_urls": [], "api_sec": 3.702999999994063, "total_sec": 3.702585220336914}
+{"question": "このチャットボットは無料ですか？", "mode": "agentic", "model": "google/gemini-3.5-flash-lite", "queries": [], "n_docs": 0, "docs_urls": [], "api_sec": 2.577999999994063, "total_sec": 2.581866502761841}
+{"question": "何ができるの？", "mode": "agentic", "model": "google/gemini-3.5-flash-lite", "queries": [], "n_docs": 0, "docs_urls": [], "api_sec": 2.3910000000032596, "total_sec": 2.4012701511383057}
+{"question": "このボットを運営しているのはどこですか？", "mode": "agentic", "model": "google/gemini-3.5-flash-lite", "queries": [], "n_docs": 0, "docs_urls": [], "api_sec": 1.7810000000026776, "total_sec": 1.7787694931030273}
+{"question": "何ができるの？", "mode": "agentic", "model": "google/gemini-3.5-flash-lite", "queries": [], "n_docs": 0, "docs_urls": [], "api_sec": 3.3439999999973224, "total_sec": 3.3396008014678955}
+{"question": "このボットを運営しているのはどこですか？", "mode": "agentic", "model": "google/gemini-3.5-flash-lite", "queries": [], "n_docs": 0, "docs_urls": [], "api_sec": 1.6409999999887077, "total_sec": 1.6472270488739014}

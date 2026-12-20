@@ -1,0 +1,15 @@
+{
+  "name": "luna_frozen-gov",
+  "description": "openai/gpt-6-luna + 本番が見た検索結果を固定資料として埋め込み（生成だけの比較）",
+  "questions": "questions/gov_basic.jsonl",
+  "target": {
+    "type": "compare",
+    "mode": "frozen",
+    "model": "openai/gpt-6-luna",
+    "system_prompt_file": "../../../eval_gbot/prompt_prod_chat.md"
+  },
+  "judge": {
+    "model": "anthropic/claude-opus-5.5",
+    "temperature": 0
+  }
+}

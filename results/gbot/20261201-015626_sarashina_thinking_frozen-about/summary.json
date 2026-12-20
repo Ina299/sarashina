@@ -1,0 +1,45 @@
+{
+  "name": "sarashina_thinking_frozen-about",
+  "started_at": "2026-12-01T01:56:26",
+  "git": "4002606-dirty",
+  "questions_file": "questions\\about_bot.jsonl",
+  "repeat": 2,
+  "target_desc": "sarashina3.2-mini-thinking / search=none / prompt=../../../eval_gbot/prompt_prod_chat.md",
+  "judge_model": "anthropic/claude-opus-5.5",
+  "overall": {
+    "n": 12,
+    "pass_rate": 0.0,
+    "pass_rate_ci95": [
+      0.0,
+      0.243
+    ],
+    "mean_score": 14.58,
+    "error_rate": 0.8333,
+    "mean_coverage": 0.236,
+    "grounded_rate": 0.25
+  },
+  "by_category": {
+    "自己紹介": {
+      "n": 12,
+      "pass_rate": 0.0,
+      "pass_rate_ci95": [
+        0.0,
+        0.243
+      ],
+      "mean_score": 14.58,
+      "error_rate": 0.8333,
+      "mean_coverage": 0.236,
+      "grounded_rate": 0.25
+    }
+  },
+  "failed_requests": 0,
+  "latency_s": {
+    "mean": 4.85,
+    "p50": 4.91,
+    "p90": 8.12
+  },
+  "cost_usd": {
+    "answer": 0,
+    "judge": 0.148
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "name": "prod-about",
+  "description": "本番そのもの: gpt-6-luna + reasoning low + web プラグイン（go.jp/lg.jp、質問文で1回検索）+ 本番プロンプト",
+  "questions": "questions/gov_basic.jsonl",
+  "target": {
+    "type": "prod_openrouter",
+    "model": "openai/gpt-6-luna",
+    "system_prompt_file": "../../../eval_gbot/prompt_prod_chat.md",
+    "max_tokens": 4000
+  },
+  "judge": {
+    "model": "anthropic/claude-opus-5.5",
+    "temperature": 0
+  }
+}

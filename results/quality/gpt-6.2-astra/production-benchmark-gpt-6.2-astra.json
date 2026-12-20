@@ -1,0 +1,624 @@
+{
+  "source": "score-project-quality-ai.py --benchmark",
+  "model": "openai/gpt-6.2-astra",
+  "year": 2025,
+  "generatedAt": "2026-12-01T00:23:08",
+  "usage": {
+    "policy": {
+      "prompt_tokens": 136175,
+      "completion_tokens": 6417,
+      "cost": 0.9490111999999999,
+      "calls": 5
+    },
+    "recipient": {
+      "prompt_tokens": 98800,
+      "completion_tokens": 30514,
+      "cost": 2.2082540000000006,
+      "calls": 51
+    },
+    "total": 3.1572652000000003,
+    "policyPerProject": 0.031633706666666664
+  },
+  "projects": [
+    {
+      "pid": "4",
+      "name": "情報システムの整備(情報通信技術調達等適正・効率化推進費)",
+      "ministry": "デジタル庁",
+      "budgetAmount": 269432043050,
+      "execAmount": 176020514575,
+      "policyCategory": "digital",
+      "designClarity": 6,
+      "evidenceReadiness": 9,
+      "budgetProportionality": 2,
+      "necessity": 6,
+      "axisIdentify": null,
+      "axisPurpose": null,
+      "policyFindings": {
+        "design": "重複を防ぐレビューから基準適合へ接続するが、利用者の利便性までは追わない",
+        "evidence": "登録適合率86％に達成率・出典あり。概要の重複経費をいくら減らしたかは未計測",
+        "proportionality": "単価換算せず：確認40件は一括予算の一部。配分先・購入内容も不明",
+        "necessity": "各府省が重複投資の横断審査を失う。定型確認の自動化は安い見込み。責任・裁量"
+      }
+    },
+    {
+      "pid": "365",
+      "name": "総合的な特殊詐欺対策の推進",
+      "ministry": "警察庁",
+      "budgetAmount": 239569000,
+      "execAmount": 247378158,
+      "policyCategory": "public_safety",
+      "designClarity": 9,
+      "evidenceReadiness": 10,
+      "budgetProportionality": 7,
+      "necessity": 8,
+      "axisIdentify": 87.3,
+      "axisPurpose": 69.1,
+      "policyFindings": {
+        "design": "名簿登載者への電話を被害阻止に直結。捜査は検挙から被害減少への接続がない",
+        "evidence": "概要の予防電話による阻止114件、達成率50％を登録。警察庁の調査課も明記",
+        "proportionality": "単価換算せず：架電件数は捜査機器を含まない。機器賃貸・架電の契約先は明確",
+        "necessity": "名簿登載者が被害阻止114件につながった警告を失う。通信側遮断の費用不明。責任・裁量"
+      }
+    },
+    {
+      "pid": "1097",
+      "name": "無償資金協力",
+      "ministry": "外務省",
+      "budgetAmount": 287405834000,
+      "execAmount": 193261025301,
+      "policyCategory": "diplomacy",
+      "designClarity": 5,
+      "evidenceReadiness": 2,
+      "budgetProportionality": 3,
+      "necessity": 4,
+      "axisIdentify": 73.9,
+      "axisPurpose": 70.9,
+      "policyFindings": {
+        "design": "資機材の供与から相手国の課題解決へは接続するが、日本の安全への経路は抽象的",
+        "evidence": "登録は活動実績87のみ。概要に開発成果の実績はなく、国民便益未計測",
+        "proportionality": "単価換算せず：87と年度支出の対応不明。下請の「その他」だけで342億円",
+        "necessity": "相手国が水・医療設備の資金を失う。国民便益不明。受益者負担の費用不明。なし"
+      }
+    },
+    {
+      "pid": "1536",
+      "name": "高校生等への修学支援",
+      "ministry": "文部科学省",
+      "budgetAmount": 424435330000,
+      "execAmount": 404712588000,
+      "policyCategory": "scholarship",
+      "designClarity": 9,
+      "evidenceReadiness": 10,
+      "budgetProportionality": 9,
+      "necessity": 9,
+      "axisIdentify": 52.1,
+      "axisPurpose": 99.6,
+      "policyFindings": {
+        "design": "所得別の給付から教育費軽減を経て、進学格差の縮小と経済的中退の減少へ接続",
+        "evidence": "概要が課題とする経済的中退は登録実績567人、達成率92％。調査名も明記",
+        "proportionality": "単価換算せず：給付別人数の単位不明。授業料支援は年11.88万円等、その他46％",
+        "necessity": "低所得の高校生が授業料等の給付を失う。自治体単独では負担が割高。制度"
+      }
+    },
+    {
+      "pid": "1548",
+      "name": "義務教育費国庫負担金に必要な経費",
+      "ministry": "文部科学省",
+      "budgetAmount": 1626037771000,
+      "execAmount": 1617253582000,
+      "policyCategory": "school_edu",
+      "designClarity": 9,
+      "evidenceReadiness": 8,
+      "budgetProportionality": 9,
+      "necessity": 10,
+      "axisIdentify": 39.0,
+      "axisPurpose": 100.0,
+      "policyFindings": {
+        "design": "法定の給与負担から教員確保・教科担任制を経て、児童生徒の関心や学力まで接続",
+        "evidence": "概要の教員確保は登録充足率100.9％、出典あり。学力は実績欄が空欄",
+        "proportionality": "単価換算せず：教職員数未提示。給与実支出の3分の1を負担、その他61％",
+        "necessity": "財政力の弱い自治体で児童の教員確保が難しくなる。地方単独負担は割高。制度"
+      }
+    },
+    {
+      "pid": "1586",
+      "name": "国立大学法人の運営に必要な経費",
+      "ministry": "文部科学省",
+      "budgetAmount": 1087615854000,
+      "execAmount": 1087615854000,
+      "policyCategory": "higher_edu",
+      "designClarity": 5,
+      "evidenceReadiness": 8,
+      "budgetProportionality": 8,
+      "necessity": 8,
+      "axisIdentify": 82.3,
+      "axisPurpose": 70.0,
+      "policyFindings": {
+        "design": "交付から事業規模の維持、中期目標達成へ接続するが、学生の変化は特定されない",
+        "evidence": "概要の安定運営は決算で経常費用を検証可。登録の中期評価は2021年の実績",
+        "proportionality": "10876.2億円÷85法人＝約128億円／法人。直接交付だが59％は合算",
+        "necessity": "地方の学生・研究者が授業や研究の場を失う。授業料での補填は学生に割高。制度"
+      }
+    },
+    {
+      "pid": "1644",
+      "name": "科学研究費助成事業",
+      "ministry": "文部科学省",
+      "budgetAmount": 253019509000,
+      "execAmount": 247329486174,
+      "policyCategory": "rnd",
+      "designClarity": 7,
+      "evidenceReadiness": 6,
+      "budgetProportionality": 6,
+      "necessity": 7,
+      "axisIdentify": 75.6,
+      "axisPurpose": 99.9,
+      "policyFindings": {
+        "design": "公募助成から国内研究者の研究進展へ多段接続するが、進展の定義は広い",
+        "evidence": "活動達成率は88％・86％。概要に論文動向等の調査はあるが助成効果は未測定",
+        "proportionality": "単価換算せず：基金造成と当年支援は期間不一致。研究先は多くが一括表示",
+        "necessity": "国内研究者が自由研究の資金を失う。大学単独助成の費用は不明。責任・裁量"
+      }
+    },
+    {
+      "pid": "1818",
+      "name": "国宝・重要文化財等の保存整備等",
+      "ministry": "文化庁",
+      "budgetAmount": 71829183000,
+      "execAmount": 42713946000,
+      "policyCategory": "culture",
+      "designClarity": 8,
+      "evidenceReadiness": 2,
+      "budgetProportionality": 7,
+      "necessity": 9,
+      "axisIdentify": 28.6,
+      "axisPurpose": 92.5,
+      "policyFindings": {
+        "design": "指定文化財の修復から滅失・毀損による指定解除ゼロまで接続",
+        "evidence": "登録は活動実績0・達成率108％のみ。概要にも滅失回避の実績なし",
+        "proportionality": "単価換算せず：修理・伝承等の総件数なし。補助率は明確だが配分先は一括が多い",
+        "necessity": "所有者が修理を延期し国民が原物を失いうる。劣化後の修復は割高。技術"
+      }
+    },
+    {
+      "pid": "1835",
+      "name": "日本芸術院会員年金の支給等に必要な経費",
+      "ministry": "文化庁",
+      "budgetAmount": 322108000,
+      "execAmount": 304490000,
+      "policyCategory": "culture",
+      "designClarity": 5,
+      "evidenceReadiness": 9,
+      "budgetProportionality": 7,
+      "necessity": 3,
+      "axisIdentify": 5.5,
+      "axisPurpose": 75.7,
+      "policyFindings": {
+        "design": "展示から国民の鑑賞機会は辿れるが、会員年金がそれを増やす経路は薄い",
+        "evidence": "概要の公開活動は来場4106人・達成率274％で出典あり。年金の効果は別",
+        "proportionality": "単価換算せず：会員定員は展示等を含まない。年金81％は会員向け一括表示",
+        "necessity": "会員が年金を失う。顕彰は称号で、展示は既存館との共催が安い見込み。制度"
+      }
+    },
+    {
+      "pid": "2265",
+      "name": "医療保険給付費国庫負担金等",
+      "ministry": "厚生労働省",
+      "budgetAmount": 10170209802000,
+      "execAmount": 10170209652127,
+      "policyCategory": "health_insurance",
+      "designClarity": 5,
+      "evidenceReadiness": 8,
+      "budgetProportionality": 9,
+      "necessity": 9,
+      "axisIdentify": 57.7,
+      "axisPurpose": 70.0,
+      "policyFindings": {
+        "design": "法定負担を三制度別に接続するが、保険者財政から加入者の負担までは辿れない",
+        "evidence": "概要の財政目的に沿い黒字年数と達成率を登録。出典欄は資料名を特定しにくい",
+        "proportionality": "単価換算せず：三制度の対象人数なし。法定率で保険者へ交付、一部一括表示",
+        "necessity": "加入者は国庫負担分を失う。保険料振替は同等額でも加入者負担が増す。制度"
+      }
+    },
+    {
+      "pid": "2711",
+      "name": "保護費負担金",
+      "ministry": "厚生労働省",
+      "budgetAmount": 2783516466000,
+      "execAmount": 2740031482354,
+      "policyCategory": "public_assistance",
+      "designClarity": 7,
+      "evidenceReadiness": 10,
+      "budgetProportionality": 8,
+      "necessity": 10,
+      "axisIdentify": 27.1,
+      "axisPurpose": 78.1,
+      "policyFindings": {
+        "design": "対象と八扶助は明確。就労・増収まで届くが、人数把握だけでは改善経路が弱い",
+        "evidence": "概要の自立目標に対応し就労・増収30.4％、達成率61％、保護課調べ",
+        "proportionality": "単価換算せず：人数は前年度。扶助を担う自治体へ交付するが73％は一括",
+        "necessity": "困窮世帯の生活・住宅扶助が縮小する。自治体単独は同等額を賄えない。制度"
+      }
+    },
+    {
+      "pid": "2826",
+      "name": "基礎年金給付に必要な経費",
+      "ministry": "厚生労働省",
+      "budgetAmount": 30037732060000,
+      "execAmount": 25480479854892,
+      "policyCategory": "pension",
+      "designClarity": 5,
+      "evidenceReadiness": 4,
+      "budgetProportionality": 10,
+      "necessity": 10,
+      "axisIdentify": 0.0,
+      "axisPurpose": 100.0,
+      "policyFindings": {
+        "design": "所得喪失を補う対象と給付は明確だが、接続は一段で生活安定の記述が重複",
+        "evidence": "登録は受給者3592.8万人・達成率98％。概要にも所得安定の実績なし",
+        "proportionality": "300377.3億円÷3592.8万人≒83.6万円／人、全額受給者へ",
+        "necessity": "受給者3592.8万人が所得保障を失う。既発生分は代替なし、費用不明。制度"
+      }
+    },
+    {
+      "pid": "3522",
+      "name": "ポスト5G情報通信システム基盤強化研究開発事業(AI基盤モデル及び先端半導体関連技術開発事業)",
+      "ministry": "経済産業省",
+      "budgetAmount": 990178535000,
+      "execAmount": 990178535000,
+      "policyCategory": "rnd",
+      "designClarity": 8,
+      "evidenceReadiness": 8,
+      "budgetProportionality": 4,
+      "necessity": 8,
+      "axisIdentify": 100.0,
+      "axisPurpose": 100.0,
+      "policyFindings": {
+        "design": "国内製造能力の欠如に対し、試作から実用化まで設計。量産への接続は弱い",
+        "evidence": "白書は市場の基準値。登録の研究目標達成は72％で出典あり、実用化は未計測",
+        "proportionality": "単価換算せず：基金積増は当年採択31件と対応せず、採択先別の額は不明",
+        "necessity": "国内メーカーが国産先端半導体の試作機会を失う。自社開発費は不明。技術"
+      }
+    },
+    {
+      "pid": "3649",
+      "name": "中小企業生産性革命推進事業",
+      "ministry": "経済産業省",
+      "budgetAmount": 339986201000,
+      "execAmount": 339986201000,
+      "policyCategory": "sme",
+      "designClarity": 9,
+      "evidenceReadiness": 9,
+      "budgetProportionality": 5,
+      "necessity": 5,
+      "axisIdentify": 81.4,
+      "axisPurpose": 93.7,
+      "policyFindings": {
+        "design": "企業規模・課題別の支援を売上増に接続。持続的な賃上げまでの経路は弱い",
+        "evidence": "登録の売上増加率67％、達成率84％に報告書あり。概要の賃上げは未計測",
+        "proportionality": "単価換算せず：申請数は全支援量と異なる。二次配分は用途別だが受給先は匿名",
+        "necessity": "中小企業が設備・承継補助を失う。融資と受益者負担への移行費は不明。なし"
+      }
+    },
+    {
+      "pid": "3730",
+      "name": "燃料油価格激変緩和対策事業",
+      "ministry": "経済産業省",
+      "budgetAmount": 1950677545000,
+      "execAmount": 1950677545000,
+      "policyCategory": "energy",
+      "designClarity": 6,
+      "evidenceReadiness": 3,
+      "budgetProportionality": 4,
+      "necessity": 5,
+      "axisIdentify": 100.0,
+      "axisPurpose": 100.0,
+      "policyFindings": {
+        "design": "油種別の引下げ幅と卸値から小売値への経路は明確だが、接続は一段",
+        "evidence": "登録実績は活動のみ。価格調査の出典はあるが、概要の値下げ幅は設定値",
+        "proportionality": "単価換算せず：基金積増に対応する油量なし。油種別定額だが元売別配分不明",
+        "necessity": "運転者が値引きを失う。ガソリンは同額減税で負担軽減は同等。制度"
+      }
+    },
+    {
+      "pid": "4032",
+      "name": "道路事業(直轄・改築等)",
+      "ministry": "国土交通省",
+      "budgetAmount": 1319438420763,
+      "execAmount": 897369998817,
+      "policyCategory": "road",
+      "designClarity": 8,
+      "evidenceReadiness": 9,
+      "budgetProportionality": 5,
+      "necessity": 7,
+      "axisIdentify": 53.6,
+      "axisPurpose": 81.9,
+      "policyFindings": {
+        "design": "国道整備が未接続区間を解消し、利用者の都市間移動を速める経路が明確",
+        "evidence": "登録成果２件に実績・達成率・道路局出典あり。概要の開通80kmは整備量",
+        "proportionality": "単価換算せず：80kmは開通分のみ。整備局が工事を担うが下請の42％が匿名",
+        "necessity": "沿線住民・物流業者が短絡路を得られない。既存道改良との費用差は不明。制度"
+      }
+    },
+    {
+      "pid": "4052",
+      "name": "河川改修事業",
+      "ministry": "国土交通省",
+      "budgetAmount": 539860810000,
+      "execAmount": 331675554000,
+      "policyCategory": "river",
+      "designClarity": 7,
+      "evidenceReadiness": 5,
+      "budgetProportionality": 5,
+      "necessity": 9,
+      "axisIdentify": 53.3,
+      "axisPurpose": 72.0,
+      "policyFindings": {
+        "design": "河川別に築堤等を洪水対応の整備率に接続。住民の被害軽減は間接的",
+        "evidence": "登録は活動達成率のみ。本文に築堤完了約７割の基準値はあるが被害実績なし",
+        "proportionality": "単価換算せず：築堤率は累計で全工種を含まない。工事等の下請37％が匿名",
+        "necessity": "未整備区間の住民が浸水防止策を失う。戸別防護で流域を守るのは割高。責任・裁量"
+      }
+    },
+    {
+      "pid": "4220",
+      "name": "港湾整備事業",
+      "ministry": "国土交通省",
+      "budgetAmount": 408142888781,
+      "execAmount": 259270840000,
+      "policyCategory": "port_airport",
+      "designClarity": 7,
+      "evidenceReadiness": 10,
+      "budgetProportionality": 7,
+      "necessity": 8,
+      "axisIdentify": 75.9,
+      "axisPurpose": 65.5,
+      "policyFindings": {
+        "design": "接続は一段だが、対象港の整備から荷主の輸送費低減までを特定",
+        "evidence": "輸送費低減の目的に対応し、登録実績4.6％・達成率92％・聞き取り出典あり",
+        "proportionality": "単価換算せず：77港と航路保全を含む全費用の対応不詳。整備局別配分は明示",
+        "necessity": "国内荷主が大型船で運賃を下げる機会を失う。他港経由の陸送は割高。制度"
+      }
+    },
+    {
+      "pid": "4448",
+      "name": "防災・安全交付金",
+      "ministry": "国土交通省",
+      "budgetAmount": 1735353560830,
+      "execAmount": 1099286851000,
+      "policyCategory": "disaster",
+      "designClarity": 5,
+      "evidenceReadiness": 2,
+      "budgetProportionality": 6,
+      "necessity": 7,
+      "axisIdentify": 23.7,
+      "axisPurpose": 45.7,
+      "policyFindings": {
+        "design": "整備から計画別目標へは接続するが、住民の安全改善は各計画に委ねる",
+        "evidence": "登録は活動達成率79％のみ。概要にも計画別の安全改善実績はない",
+        "proportionality": "単価換算せず：複数整備の総量なし。自治体交付だが76％がその他",
+        "necessity": "住民の老朽インフラ改修が遅れる。関連交付金への統合費は不明。責任・裁量"
+      }
+    },
+    {
+      "pid": "4562",
+      "name": "河川等災害復旧事業",
+      "ministry": "国土交通省",
+      "budgetAmount": 783899457000,
+      "execAmount": 380430709000,
+      "policyCategory": "disaster",
+      "designClarity": 9,
+      "evidenceReadiness": 3,
+      "budgetProportionality": 7,
+      "necessity": 9,
+      "axisIdentify": 55.1,
+      "axisPurpose": 67.9,
+      "policyFindings": {
+        "design": "被災施設の復旧から背後地の安全度を被災前に戻すまでが直接つながる",
+        "evidence": "登録は３区分の活動達成率各100％。概要の負担率は安全回復の実績ではない",
+        "proportionality": "単価換算せず：当年活動と継続工費は不対応。法定負担率あり、下請先は一部不詳",
+        "necessity": "被災地住民の堤防復旧が遅れる。自治体単独での緊急財源確保は割高。制度"
+      }
+    },
+    {
+      "pid": "5092",
+      "name": "戦闘機(Fー35A/B)の取得",
+      "ministry": "防衛省",
+      "budgetAmount": 323952244028,
+      "execAmount": 302903300637,
+      "policyCategory": "defense",
+      "designClarity": 7,
+      "evidenceReadiness": 9,
+      "budgetProportionality": 7,
+      "necessity": 7,
+      "axisIdentify": 70.0,
+      "axisPurpose": 100.0,
+      "policyFindings": {
+        "design": "代替対象を特定し取得から配備までつなぐが、抑止力の改善は別途説明を要する",
+        "evidence": "台帳で納入１機・配備40機と達成率を検証可能。抑止力自体は未測定",
+        "proportionality": "単価換算せず：年度支払と契約15機の対応不明。米政府からの機体取得は明確",
+        "necessity": "空自が退役機の後継を失い防空体制に空白。他機種への切替費は不明。責任・裁量"
+      }
+    },
+    {
+      "pid": "5389",
+      "name": "米軍再編関係経費",
+      "ministry": "防衛省",
+      "budgetAmount": 834814091000,
+      "execAmount": 476078412000,
+      "policyCategory": "defense",
+      "designClarity": 7,
+      "evidenceReadiness": 7,
+      "budgetProportionality": 6,
+      "necessity": 7,
+      "axisIdentify": 71.6,
+      "axisPurpose": 79.2,
+      "policyFindings": {
+        "design": "返還・訓練移転は地元負担軽減につながるが、グアム支援は施設整備止まり",
+        "evidence": "交換公文で米側着手30施設・達成率94％。地元負担軽減は国民便益未計測",
+        "proportionality": "単価換算せず：着手30施設は移転支援分のみ。馬毛島工事は特定、下請19％不詳",
+        "necessity": "米軍移転が遅れ、地元の土地返還も遅れる。別の日米分担の費用は不明。責任・裁量"
+      }
+    },
+    {
+      "pid": "6469",
+      "name": "こども若者の意見のこども施策への意見反映",
+      "ministry": "こども家庭庁",
+      "budgetAmount": 243884000,
+      "execAmount": 202687000,
+      "policyCategory": "survey_pr",
+      "designClarity": 9,
+      "evidenceReadiness": 10,
+      "budgetProportionality": 3,
+      "necessity": 5,
+      "axisIdentify": 98.6,
+      "axisPurpose": 96.8,
+      "policyFindings": {
+        "design": "声を上げにくい若者への訪問聴取から意見反映の実感までを結ぶ",
+        "evidence": "登録調査で反映・応答の実感61.4％、達成率88％。概要の聴取目的と整合",
+        "proportionality": "単価換算せず：１万人は聴取のみで派遣等を含まず。委託の89％が包括契約",
+        "necessity": "若者が国に直接意見を届ける場を失う。既存窓口併用で集約は安い。責任・裁量"
+      }
+    },
+    {
+      "pid": "6486",
+      "name": "子どものための教育・保育給付に必要な経費",
+      "ministry": "こども家庭庁",
+      "budgetAmount": 1877406762000,
+      "execAmount": 1807623950669,
+      "policyCategory": "childcare",
+      "designClarity": 10,
+      "evidenceReadiness": 9,
+      "budgetProportionality": 8,
+      "necessity": 10,
+      "axisIdentify": 14.6,
+      "axisPurpose": 74.4,
+      "policyFindings": {
+        "design": "法定給付から職員配置・処遇、保育の質、保護者が安心して預けられる状態まで接続",
+        "evidence": "登録は受け皿2.8万人・支援者あり83.1％に出典あり。配置改善は実績なし",
+        "proportionality": "単価換算せず：受け皿増は給付全体と不対応。公定価格によるが約86％はその他",
+        "necessity": "保育世帯が給付を失い通園継続が困難に。家計の全額負担は割高。制度"
+      }
+    },
+    {
+      "pid": "6534",
+      "name": "大学等における修学支援に必要な経費",
+      "ministry": "こども家庭庁",
+      "budgetAmount": 543768827000,
+      "execAmount": 305963229000,
+      "policyCategory": "scholarship",
+      "designClarity": 9,
+      "evidenceReadiness": 6,
+      "budgetProportionality": 9,
+      "necessity": 9,
+      "axisIdentify": 97.0,
+      "axisPurpose": 69.1,
+      "policyFindings": {
+        "design": "法定の減免・給付から非課税世帯の進学、利用者の進路まで追う",
+        "evidence": "成果実績欄は空だが出典欄に申込率17％。本文に約35万人支援と進学率上昇",
+        "proportionality": "5437.7億円÷約35万人＝約155万円／人。給付・減免別に経路明示",
+        "necessity": "低所得学生が給付・減免を失い進学困難に。貸与は返済込みで割高。制度"
+      }
+    },
+    {
+      "pid": "7116",
+      "name": "蓄電池の製造サプライチェーン強靱化支援事業費",
+      "ministry": "経済産業省",
+      "budgetAmount": 407800000000,
+      "execAmount": 407800000000,
+      "policyCategory": "industry_subsidy",
+      "designClarity": 8,
+      "evidenceReadiness": 5,
+      "budgetProportionality": 4,
+      "necessity": 7,
+      "axisIdentify": 70.0,
+      "axisPurpose": 100.0,
+      "policyFindings": {
+        "design": "設備・開発補助と国内年産150GWh目標は明確。中間成果は計画進捗",
+        "evidence": "活動達成率65％・80％あり。本文のシェア低下は背景で、能力増の実績なし",
+        "proportionality": "単価換算せず：基金追加と全国の年産目標は別範囲。企業別配分は不詳",
+        "necessity": "国内電池・部材企業が増設支援を失う。税控除で同じ投資を促す費用は不明。制度"
+      }
+    },
+    {
+      "pid": "7463",
+      "name": "断熱窓への改修促進等による住宅の省エネ・省CO2加速化支援事業(経済産業省・国土交通省連携事業)",
+      "ministry": "環境省",
+      "budgetAmount": 269301984000,
+      "execAmount": 98072302369,
+      "policyCategory": "environment",
+      "designClarity": 7,
+      "evidenceReadiness": 6,
+      "budgetProportionality": 7,
+      "necessity": 5,
+      "axisIdentify": 40.0,
+      "axisPurpose": 91.0,
+      "policyFindings": {
+        "design": "窓改修から断熱性能向上、家庭の排出削減へつなぐが、途中に執行率を置く",
+        "evidence": "活動達成率73％。住宅統計と申請24万→32万戸は追えるが削減実績なし",
+        "proportionality": "単価換算せず：申請戸数は交付戸数でない。消費者へ917億円、中間先は粗い",
+        "necessity": "住民が窓改修補助を失う。光熱費軽減分は受益者負担、自己資金の工事費は同等。なし"
+      }
+    },
+    {
+      "pid": "19958",
+      "name": "先端半導体の国内生産拠点の確保",
+      "ministry": "経済産業省",
+      "budgetAmount": 471391197000,
+      "execAmount": 471391197000,
+      "policyCategory": "industry_subsidy",
+      "designClarity": 9,
+      "evidenceReadiness": 9,
+      "budgetProportionality": 7,
+      "necessity": 4,
+      "axisIdentify": 100.0,
+      "axisPurpose": 100.0,
+      "policyFindings": {
+        "design": "法定計画の認定から国内生産開始、売上・シェアまで接続。途絶耐性は間接的",
+        "evidence": "本文の認定に対応する成果実績・達成率・出典あり。市場実績は22年値",
+        "proportionality": "単価換算せず：年度追加と累計認定は別期間。認定6件・1兆6644億円",
+        "necessity": "新規立地企業は助成機会減。終了予定で既認定分は既存基金の活用が安い。制度"
+      }
+    },
+    {
+      "pid": "20629",
+      "name": "医療安全の更なる向上・物流DXの推進に資する製品DBの構築事業",
+      "ministry": "厚生労働省",
+      "budgetAmount": 192322000,
+      "execAmount": 0,
+      "policyCategory": "survey_pr",
+      "designClarity": 7,
+      "evidenceReadiness": 1,
+      "budgetProportionality": 2,
+      "necessity": 4,
+      "axisIdentify": 0.0,
+      "axisPurpose": 70.0,
+      "policyFindings": {
+        "design": "仕様案から運用開始、医療機関での回収ロット特定まで用途が具体的",
+        "evidence": "登録実績は全て空欄で出典も予定。本文は表示義務化の説明のみで効果不明",
+        "proportionality": "単価換算せず：調査本数不明。民間企業2者の分担・契約額も不詳",
+        "necessity": "医療機関の共通回収照会が遅れる。既存民間DBの連携費は不明。責任・裁量"
+      }
+    },
+    {
+      "pid": "21741",
+      "name": "建設機械等の自動施工技術の導入",
+      "ministry": "国土交通省",
+      "budgetAmount": 0,
+      "execAmount": 0,
+      "policyCategory": "survey_pr",
+      "designClarity": 6,
+      "evidenceReadiness": 3,
+      "budgetProportionality": null,
+      "necessity": 6,
+      "axisIdentify": 0.0,
+      "axisPurpose": 70.0,
+      "policyFindings": {
+        "design": "安全基準から適用工事の増加まで接続するが、省人化や労働時間には届かない",
+        "evidence": "適用工事件数に出典はあるが登録実績なし。本文の労働力調査は背景統計",
+        "proportionality": "単価換算せず：予算額・執行額とも未提示",
+        "necessity": "直轄工事の施工者が共通安全基準を得にくい。既存施策への統合費は不明。責任・裁量"
+      }
+    }
+  ]
+}

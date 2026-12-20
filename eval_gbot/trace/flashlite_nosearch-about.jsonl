@@ -1,0 +1,12 @@
+{"question": "あなたは誰ですか？", "mode": "nosearch", "model": "google/gemini-3.5-flash-lite", "queries": [], "n_docs": 0, "docs_urls": [], "api_sec": 1.375, "total_sec": 1.3712067604064941}
+{"question": "Gボットについて教えてください。", "mode": "nosearch", "model": "google/gemini-3.5-flash-lite", "queries": [], "n_docs": 0, "docs_urls": [], "api_sec": 1.437000000005355, "total_sec": 1.4370732307434082}
+{"question": "あなたは誰ですか？", "mode": "nosearch", "model": "google/gemini-3.5-flash-lite", "queries": [], "n_docs": 0, "docs_urls": [], "api_sec": 1.5460000000020955, "total_sec": 1.5458548069000244}
+{"question": "Gボットについて教えてください。", "mode": "nosearch", "model": "google/gemini-3.5-flash-lite", "queries": [], "n_docs": 0, "docs_urls": [], "api_sec": 2.2339999999967404, "total_sec": 2.234941005706787}
+{"question": "ガボットって何？", "mode": "nosearch", "model": "google/gemini-3.5-flash-lite", "queries": [], "n_docs": 0, "docs_urls": [], "api_sec": 1.5160000000032596, "total_sec": 1.521986961364746}
+{"question": "ガボットって何？", "mode": "nosearch", "model": "google/gemini-3.5-flash-lite", "queries": [], "n_docs": 0, "docs_urls": [], "api_sec": 1.875, "total_sec": 1.8677291870117188}
+{"question": "このチャットボットは無料ですか？", "mode": "nosearch", "model": "google/gemini-3.5-flash-lite", "queries": [], "n_docs": 0, "docs_urls": [], "api_sec": 1.8439999999973224, "total_sec": 1.8456554412841797}
+{"question": "このチャットボットは無料ですか？", "mode": "nosearch", "model": "google/gemini-3.5-flash-lite", "queries": [], "n_docs": 0, "docs_urls": [], "api_sec": 2.187999999994645, "total_sec": 2.187692642211914}
+{"question": "何ができるの？", "mode": "nosearch", "model": "google/gemini-3.5-flash-lite", "queries": [], "n_docs": 0, "docs_urls": [], "api_sec": 2.0, "total_sec": 1.9985029697418213}
+{"question": "何ができるの？", "mode": "nosearch", "model": "google/gemini-3.5-flash-lite", "queries": [], "n_docs": 0, "docs_urls": [], "api_sec": 1.9219999999913853, "total_sec": 1.9150421619415283}
+{"question": "このボットを運営しているのはどこですか？", "mode": "nosearch", "model": "google/gemini-3.5-flash-lite", "queries": [], "n_docs": 0, "docs_urls": [], "api_sec": 1.5, "total_sec": 1.4957754611968994}
+{"question": "このボットを運営しているのはどこですか？", "mode": "nosearch", "model": "google/gemini-3.5-flash-lite", "queries": [], "n_docs": 0, "docs_urls": [], "api_sec": 2.75, "total_sec": 2.7491025924682617}

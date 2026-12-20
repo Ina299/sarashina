@@ -1,0 +1,12 @@
+{"question": "あなたは誰ですか？", "mode": "nosearch", "model": "openai/gpt-6-luna", "queries": [], "n_docs": 0, "docs_urls": [], "api_sec": 3.75, "total_sec": 3.7573134899139404}
+{"question": "Gボットについて教えてください。", "mode": "nosearch", "model": "openai/gpt-6-luna", "queries": [], "n_docs": 0, "docs_urls": [], "api_sec": 3.9530000000013388, "total_sec": 3.9588873386383057}
+{"question": "Gボットについて教えてください。", "mode": "nosearch", "model": "openai/gpt-6-luna", "queries": [], "n_docs": 0, "docs_urls": [], "api_sec": 4.109000000004016, "total_sec": 4.11941123008728}
+{"question": "あなたは誰ですか？", "mode": "nosearch", "model": "openai/gpt-6-luna", "queries": [], "n_docs": 0, "docs_urls": [], "api_sec": 4.4060000000026776, "total_sec": 4.421508312225342}
+{"question": "ガボットって何？", "mode": "nosearch", "model": "openai/gpt-6-luna", "queries": [], "n_docs": 0, "docs_urls": [], "api_sec": 4.6560000000026776, "total_sec": 4.649841547012329}
+{"question": "このチャットボットは無料ですか？", "mode": "nosearch", "model": "openai/gpt-6-luna", "queries": [], "n_docs": 0, "docs_urls": [], "api_sec": 4.25, "total_sec": 4.256671905517578}
+{"question": "ガボットって何？", "mode": "nosearch", "model": "openai/gpt-6-luna", "queries": [], "n_docs": 0, "docs_urls": [], "api_sec": 4.437999999994645, "total_sec": 4.443838834762573}
+{"question": "このチャットボットは無料ですか？", "mode": "nosearch", "model": "openai/gpt-6-luna", "queries": [], "n_docs": 0, "docs_urls": [], "api_sec": 5.0, "total_sec": 5.005335092544556}
+{"question": "何ができるの？", "mode": "nosearch", "model": "openai/gpt-6-luna", "queries": [], "n_docs": 0, "docs_urls": [], "api_sec": 5.10899999999674, "total_sec": 5.1128199100494385}
+{"question": "何ができるの？", "mode": "nosearch", "model": "openai/gpt-6-luna", "queries": [], "n_docs": 0, "docs_urls": [], "api_sec": 5.405999999995402, "total_sec": 5.402829885482788}
+{"question": "このボットを運営しているのはどこですか？", "mode": "nosearch", "model": "openai/gpt-6-luna", "queries": [], "n_docs": 0, "docs_urls": [], "api_sec": 4.985000000000582, "total_sec": 4.99285626411438}
+{"question": "このボットを運営しているのはどこですか？", "mode": "nosearch", "model": "openai/gpt-6-luna", "queries": [], "n_docs": 0, "docs_urls": [], "api_sec": 7.046999999998661, "total_sec": 7.053676605224609}

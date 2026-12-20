@@ -1,0 +1,45 @@
+{
+  "name": "luna_frozen-about",
+  "started_at": "2026-12-01T01:28:20",
+  "git": "4002606-dirty",
+  "questions_file": "questions\\about_bot.jsonl",
+  "repeat": 2,
+  "target_desc": "openai/gpt-6-luna / search=none / prompt=../../../eval_gbot/prompt_prod_chat.md",
+  "judge_model": "anthropic/claude-opus-5.5",
+  "overall": {
+    "n": 12,
+    "pass_rate": 0.6667,
+    "pass_rate_ci95": [
+      0.391,
+      0.862
+    ],
+    "mean_score": 64.58,
+    "error_rate": 0.3333,
+    "mean_coverage": 0.708,
+    "grounded_rate": 0.3333
+  },
+  "by_category": {
+    "自己紹介": {
+      "n": 12,
+      "pass_rate": 0.6667,
+      "pass_rate_ci95": [
+        0.391,
+        0.862
+      ],
+      "mean_score": 64.58,
+      "error_rate": 0.3333,
+      "mean_coverage": 0.708,
+      "grounded_rate": 0.3333
+    }
+  },
+  "failed_requests": 0,
+  "latency_s": {
+    "mean": 3.26,
+    "p50": 3.44,
+    "p90": 3.77
+  },
+  "cost_usd": {
+    "answer": 0.0031,
+    "judge": 0.1119
+  }
+}

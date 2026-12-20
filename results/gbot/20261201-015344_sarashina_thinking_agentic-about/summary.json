@@ -1,0 +1,45 @@
+{
+  "name": "sarashina_thinking_agentic-about",
+  "started_at": "2026-12-01T01:53:44",
+  "git": "4002606-dirty",
+  "questions_file": "questions\\about_bot.jsonl",
+  "repeat": 2,
+  "target_desc": "sarashina3.2-mini-thinking / search=none / prompt=../../../eval_gbot/prompt_prod_chat.md",
+  "judge_model": "anthropic/claude-opus-5.5",
+  "overall": {
+    "n": 12,
+    "pass_rate": 0.75,
+    "pass_rate_ci95": [
+      0.468,
+      0.911
+    ],
+    "mean_score": 77.08,
+    "error_rate": 0.0,
+    "mean_coverage": 0.903,
+    "grounded_rate": 0.0
+  },
+  "by_category": {
+    "自己紹介": {
+      "n": 12,
+      "pass_rate": 0.75,
+      "pass_rate_ci95": [
+        0.468,
+        0.911
+      ],
+      "mean_score": 77.08,
+      "error_rate": 0.0,
+      "mean_coverage": 0.903,
+      "grounded_rate": 0.0
+    }
+  },
+  "failed_requests": 0,
+  "latency_s": {
+    "mean": 5.03,
+    "p50": 5.21,
+    "p90": 7.75
+  },
+  "cost_usd": {
+    "answer": 0,
+    "judge": 0.0964
+  }
+}
