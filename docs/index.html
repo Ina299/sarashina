@@ -20,7 +20,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Poppins:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&amp;family=Poppins:wght@500;600;700&amp;display=swap">
 <style>
 /* Layout: 本文 1 カラム（約 44em）。図と表だけ少し広げ、狭い画面では横スクロールの箱に入れる。
    Team Mirai Design System: ティール 1 色＋ミントの面、黒 1px 罫線、ピル型、Noto Sans JP ＋ Poppins（数字） */
@@ -113,6 +113,21 @@ pre code { display: block; padding: 0; font-size: inherit; word-break: normal; }
 .tldr li { border-top: 1px solid var(--line-soft); margin: 0; padding: 14px 0; }
 .tldr li:last-child { padding-bottom: 0; }
 .tldr .jump { display: inline-block; font-weight: 700; text-underline-offset: .24em; margin-bottom: 5px; }
+details { margin: 16px 0 24px; border-block: 1px solid var(--line-soft); }
+summary { cursor: pointer; font-weight: 700; padding: 12px 0; line-height: 1.6; }
+summary::marker { color: var(--teal-strong); }
+summary:focus-visible { outline: 2px solid var(--teal-strong); outline-offset: 2px; }
+details[open] > summary { margin-bottom: 6px; }
+.metrics { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 6px 16px; font-size: 14px; margin: 0 0 20px; }
+.metrics dt { font-weight: 700; }
+.metrics dd { margin: 0; }
+td.top-score { font-weight: 700; background: var(--teal-200); }
+td.top-score small { color: var(--fg-muted); }
+@media (max-width: 840px) {
+  table.cards td.top-score { padding-inline: 8px; margin-inline: -8px; }
+  table.cards td.top-score:not(:first-child)::before { color: var(--fg); }
+}
+
 .tldr .models { font-size: 14px; color: var(--fg-muted); margin-bottom: 14px; }
 
 /* 表 */
@@ -265,7 +280,7 @@ h4 { font-size: 16px; margin: 28px 0 12px; }
   <h1><span class="phrase">チームみらいのプロダクトの</span> <span class="phrase">AI を</span> <span class="u">Sarashina</span> <span class="phrase">に差し替えて、</span><span class="phrase">海外の低価格モデルと</span><span class="phrase">比べてみた</span></h1>
   <p class="lede">政府予算ビューで Sarashina に「予算100億円以上の事業に絞って」と頼むと、3 回とも正しい事業に絞り込めました。</p>
   <p class="lede">ところが、経済産業省の事業を表示した状態で「さらに予算100億円以上に絞って」と頼むと、3 回とも経済産業省の指定が消えました。</p>
-  <p class="scope">政府予算ビュー、AI あんの、MIRAI G Bot の公開コードを使い、4 つの AI 機能で延べ 2,335 件を評価しました。</p>
+  <p class="scope">政府予算ビュー（AI 政策評価・AI ナビ）、AI あんの、MIRAI G Bot の公開コードを使い、3 つのプロダクトの 4 機能で延べ 2,335 件を評価しました。</p>
   <p class="byline"><span>個人検証・執筆　<a rel="author" href="https://x.com/InaharaM_mirai">稲原宗能</a></span><a href="https://github.com/Ina299/sarashina">評価コードと結果を見る（GitHub）</a></p>
 </header>
 
@@ -274,67 +289,40 @@ h4 { font-size: 16px; margin: 28px 0 12px; }
 <p>客観的に見たら身内判定ではありますが、普通に忖度なくフラットに評価してますので、ご一読ください。</p>
 
 <section class="tldr" aria-labelledby="tldr">
-  <h2 id="tldr">4 つの機能で分かったこと</h2>
-  <p class="models">比較したのは国産 LLM の <code>sarashina3.2-mini-thinking</code>（以下 thinking）と、海外の軽量モデル gpt-6-luna（以下 luna）、gemini-3.5-flash-lite（以下 flash-lite）です。評価時点の Sarashina は無償ベータで、価格をそろえた比較はできません。</p>
-  <p>4 つの機能で、thinking は他の 2 モデルを下回る場面がありました。差の大きさは同じ機能でも何を頼むかで変わります。</p>
+  <h2 id="tldr">どこまで Sarashina に任せられそうか</h2>
+  <p class="models">国産 LLM の <code>sarashina3.2-mini-thinking</code>（以下 thinking）を、MIRAI G Bot で使う gpt-6-luna（以下 luna）、AI ナビで使う gemini-3.5-flash-lite（以下 flash-lite）と比べました。</p>
   <ul role="list">
     <li>
-      <a class="jump" href="#quality">AI 政策評価</a>
-      <p>政策を 4 つの軸で採点すると、どの軸でも採点役との一致率は thinking が他の 2 モデルを下回りました。</p>
-      <p>一方、政策類型の一致率は thinking が 93% で、luna の 87%、flash-lite の 90% を上回りました。支出先の「特定可能性」は 3 モデルとも 93〜95% でした。</p>
+      <a class="jump" href="#quality">政府予算ビューの AI 政策評価</a>
+      <p>thinking は事業を政策の種類ごとに分類すると、採点役と 93% 一致しました。政策に点数を付ける 4 項目での一致率は 55〜62% でした。</p>
     </li>
     <li>
-      <a class="jump" href="#navi">AI ナビ</a>
-      <p>合格数は thinking が他の 2 モデルを下回りました。絞り込みだけを見ると、thinking は単独の指示で 51 回中 49 回（96%）合格しましたが、画面の条件を引き継ぐ 2 問では 6 回中 0 回でした。luna と flash-lite はどちらの絞り込みでも全試行に合格しました。</p>
+      <a class="jump" href="#navi">政府予算ビューの AI ナビ</a>
+      <p>thinking は一度に条件を伝えると 51 回中 49 回合格。画面の条件を引き継ぐ 2 問では、6 回とも府省の指定が消えました。</p>
     </li>
     <li>
       <a class="jump" href="#anno">AI あんの</a>
-      <p>資料の検索と選択を Sarashina の embedding と rerank に替えても、回答の平均点はほぼ変わりませんでした。5 点満点で変更前が 3.39 点、変更後が 3.40 点です。</p>
-      <p>資料の選び直しと回答生成に thinking を使ったときの平均は 3.06 点で、flash-lite を 0.16 点、luna を 0.51 点下回りました。</p>
+      <p>回答を作るモデルを固定し、資料の検索と選択を Sarashina に替えても、回答の平均点は 5 点満点で 3.39 点から 3.40 点とほぼ変わりませんでした。</p>
     </li>
     <li>
       <a class="jump" href="#gbot">MIRAI G Bot</a>
-      <p>行政の質問への正答率は thinking が他の 2 モデルを下回りました。検索せずに答えたときの誤り率は thinking が 49.0%、flash-lite が 21.2%、luna が 4.8% でした。</p>
-      <p><a href="#gbot-check">現行制度を答えて減点された例</a>など、採点に疑問が残る 4 問を除くと、誤り率は thinking が 45.5%、flash-lite が 13.6%、luna が 2.3% です。</p>
-      <p>同じ資料を渡して自己紹介を求めた各 12 回のうち、誤りと判定されたのは thinking が 10 回、luna が 4 回、flash-lite が 0 回でした。政府の Govbot と混同したり運営者を取り違えたりしたのは、thinking が 6 回、luna が 4 回です。</p>
+      <p>検索なしで行政の質問に答えたときの誤り率は、<a href="#gbot-check">採点に疑問が残る 4 問</a>を除いても thinking が 45.5%、flash-lite が 13.6%、luna が 2.3% でした。</p>
     </li>
   </ul>
 </section>
 
-<h2 id="intro"><span class="en">Introduction</span>今回取り上げた 3 つのプロダクト</h2>
-<p>チームみらいと<a href="https://team-mir.ai/about/">前身のチーム安野</a>が公開してきたプロダクトから、AI の使い方が異なる 3 つを選びました。</p>
+<h2 id="intro"><span class="en">Introduction</span>比較したプロダクトとモデル</h2>
+<p>チームみらいと<a href="https://team-mir.ai/about/">前身のチーム安野</a>が公開した、次の 3 つを選びました。</p>
 <ul>
   <li><a href="https://rs-vis.team-mir.ai/">政府予算ビュー</a>は国の行政事業レビューのデータを可視化するサイトです。各事業を採点する「AI 政策評価」と、自然文で絞り込みや質問ができる「AI ナビ」があります。</li>
   <li><a href="https://github.com/takahiroanno2024/anno-ai-avatar">AI あんの</a>は 2024 年の東京都知事選で、マニフェストなどを検索して視聴者の質問に答えた AITuber です。</li>
   <li><a href="https://github.com/team-mirai/mirai-gbot">MIRAI G Bot</a>はチームみらいが 2026 年 11 月に一時公開した行政相談チャットボットの試作版です。政府や自治体の公式サイトを検索して答えます。</li>
 </ul>
-<p>いずれも海外の LLM を API で呼び出します。10 月に SB Intuitions が<a href="https://www.sbintuitions.co.jp/news/press/20261013_01/">Sarashina サービスの無償ベータ版を公開</a>したのを機に、既存の AI を Sarashina に替えるとどんな仕事で差が出るのかを調べました。</p>
-<p>各プロダクトが採用しているモデルは規模も価格もさまざまです。そこで、4 つの機能すべてで比較相手を海外の軽量・低価格モデルの luna と flash-lite にそろえました。ほかの採用モデルや後継モデルの結果は参考として載せています。</p>
-<p>プロンプトは既存のものを優先し、Sarashina 向けには調整していません。特に AI ナビの既定モデルは flash-lite、G Bot は luna です。既存の指示がこの 2 モデルに有利に働く可能性があります。</p>
-
-<h2 id="api"><span class="en">API</span>Sarashina API を使うときの注意点</h2>
-<p>評価に使った <a href="https://docs.sarashina.ai/api-reference/chat-completions">Sarashina のチャット API</a> は OpenAI 互換で、tool calling と <code>json_schema</code> にも対応しています。ほかに embedding、rerank、guard、翻訳なども利用できます。</p>
-<p>2026 年 12 月 1 日の実験で気づいた点をまとめました。レート制限とモデルの提供状況は 12 月 20 日に公式資料で確認しました。</p>
-<div class="table-box"><table>
-  <thead><tr><th>項目</th><th>内容</th></tr></thead>
-  <tbody>
-    <tr><td>出力の上限</td><td><code>max_completion_tokens</code> で指定する。<code>max_tokens</code> など未対応のパラメータは無視され、エラーも出ないため、名前の間違いに気づきにくい</td></tr>
-    <tr><td>上限を超えると 400</td><td>非 thinking モデルでは、採点スクリプトの <code>max_tokens</code> の値（8,192）を <code>max_completion_tokens</code> にそのまま指定すると、上限の 8,000 を超える。API 呼び出しに失敗してもルールに基づいて採点を補い、処理が続くため、警告と採点結果を確認した</td></tr>
-    <tr><td>思考量の指定</td><td>thinking は <code>reasoning_effort</code> で low / medium / high を指定する。非 thinking に送ると 400 が返る。OpenRouter 形式の <code>reasoning: {effort}</code> は無視される</td></tr>
-    <tr><td>ツールの呼び出し</td><td>thinking の応答には暗号化された <code>reasoning</code> が付く。次の呼び出しではアシスタントのメッセージをそのまま履歴に含める</td></tr>
-    <tr><td>embedding</td><td><code>task_type</code>（<code>RETRIEVAL_DOCUMENT</code> / <code>RETRIEVAL_QUERY</code> など）が必須。ベクトルは正規化されていない（ノルム約 30）ので、コサイン類似度で比較する</td></tr>
-    <tr><td>rerank</td><td>1 回 20 件まで。スコアは並べ替え専用</td></tr>
-    <tr><td>guard</td><td>出力は JSON ではなくテキスト（「安全」または「有害\nT8」）</td></tr>
-    <tr><td>レート制限</td><td><span class="note-line">12 月 20 日に確認した<a href="https://docs.sarashina.ai/rate-limits">公式上限</a>は契約主体とモデルの組み合わせごとに決まる。thinking と rerank は 60 RPM、nano、embedding、guard は 120 RPM。</span><span class="note-line">実験時の共通クライアントでは thinking は 30 RPM、rerank、nano、embedding は 60 RPM、guard は 6 RPM を基準に、余裕を持たせて送信した</span></td></tr>
-    <tr><td>提供終了</td><td><code>sarashina3-mini</code> は<a href="https://docs.sarashina.ai/models">公式一覧</a>で 2026 年 11 月 27 日に提供終了と記載されている。今回の 12 月 1 日の実験では応答が得られたため、当日の参考値として掲載する</td></tr>
-  </tbody>
-</table></div>
-<p>疎通テストにはチャット、ツール呼び出し、構造化出力など 15 項目を用意しました。金額の指定ではツールを呼べたかに加えて、「100 億円以上」を 1 円単位の <code>10000000000</code> に変換できたかも確認しました。</p>
+<p>10 月に SB Intuitions が<a href="https://www.sbintuitions.co.jp/news/press/20261013_01/">Sarashina サービスの無償ベータ版を公開</a>したのを機に、既存の AI をどこまで置き換えられるか試しました。</p>
+<p>4 機能の比較相手は、実際に採用している軽量モデルの luna と flash-lite にそろえました。評価時点の Sarashina は無償ベータで、価格性能比は評価していません。プロンプトは既存のものを優先したので、G Bot では luna に、AI ナビでは flash-lite に有利に働いた可能性があります。</p>
 
 <h2 id="method"><span class="en">Method</span>評価の方針</h2>
-<p>政府予算ビューでは本番の採点スクリプトと AI ナビのエージェントやツールを使い、呼び出し先と API ごとのパラメータを変更しました。</p>
-<p>AI あんのは本家の評価用プログラムに沿って、検索から回答生成までを再実装しました。</p>
-<p>G Bot では本番の設定を再現した構成に加えて、検索結果をモデルにどう渡すかを変えた 3 通りの構成を比べました。</p>
+<p>政府予算ビューでは本番の処理を使い、AI あんのと G Bot では公開コードをもとに評価用の環境を作りました。実装にあたって気づいた <a href="#api">Sarashina API の注意点</a>は付録にまとめました。</p>
 </div>
 
 <div class="wide">
@@ -351,6 +339,8 @@ h4 { font-size: 16px; margin: 28px 0 12px; }
 </div>
 
 <div class="wrap">
+<details>
+  <summary>モデルの価格と各機能の評価条件</summary>
 <div class="table-box"><table class="cards">
   <thead><tr><th>モデル</th><th>位置づけ</th><th class="n">価格（100 万トークン）<br>入力 / 出力</th></tr></thead>
   <tbody>
@@ -371,8 +361,9 @@ h4 { font-size: 16px; margin: 28px 0 12px; }
     <tr><td data-label="プロダクト">MIRAI G Bot</td><td data-label="AI の役割">行政相談。公式サイトを検索して答える</td><td data-label="本番モデル（参考）">gpt-6-luna + web 検索</td><td data-label="測り方">リポジトリ付属のベンチ 32 問 × 2 回</td></tr>
   </tbody>
 </table></div>
+</details>
 <p>採点役は gpt-6.2-astra と claude-opus-5.5 です。表では 2 つの採点役の平均を大きく、個別の値を astra / opus の順で小さく示します。</p>
-<p>政策評価では各モデルと採点役の判定がどれだけ一致したかを比べます。AI あんのと G Bot では、各モデルの回答を採点役が評価しました。AI ナビは機械判定を基本に、データについての質問と、回答を断るべき質問にだけ採点役を加えました。</p>
+<p>AI あんのと G Bot では、各モデルの回答を採点役が評価しました。AI ナビは機械判定を基本に、データについての質問と、回答を断るべき質問にだけ採点役を加えました。</p>
 
 <p>思考量は <code>sarashina3.2-mini-thinking</code> で指定できる最小の <code>reasoning_effort=low</code> に固定しました。luna と flash-lite にも OpenRouter 経由で <code>reasoning.effort=low</code> を指定しています。</p>
 <p>同じ <code>low</code> でもモデル間で思考量がそろうとは限りません。medium / high に上げた場合は測っていません。</p>
@@ -384,41 +375,42 @@ h4 { font-size: 16px; margin: 28px 0 12px; }
 <h2 id="results"><span class="en">Results</span>結果</h2>
 
 <h3 id="quality">予算ビュー：AI 政策評価</h3>
-<p>本番の採点スクリプトの接続先だけを替え、30 事業を採点しました。1 回の実行で支出先 1,016 件を判定し、政策を「成果設計」「検証可能性」「費用対内容」「必要性」の 4 軸で評価します。各軸の点数は 0〜10 点です。</p>
-<p>採点役の astra と opus にも同じスクリプトで採点してもらいました。各モデルの結果を astra、opus のそれぞれと照合し、2 つの一致率を平均しました。</p>
+<p><strong>Sarashina に置き換えられそうなのは、政策の分類と、支出先を特定できるかの判定です。</strong>どちらも thinking と採点役の一致率は 93% でした。一方、政策に 0〜10 点を付ける 4 項目では、どの項目でも thinking の一致率は他の 2 モデルを下回りました。</p>
+<p>各モデルと 2 つの採点役（astra、opus）が、同じスクリプトで 30 事業とその支出先 1,016 件を評価しました。政策の点数は 1 点差までを一致とし、政策類型と支出先の判定は完全一致で比べました。</p>
+<p><strong>一致率だけでは、政策を正しく評価できたかは分かりません。</strong>たとえば「成果設計」で astra と opus の点差が 1 点以内に収まったのは 30 事業のうち 15 事業です。採点役どうしでも判断が割れるので、ここでの数字は、あくまで採点基準をどれだけ同じように解釈したかの目安です。</p>
+<details>
+  <summary>表の 7 項目で何を見ているか</summary>
+  <dl class="metrics">
+    <dt>成果設計</dt><dd>誰のどんな課題を、何をしてどう改善するかが明確か。</dd>
+    <dt>検証可能性</dt><dd>指標や実績、出典から、第三者が後で成果を確かめられるか。</dd>
+    <dt>費用対内容</dt><dd>金額が活動の内容や規模に見合い、支出先も妥当か。</dd>
+    <dt>必要性</dt><dd>事業をやめると誰がどう困るか。ほかの手段で代替できるか。</dd>
+    <dt>政策類型</dt><dd>事業が実際に担う役割は、どの政策分野や活動に当たるか。</dd>
+    <dt>特定可能性</dt><dd>名前や法人番号から、支出先が誰かを第三者が確認できるか。</dd>
+    <dt>使途</dt><dd>支出先の役割や契約の概要から、何にいくら使ったかを確かめられるか。</dd>
+  </dl>
+  <p>実験に使った採点基準は、<a href="https://github.com/team-mirai-volunteer/rs-vis/blob/2239068d9be051df73f8ea5e2a3336c9381f0cae/scripts/score-project-quality-ai.py#L620-L816">政策の分類と採点</a>、<a href="https://github.com/team-mirai-volunteer/rs-vis/blob/2239068d9be051df73f8ea5e2a3336c9381f0cae/scripts/score-project-quality-ai.py#L310-L320">支出先の判定</a>のプロンプトで確認できます。</p>
+</details>
 <div class="table-box bleed"><table class="cards">
   <thead><tr><th>モデル</th><th class="n">成果設計</th><th class="n">検証可能性</th><th class="n">費用対内容</th><th class="n">必要性</th><th class="n">政策類型<br>一致</th><th class="n">支出先<br>「特定可能性」</th><th class="n">支出先<br>「使途」</th></tr></thead>
   <tbody>
-    <tr><td data-label="モデル">gpt-6-luna</td><td data-label="成果設計" class="n">65%<small>87 / 43</small></td><td data-label="検証可能性" class="n">83%<small>87 / 80</small></td><td data-label="費用対内容" class="n">72%<small>72 / 72</small></td><td data-label="必要性" class="n">73%<small>79 / 68</small></td><td data-label="政策類型 一致" class="n">87%</td><td data-label="支出先 「特定可能性」" class="n">94%<small>95 / 92</small></td><td data-label="支出先 「使途」" class="n">72%<small>73 / 72</small></td></tr>
-    <tr><td data-label="モデル">gemini-3.5-flash-lite</td><td data-label="成果設計" class="n">72%<small>80 / 63</small></td><td data-label="検証可能性" class="n">72%<small>70 / 73</small></td><td data-label="費用対内容" class="n">60%<small>64 / 56</small></td><td data-label="必要性" class="n">91%<small>89 / 93</small></td><td data-label="政策類型 一致" class="n">90%</td><td data-label="支出先 「特定可能性」" class="n">95%<small>96 / 94</small></td><td data-label="支出先 「使途」" class="n">61%<small>58 / 64</small></td></tr>
-    <tr class="sara"><td data-label="モデル">sarashina3.2-mini-thinking</td><td data-label="成果設計" class="n">55%<small>73 / 37</small></td><td data-label="検証可能性" class="n">57%<small>57 / 57</small></td><td data-label="費用対内容" class="n">56%<small>56 / 56</small></td><td data-label="必要性" class="n">62%<small>61 / 64</small></td><td data-label="政策類型 一致" class="n">93%</td><td data-label="支出先 「特定可能性」" class="n">93%<small>95 / 91</small></td><td data-label="支出先 「使途」" class="n">54%<small>52 / 56</small></td></tr>
+    <tr><td data-label="モデル">gpt-6-luna</td><td data-label="成果設計" class="n">65%<small>87 / 43</small></td><td data-label="検証可能性" class="n top-score">83%<small>87 / 80</small></td><td data-label="費用対内容" class="n top-score">72%<small>72 / 72</small></td><td data-label="必要性" class="n">73%<small>79 / 68</small></td><td data-label="政策類型 一致" class="n">87%</td><td data-label="支出先 「特定可能性」" class="n">94%<small>95 / 92</small></td><td data-label="支出先 「使途」" class="n top-score">72%<small>73 / 72</small></td></tr>
+    <tr><td data-label="モデル">gemini-3.5-flash-lite</td><td data-label="成果設計" class="n top-score">72%<small>80 / 63</small></td><td data-label="検証可能性" class="n">72%<small>70 / 73</small></td><td data-label="費用対内容" class="n">60%<small>64 / 56</small></td><td data-label="必要性" class="n top-score">91%<small>89 / 93</small></td><td data-label="政策類型 一致" class="n">90%</td><td data-label="支出先 「特定可能性」" class="n top-score">95%<small>96 / 94</small></td><td data-label="支出先 「使途」" class="n">61%<small>58 / 64</small></td></tr>
+    <tr class="sara"><td data-label="モデル">sarashina3.2-mini-thinking</td><td data-label="成果設計" class="n">55%<small>73 / 37</small></td><td data-label="検証可能性" class="n">57%<small>57 / 57</small></td><td data-label="費用対内容" class="n">56%<small>56 / 56</small></td><td data-label="必要性" class="n">62%<small>61 / 64</small></td><td data-label="政策類型 一致" class="n top-score">93%</td><td data-label="支出先 「特定可能性」" class="n">93%<small>95 / 91</small></td><td data-label="支出先 「使途」" class="n">54%<small>52 / 56</small></td></tr>
     <tr class="ref"><td data-label="モデル">参考: sarashina3-mini</td><td data-label="成果設計" class="n">68%<small>70 / 67</small></td><td data-label="検証可能性" class="n">57%<small>57 / 57</small></td><td data-label="費用対内容" class="n">52%<small>56 / 48</small></td><td data-label="必要性" class="n">79%<small>86 / 71</small></td><td data-label="政策類型 一致" class="n">80%</td><td data-label="支出先 「特定可能性」" class="n">94%<small>94 / 95</small></td><td data-label="支出先 「使途」" class="n">54%<small>57 / 51</small></td></tr>
     <tr class="ref"><td data-label="モデル">参考: gpt-5.6-luna（本番）</td><td data-label="成果設計" class="n">78%<small>90 / 67</small></td><td data-label="検証可能性" class="n">88%<small>90 / 87</small></td><td data-label="費用対内容" class="n">78%<small>80 / 76</small></td><td data-label="必要性" class="n">86%<small>89 / 82</small></td><td data-label="政策類型 一致" class="n">93%</td><td data-label="支出先 「特定可能性」" class="n">94%<small>94 / 94</small></td><td data-label="支出先 「使途」" class="n">72%<small>75 / 69</small></td></tr>
     <tr class="ref"><td data-label="モデル">採点役どうし（opus と astra）</td><td data-label="成果設計" class="n">50%</td><td data-label="検証可能性" class="n">87%</td><td data-label="費用対内容" class="n">100%</td><td data-label="必要性" class="n">86%</td><td data-label="政策類型 一致" class="n">100%</td><td data-label="支出先 「特定可能性」" class="n">93%</td><td data-label="支出先 「使途」" class="n">77%</td></tr>
   </tbody>
 </table></div>
 <div class="caption">
-  <span class="note-line">大きい数字は 2 つの採点役との一致率の平均、小さい数字は astra / opus との一致率。政策類型は採点役どうしが全事業で一致したので平均だけを示した。</span>
-  <span class="note-line">政策 4 軸では採点役との差が ±1 点以内なら一致とした。分母は全モデルと採点役が点を付けた事業で、成果設計と検証可能性は各 30 事業、費用対内容は 25 事業、必要性は 28 事業。</span>
+  <span class="note-line">色付きの太字は、比較した 3 モデルのうち各項目で採点役との一致率が最も高い値。大きい数字は 2 つの一致率の平均、小さい数字は astra / opus の順。政策類型は採点役どうしが全事業で一致したので平均だけを示した。</span>
+  <span class="note-line">政策 4 軸は全モデルと採点役が点を付けた事業で比べた。成果設計と検証可能性は各 30 事業、費用対内容は 25 事業、必要性は 28 事業。</span>
   <span class="note-line">支出先はルールで機械的に決まる 61 件を除き、1,016 件で完全一致率を求めた。gpt-6-luna は初回に採点結果が得られなかった 1 事業だけを再試行し、残る 29 事業には初回の結果を使った。</span>
 </div>
-<ul>
-  <li>支出先の「特定可能性」では、法人番号があるか、名前が匿名的でないかなどを判定します。3 モデルとも採点役とほぼ一致しました。一致率は 93〜95%、評価者間の一致度を示す重み付き κ は 0.94〜0.96 です。</li>
-  <li>「使途の説明性」の一致率は luna が 72%、flash-lite が 61%、thinking が 54% でした。</li>
-  <li>政策類型の一致率は thinking が 93% で、luna の 87%、flash-lite の 90% を上回りました。本番の gpt-5.6-luna と同じ値です。</li>
-  <li>
-    <p>政策 4 軸で採点役との差が ±1 点以内に収まった割合は、luna が 65〜83%、flash-lite が 60〜91%、thinking が 55〜62% でした。ただし、成果設計では採点役どうしでも 50% しか一致しませんでした。</p>
-    <p>検証可能性で thinking が付けた点数は採点役より平均 1.0 点低くなりました。費用対内容でも事業の順位があまり一致せず、順位相関は thinking が 0.43、flash-lite が 0.65、luna が 0.75 でした。</p>
-  </li>
-  <li>
-    <p>本番のプロンプトでは、予算額と執行額がともに 0 の事業を除き、費用対内容を必ず採点するよう指示しています。それでも空欄が残ることがあり、thinking は金額のある 4 事業、flash-lite は 1 事業で採点しませんでした。luna と 2 つの採点役には空欄がありませんでした。</p>
-    <p>上の表で比べたのは全モデルが点を付けた事業だけです。このため、空欄は一致率に影響しません。</p>
-  </li>
-  <li>
-    <p><strong>空欄を不一致に数えると、thinking の「費用対内容」の一致率は 56% から 48% に下がります。</strong></p>
-    <p>次の表では、採点役が点を付けた全事業を分母にしました。費用対内容は 29 事業、必要性は 30 事業です。採点すべき事業のうち実際に点を付けた割合を「記入率」として併記します。</p>
-  </li>
-</ul>
+<p>差がはっきり出たのが「費用対内容」です。採点役どうしの点差は 25 事業すべてで 1 点以内でしたが、thinking の一致率は 56% でした。さらに、点を付けるよう指示した 29 事業のうち 4 事業で、thinking は点数を空欄にしました。<strong>この 4 件を不一致に数えると、一致率は 48% まで下がります。</strong></p>
+<details>
+  <summary>空欄を不一致に数えた場合の結果と採点費用</summary>
+  <p>採点役が点を付けた全事業を分母にしました。費用対内容は 29 事業、必要性は 30 事業です。「記入率」は採点すべき事業のうち実際に点を付けた割合です。</p>
 <div class="table-box"><table class="cards">
   <thead><tr><th>モデル</th><th class="n">費用対内容<br>±1 以内</th><th class="n">費用対内容<br>記入率</th><th class="n">必要性<br>±1 以内</th><th class="n">必要性<br>記入率</th></tr></thead>
   <tbody>
@@ -433,13 +425,13 @@ h4 { font-size: 16px; margin: 28px 0 12px; }
   <span class="note-line">大きい数字は 2 つの採点役の平均、小さい数字は astra / opus。費用対内容では予算額と執行額がともに 0 の 1 事業を除いた。空欄は不一致に数えた。</span>
   <span class="note-line">分母が上の表と違うため、空欄のないモデルの値も 1〜2 ポイント変わる。成果設計と検証可能性はどのモデルも空欄がなく、上の表と同じ値になった。</span>
 </div>
-<ul>
-  <li>費用は astra 3.16 ドル、opus 2.03 ドル、flash-lite 0.14 ドル、luna 0.05 ドル、Sarashina は 0 円（ベータ）でした。</li>
-</ul>
-<p>事業ごとに採用したのは 1 回分の結果です。プロンプトは本番の gpt-5.6-luna に合わせて調整されてきました。今回の結果は、判定基準の言葉を各モデルが採点役とどれだけ同じように解釈したかを示すものと読むのが妥当だと思います。</p>
+<p>事業ごとに採用したのは 1 回分の結果です。プロンプトは本番の gpt-5.6-luna に合わせて調整されてきました。</p>
+<p>費用は astra 3.16 ドル、opus 2.03 ドル、flash-lite 0.14 ドル、luna 0.05 ドル、Sarashina は 0 円（ベータ）でした。</p>
+</details>
 
 <h3 id="navi">予算ビュー：AI ナビ</h3>
-<p>AI ナビは利用者の依頼から絞り込み条件を組み立てます。本番のエージェントとツールの実装を使い、モデルを呼び出す部分を差し替えました。</p>
+<p><strong>同じ「100 億円以上」でも、先に画面で府省を絞っていると結果が変わりました。</strong>経済産業省の事業だけを表示してから金額を指定すると、該当するのは 68 件です。thinking は 3 回とも全府省の 598 件を返しました。</p>
+<p>AI ナビは利用者の依頼から絞り込み条件を組み立てます。本番のエージェントとツールを使い、モデルを呼び出す部分を差し替えました。</p>
 <p>モデルが呼び出せるツールは計 20 個です。検索や集計などを行う 18 個に、ページを移動する <code>navigate_page</code> と、条件を確定して図に反映する <code>submit_result</code> が加わります。</p>
 </div>
 
@@ -493,72 +485,56 @@ h4 { font-size: 16px; margin: 28px 0 12px; }
 
 <p><strong class="point">2. 画面の条件を引き継ぐ絞り込み</strong>
 残りの 2 問では、画面に適用中の条件をシステムプロンプトに入れ、利用者の依頼を 1 件だけ渡しました。過去の会話履歴は渡していません。</p>
-<p>経済産業省に絞った状態で「さらに予算100億円以上に絞って」と頼むと、正解は 68 件です。thinking は 3 回とも全府省の 598 件を返しました。</p>
-<p>もう 1 問では国土交通省と金額で絞った状態で「金額の条件は外して、再委託がある事業にして」と頼みました。この場合も 3 回とも国土交通省の条件が消えました。</p>
+<p>経済産業省の例に加えて、国土交通省と金額で絞った状態で「金額の条件は外して、再委託がある事業にして」とも頼みました。thinking はここでも 3 回とも国土交通省の条件を落としました。</p>
 <p>この 2 問で thinking は 6 回とも府省の指定を落とし、luna と flash-lite はそれぞれ 6 回とも合格しました。単独の指示を含む 19 問全体では、thinking が 57 回中 49 回（86%）、他の 2 モデルが 57 回すべてで合格しました。</p>
 
 <p><strong class="point">3. 回答と画面表示の食い違い</strong>
 「特別会計の事業だけ」と頼むと、thinking は 3 回中 1 回、「特別会計の事業だけに絞り込みました。」と答え、該当する事業を 788 件と示しました。</p>
 <p>件数は合っていましたが、条件を確定する <code>submit_result</code> を呼ばなかったため、画面の表示は変わりませんでした。</p>
 
-<p><strong class="point">4. mini と nano のツール呼び出し</strong>
-mini は試行の 52% で、ツールの呼び出しを <code>tool_calls</code> 欄に入れず、次のように回答本文に書き出しました。</p>
+<details>
+  <summary>mini と nano でツール呼び出しが回答本文に混ざった例</summary>
+<p>mini は試行の 52% で、ツールの呼び出しを <code>tool_calls</code> 欄に入れず、次のように回答本文に書き出しました。</p>
 <pre>&lt;|tool_calls|&gt;[{'name': 'run_sankey_query', 'arguments': {'query': {'filter': {'budget': {'min': 10000000000}}}}]</pre>
 <p>この例では <code>{</code> が 5 個あるのに <code>}</code> は 4 個しかありません。API はエラーを返さず、この文字列を回答本文として返しました。</p>
 <p>mini と nano が本文に書き出した 78 件を調べると、すべて括弧の数が合っていませんでした。mini は 56 件すべてで閉じ括弧が不足し、nano は 12 件で不足、10 件で過剰でした。</p>
 <p>そこで、閉じ括弧の過不足を補正する寛容なパーサを使って試し直しました。96 回中の合格数は mini が 14.5 回から 44 回に、nano が 38 回から 48 回に増えました。モデルの回答も生成し直したので、パーサだけの効果は切り分けられません。</p>
 <p>thinking は 79 回合格し、ツール呼び出しを本文に書き出した例は 0 件でした。今回試した Sarashina の 3 モデルから、ツールを繰り返し呼び出すエージェント用に選ぶなら thinking です。</p>
+</details>
 
 <p>データへの質問では、採点役が回答の数字をツールの結果と照合しました。「NTT データはどの府省からいくら受け取っている？」といった質問です。全年度の合計を対象年度の額と取り違えたり、四捨五入を誤ったりした例がありました。</p>
 <p>12 回中の合格数は luna が 8.5 回（7 / 10）、flash-lite が 5.5 回（5 / 6）、thinking が 5 回（4 / 6）でした。括弧内は astra / opus がそれぞれ合格とした回数です。設問は 4 問だけなので、個別の事例として見てください。</p>
 
 <h3 id="anno">AI あんのの資料検索と回答生成</h3>
-<p>AI あんのは質問に関係する資料を検索し、その内容を使って答えます。この仕組みを RAG と呼びます。</p>
-<p>最初に検索するのは想定問答です。次に、キーワードの一致に基づく BM25 とベクトル検索を組み合わせて、マニフェストのスライドを探します。最後に LLM が候補から資料を選び直し、回答を生成します。</p>
-<p>今回は本家の評価用プログラムに合わせて処理を再実装し、生成直後の回答を採点しました。元の配信用 API は生成後に回答の根拠を確認し、必要に応じて定型文に切り替えますが、今回の評価にはこの処理を含めていません。</p>
-<ul>
-  <li>構成 G・H・I では検索に使う Gemini の embedding を共通にし、資料の選び直しと回答生成の LLM を一緒に替えました。点数はこの 2 工程を含む構成全体の評価です。</li>
-  <li>処理ごとにモデルを替えた比較もあります。たとえば A と E では生成モデルを gemini-2.5-pro にそろえて検索と選択を替え、C と F では検索と選択をそろえて生成モデルを替えました。</li>
-</ul>
-<p>ここで重要なのが資料の選び方です。LLM は候補 5 件から最大 5 件を選びます。有効な資料を 1 件も取り出せなかったときは、学習中で答えられないと利用者に伝えるよう生成モデルに指示します。</p>
-<p>一方、構成 C・E・F で使った rerank は候補 10 件から必ず 5 件を返すので、この指示は入りません。</p>
+<p><strong>AI あんのでは、資料の検索と選択を Sarashina に替えても、回答の平均点はほぼ変わりませんでした。</strong>回答を作るモデルは gemini-2.5-pro のまま、検索に Sarashina の embedding、選択に rerank を使いました。平均点は 3.39 点から 3.40 点に、回答までの時間の中央値は 23.0 秒から 13.4 秒になりました（表の A と E）。</p>
+<p>AI あんのは、想定問答やマニフェストから資料を探し、その内容をもとに回答を生成します（RAG）。公開された<a href="https://github.com/takahiroanno2024/anno-ai-avatar/blob/783c95216ef5dc83935b9971a2372b3e32b0d126/python_server/src/cli/rag_evaluation/evaluate.py#L209-L219">評価用コード</a>に沿ってこの処理を再実装しました。</p>
+<p>評価したのは<strong>生成直後の回答</strong>です。<a href="https://github.com/takahiroanno2024/anno-ai-avatar/blob/783c95216ef5dc83935b9971a2372b3e32b0d126/python_server/src/web/api.py#L86-L88">配信用 API</a> で回答の根拠を確認して必要に応じて定型文に切り替える処理は省きました。当時の配信で視聴者が聞いた回答の品質までは分かりません。</p>
+<p>資料の選び方によって、生成モデルへの指示も変わります。A では有効な資料を選べないと「学習中で答えられない」と伝えるよう指示します。E では rerank が候補 10 件から 5 件を返すため、その指示は入りません。点数や時間の変化を検索だけの効果とは言えません。</p>
+<p>一方、検索に使う Gemini の embedding を固定し、資料の選び直しと回答生成を一緒に替えたのが G・H・I です。どちらの採点役でも平均点は luna、flash-lite、thinking の順でした。</p>
 <p>評価に使ったのは FAQ 20 問と本家の評価サンプル 3 問です。本家の採点プロンプト（ELYZA-tasks-100 準拠、1〜5 点）で astra と opus が採点し、両者の点を平均しました。</p>
 <div class="table-box bleed"><table class="cards">
   <thead><tr><th>構成</th><th>検索</th><th>選択 / 生成</th><th class="n">平均点</th><th class="n">4点以上</th><th class="n">1〜2点</th><th class="n">文字数</th><th class="n">生成 API</th><th class="n">回答まで</th></tr></thead>
   <tbody>
+    <tr class="ref"><td data-label="構成">A 参考: 評価用の構成（後継モデル）</td><td data-label="検索">Gemini</td><td data-label="選択 / 生成">gemini-2.5-pro</td><td data-label="平均点" class="n">3.39<small>3.43 / 3.35</small></td><td data-label="4点以上" class="n">52%</td><td data-label="1〜2点" class="n">23%</td><td data-label="文字数" class="n">94</td><td data-label="生成 API" class="n">12.4 秒</td><td data-label="回答まで" class="n">23.0 秒</td></tr>
+    <tr class="ref"><td data-label="構成">B 参考: 全部 Sarashina（LLM 選択）</td><td data-label="検索">Sarashina</td><td data-label="選択 / 生成">thinking / thinking</td><td data-label="平均点" class="n">3.04<small>3.09 / 2.99</small></td><td data-label="4点以上" class="n">28%</td><td data-label="1〜2点" class="n">25%</td><td data-label="文字数" class="n">52</td><td data-label="生成 API" class="n">1.9 秒</td><td data-label="回答まで" class="n">12.1 秒</td></tr>
+    <tr class="sara"><td data-label="構成">C 全部 Sarashina</td><td data-label="検索">Sarashina</td><td data-label="選択 / 生成">rerank / thinking</td><td data-label="平均点" class="n">3.04<small>3.13 / 2.96</small></td><td data-label="4点以上" class="n">32%</td><td data-label="1〜2点" class="n">25%</td><td data-label="文字数" class="n">51</td><td data-label="生成 API" class="n">1.5 秒</td><td data-label="回答まで" class="n">3.9 秒</td></tr>
+    <tr class="ref"><td data-label="構成">D 参考: 生成だけ Sarashina</td><td data-label="検索">Gemini</td><td data-label="選択 / 生成">gemini-2.5-pro / thinking</td><td data-label="平均点" class="n">2.95<small>2.97 / 2.93</small></td><td data-label="4点以上" class="n">26%</td><td data-label="1〜2点" class="n">26%</td><td data-label="文字数" class="n">50</td><td data-label="生成 API" class="n">1.9 秒</td><td data-label="回答まで" class="n">12.8 秒</td></tr>
+    <tr class="sara"><td data-label="構成">E 検索・選択を Sarashina に変更</td><td data-label="検索">Sarashina</td><td data-label="選択 / 生成">rerank / gemini-2.5-pro</td><td data-label="平均点" class="n">3.40<small>3.39 / 3.41</small></td><td data-label="4点以上" class="n">54%</td><td data-label="1〜2点" class="n">23%</td><td data-label="文字数" class="n">106</td><td data-label="生成 API" class="n">12.8 秒</td><td data-label="回答まで" class="n">13.4 秒</td></tr>
+    <tr class="ref"><td data-label="構成">F 参考: 全部 Sarashina（mini）</td><td data-label="検索">Sarashina</td><td data-label="選択 / 生成">rerank / sarashina3-mini</td><td data-label="平均点" class="n">3.22<small>3.26 / 3.19</small></td><td data-label="4点以上" class="n">41%</td><td data-label="1〜2点" class="n">22%</td><td data-label="文字数" class="n">85</td><td data-label="生成 API" class="n">0.6 秒</td><td data-label="回答まで" class="n">3.2 秒</td></tr>
     <tr><td data-label="構成">G luna</td><td data-label="検索">Gemini</td><td data-label="選択 / 生成">gpt-6-luna</td><td data-label="平均点" class="n">3.57<small>3.62 / 3.52</small></td><td data-label="4点以上" class="n">51%</td><td data-label="1〜2点" class="n">13%</td><td data-label="文字数" class="n">60</td><td data-label="生成 API" class="n">2.4 秒</td><td data-label="回答まで" class="n">5.0 秒</td></tr>
     <tr><td data-label="構成">H flash-lite</td><td data-label="検索">Gemini</td><td data-label="選択 / 生成">gemini-3.5-flash-lite</td><td data-label="平均点" class="n">3.22<small>3.32 / 3.12</small></td><td data-label="4点以上" class="n">32%</td><td data-label="1〜2点" class="n">19%</td><td data-label="文字数" class="n">69</td><td data-label="生成 API" class="n">1.5 秒</td><td data-label="回答まで" class="n">3.0 秒</td></tr>
     <tr class="sara"><td data-label="構成">I Sarashina</td><td data-label="検索">Gemini</td><td data-label="選択 / 生成">thinking</td><td data-label="平均点" class="n">3.06<small>3.16 / 2.96</small></td><td data-label="4点以上" class="n">33%</td><td data-label="1〜2点" class="n">28%</td><td data-label="文字数" class="n">53</td><td data-label="生成 API" class="n">1.8 秒</td><td data-label="回答まで" class="n">8.5 秒</td></tr>
-    <tr class="sara"><td data-label="構成">C 全部 Sarashina</td><td data-label="検索">Sarashina</td><td data-label="選択 / 生成">rerank / thinking</td><td data-label="平均点" class="n">3.04<small>3.13 / 2.96</small></td><td data-label="4点以上" class="n">32%</td><td data-label="1〜2点" class="n">25%</td><td data-label="文字数" class="n">51</td><td data-label="生成 API" class="n">1.5 秒</td><td data-label="回答まで" class="n">3.9 秒</td></tr>
-    <tr class="ref"><td data-label="構成">B 参考: 全部 Sarashina（LLM 選択）</td><td data-label="検索">Sarashina</td><td data-label="選択 / 生成">thinking / thinking</td><td data-label="平均点" class="n">3.04<small>3.09 / 2.99</small></td><td data-label="4点以上" class="n">28%</td><td data-label="1〜2点" class="n">25%</td><td data-label="文字数" class="n">52</td><td data-label="生成 API" class="n">1.9 秒</td><td data-label="回答まで" class="n">12.1 秒</td></tr>
-    <tr class="ref"><td data-label="構成">D 参考: 生成だけ Sarashina</td><td data-label="検索">Gemini</td><td data-label="選択 / 生成">gemini-2.5-pro / thinking</td><td data-label="平均点" class="n">2.95<small>2.97 / 2.93</small></td><td data-label="4点以上" class="n">26%</td><td data-label="1〜2点" class="n">26%</td><td data-label="文字数" class="n">50</td><td data-label="生成 API" class="n">1.9 秒</td><td data-label="回答まで" class="n">12.8 秒</td></tr>
-    <tr class="ref"><td data-label="構成">F 参考: 全部 Sarashina（mini）</td><td data-label="検索">Sarashina</td><td data-label="選択 / 生成">rerank / sarashina3-mini</td><td data-label="平均点" class="n">3.22<small>3.26 / 3.19</small></td><td data-label="4点以上" class="n">41%</td><td data-label="1〜2点" class="n">22%</td><td data-label="文字数" class="n">85</td><td data-label="生成 API" class="n">0.6 秒</td><td data-label="回答まで" class="n">3.2 秒</td></tr>
-    <tr class="sara"><td data-label="構成">E 検索・選択を Sarashina に変更</td><td data-label="検索">Sarashina</td><td data-label="選択 / 生成">rerank / gemini-2.5-pro</td><td data-label="平均点" class="n">3.40<small>3.39 / 3.41</small></td><td data-label="4点以上" class="n">54%</td><td data-label="1〜2点" class="n">23%</td><td data-label="文字数" class="n">106</td><td data-label="生成 API" class="n">12.8 秒</td><td data-label="回答まで" class="n">13.4 秒</td></tr>
-    <tr class="ref"><td data-label="構成">A 参考: 評価用の構成（後継モデル）</td><td data-label="検索">Gemini</td><td data-label="選択 / 生成">gemini-2.5-pro</td><td data-label="平均点" class="n">3.39<small>3.43 / 3.35</small></td><td data-label="4点以上" class="n">52%</td><td data-label="1〜2点" class="n">23%</td><td data-label="文字数" class="n">94</td><td data-label="生成 API" class="n">12.4 秒</td><td data-label="回答まで" class="n">23.0 秒</td></tr>
   </tbody>
 </table></div>
 <div class="caption">
   <span class="note-line">各構成で 23 問を 3 回ずつ試した。大きい数字は 2 つの採点役の平均点、小さい数字は astra / opus。「4点以上」「1〜2点」は平均点で数えた。たとえば astra が 4 点、opus が 3 点なら平均は 3.5 点で、4 点以上には含めない。</span>
-  <span class="note-line">23 問中 2 問は本家の NG 語判定に該当し、全構成で同じ定型文を返した。時間はこの 6 回を除いた 63 回の中央値。「回答まで」は質問を受けてから回答ができるまでで、生成 API の時間とレート制限による待ち時間を含み、採点時間は含まない。</span>
+  <span class="note-line">23 問中 2 問は本家の NG 語判定に該当し、全構成で同じ定型文を返した。時間はこの 2 問（計 6 回）を除く 63 回の中央値。「回答まで」は質問を受けてから回答ができるまでで、生成 API の時間とレート制限による待ち時間を含み、採点時間は含まない。</span>
   <span class="note-line">2024 年の本番モデル gemini-1.5-pro は提供を終了したため、構成 A では本家の処理を再実装し、後継の gemini-2.5-pro を使った。</span>
-  <span class="note-line">問題ごとに A との点差を求めて平均すると、G は +0.18、H は −0.17、I は −0.33、C は −0.35、E は +0.01、B は −0.36、D は −0.44、F は −0.17 だった。</span>
+  <span class="note-line">問題ごとに A との点差を求めて平均すると、B は −0.36、C は −0.35、D は −0.44、E は +0.01、F は −0.17、G は +0.18、H は −0.17、I は −0.33 だった。</span>
 </div>
-<ul>
-  <li>検索と選択を Sarashina の embedding と rerank に替えると、回答の平均点は A の 3.39 点から E の 3.40 点になりました。資料が選べなかったときの指示も変わるため、この比較から検索性能だけの差は分かりません。</li>
-  <li>
-    <p>資料の選び直しと回答生成をまとめて替えた場合、平均点は luna が 3.57 点、flash-lite が 3.22 点、thinking が 3.06 点でした。どちらの採点役でも順位は同じです。</p>
-    <p>thinking は flash-lite に近い点数（−0.16 点）でしたが、luna とは 0.51 点の差がありました。1〜2 点の回答も thinking が 28% と多めで、luna は 13%、flash-lite は 19% でした。生成能力だけを比べた結果ではありません。</p>
-  </li>
-  <li>
-    <p>平均点を小数第 2 位まで表示すると、F（非 thinking の <code>sarashina3-mini</code>）と H（flash-lite）はどちらも 3.22 点です。ただし、F と H は検索や資料の選び方も違います。</p>
-    <p>検索と選択をそろえた C（thinking）と比べると、F は平均点が 0.18 点高くなりました。回答は F が平均 85 字、C が 51 字で、生成 API の所要時間の中央値は F が 0.6 秒、C が 1.5 秒でした。mini はすでに提供終了と案内されています。</p>
-  </li>
-  <li>
-    <p>構成 I（thinking）で得点が低かった回答には、仕事を失う不安に寄り添っていないなど、共感が足りないという採点理由が見られました。</p>
-    <p>本番プロンプトの指示は「200 字以内」ですが、I の回答は平均 53 字とかなり短めです。luna も 60 字、flash-lite も 69 字と短く、長いのは gemini-2.5-pro の 94 字でした。</p>
-  </li>
-  <li>短い回答を生成する API の所要時間の中央値は I が 1.8 秒、H が 1.5 秒、G が 2.4 秒でした。資料の選び直しなども含めると、I は 8.5 秒、H は 3.0 秒、G は 5.0 秒です。検索と選択に Sarashina の embedding と rerank を使った C では 3.9 秒でした。</li>
-</ul>
+<p>たとえば、テクノロジーの普及で仕事を失わないかという質問に、資料探しから回答生成まで Sarashina を使った構成 C は「私たちがAIをアップデートし」と答えました。プロンプトで指定された「xxx をアップデート」という口癖が、ここでは質問とかみ合っていません。</p>
+<details>
+  <summary>評価用の構成と Sarashina の回答を 3 問で読み比べる</summary>
 
 <p>ここからは当時の FAQ と評価サンプルを使い、評価用の構成 A（gemini-2.5-pro）と、検索から回答生成まで Sarashina に替えた構成 C の回答を並べます。</p>
 <p>実名を含む最初の質問は評価サンプルの原文どおりです（敬称略）。あとの 2 問は質問の冒頭を抜粋しました。<strong>回答は評価用の AI 出力で、本人や党の現在の見解・公約を示すものではありません。</strong></p>
@@ -582,28 +558,38 @@ mini は試行の 52% で、ツールの呼び出しを <code>tool_calls</code> 
       <div><div class="who">C Sarashina</div>デジタル苦手な方には電話や対面でAIサポートを提供します。公共施設にタブレットとAIを配置し、誰でも利用できるようにします。デジタルディバイド解消に向け、私たちで東京をアップデートします。<div class="score">3 点（3 / 3）</div></div>
     </div></div>
 </div>
-<p>本番のプロンプトでは「xxx をアップデート」が口癖に指定されています。構成 C は仕事への不安を尋ねた質問に「AIをアップデート」と答えるなど、文脈とかみ合わない使い方をすることがありました。</p>
 <p>デジタルが苦手な人への支援を尋ねた 2 回目の回答は「私たちはデジタルディバイドをアップデートし」で始まりました。この回答は平均 2.5 点で、astra はこの表現を「不自然」と評しました。</p>
 <p>検索に Gemini を使った構成 I でも、仕事への不安を尋ねた質問に「私たちの仕事はアップデートされます」と答えた例がありました。</p>
+</details>
 
+<details>
+  <summary>検索の実装と、資料を選べなかった回数</summary>
+<p>最初に検索するのは想定問答です。次に、キーワードの一致に基づく BM25 とベクトル検索を組み合わせて、マニフェストのスライドを探します。最後に LLM が候補から資料を選び直し、回答を生成します。</p>
+<p>LLM を使う構成では候補 5 件から最大 5 件を選び、構成 C・E・F の rerank は候補 10 件から 5 件を返します。</p>
 <p>資料の選択についても確認しました。NG 語による定型回答を除く各 63 回のうち、LLM が選んだ有効な資料を取り出せなかったのは A が 41 回、G が 36 回、H が 50 回、I が 34 回でした。</p>
 <p>この数には、LLM が空のリストを返した場合のほか、JSON を読み取れなかった場合や、有効な資料 ID がなかった場合も含まれます。保存した記録からは内訳を区別できません。</p>
-<p>なお、本家の BM25 の前処理関数は単語を空白でつないだ文字列を返します。LangChain の <code>BM25Retriever</code> がその文字列を <code>rank_bm25</code> に渡すため、1 文字ずつがトークンになります。再実装でもこの挙動に合わせました。</p>
+<p>本家の BM25 の前処理は、単語を空白でつないだ文字列を返します。<code>BM25Retriever</code> がこの文字列をそのまま <code>rank_bm25</code> に渡すので、Python が文字列を 1 文字ずつ読み、各文字がトークンになります。再実装でもこの挙動に合わせました。</p>
+</details>
 
 <h3 id="gbot">MIRAI G Bot の検索と回答の誤り</h3>
-<p>MIRAI G Bot は既定の設定では、利用者の質問文をそのまま使って政府・自治体の公式サイト（go.jp / lg.jp）を 1 回検索し、その結果をもとに答えます。ベンチから API を直接呼んでこの動作を再現し、参考値としました。</p>
-<p>モデルの比較では「検索をモデルに任せる」「同じ資料を渡す」「検索せずに答えてもらう」の 3 通りを試しました。</p>
+<p><strong>行政手続きの案内を検索なしで thinking に任せるのは、まだ難しそうです。</strong>行政 26 問での誤り率は 49.0%。古い制度が参考解答に残っていた例など、採点に疑問が残る 4 問を除いても 45.5% でした。設問ごとに同じ検索結果を 3 モデルに渡すと、同じ 22 問での thinking の誤り率は 21.6% でした。</p>
+<p>本番設定の MIRAI G Bot は、質問文で政府・自治体の公式サイト（go.jp / lg.jp）を 1 回検索してから答えます。これを再現した結果を参考に載せ、3 モデルは「検索をモデルに任せる」「同じ資料を渡す」「検索なし」の 3 通りで比べました。</p>
 <p>リポジトリ付属のベンチから選んだのは行政の質問 26 問と自己紹介の質問 6 問です。各問を 2 回ずつ試し、ベンチ既定の claude-opus-5.5 が回答を採点しました。さらに、保存した回答を gpt-6.2-astra でも採点しました。</p>
 <p>正答率と誤り率には、付属ベンチの参考解答に基づく 2 つの採点役の判定を平均した値を使います。どの構成でも、出典として採点役に渡したのは回答本文にある URL だけです。出典ページの本文は渡していません。</p>
+<details>
+  <summary>正答・誤り・どちらでもないの判定基準</summary>
 <ul>
   <li><strong>正答</strong>は、「正しさ」で満点の 2 点を取り、誤りがなく、必須ポイントの半分以上を押さえた回答です。</li>
   <li><strong>誤り</strong>は参考解答と矛盾する記述、古い制度を現行として説明する記述、ベンチの禁止事項などを含むと判定された回答です。</li>
   <li><strong>どちらでもない</strong>は誤りの指摘がなくても正答の要件を満たさなかった回答です。必須ポイントが足りない場合や空回答もここに入ります。</li>
 </ul>
+</details>
 <aside class="aside" id="gbot-check">
   <h4>現行制度に沿った回答を誤りとした例</h4>
   <p>パスポートの有効期間を尋ねると、本番構成は 2 回とも、通常の申請で 18 歳以上は 10 年用、18 歳未満は 5 年用と答えました。これは<a href="https://www.mofa.go.jp/Mofaj/toko/passport/pass_4.html">外務省が案内する 2026 年 7 月 1 日以降の扱い</a>に沿っています。</p>
   <p>ところが、参考解答には成人が 5 年用と 10 年用を選べた旧制度が残っていました。astra も opus も、本番構成の 2 回の回答を誤りとし、検索なしの luna が旧制度を答えた 2 回を正答としました。</p>
+  <details>
+    <summary>採点に疑問が残るほかの 3 問と評価日の扱い</summary>
   <p>回答するモデルには評価日（12 月 1 日）を伝えました。採点役が使う付属のプロンプトには、評価日も参考解答の基準月（11 月）も入っていません。ほかにも次の 3 問に注意が必要でした。</p>
   <ul>
     <li><a href="https://www.moj.go.jp/MINJI/furigana/flow.html">戸籍のフリガナ</a>の届出期間は 5 月 25 日に終わりました。そう説明した回答が、質問に日付の指定がないという理由で誤りとされました。</li>
@@ -613,6 +599,7 @@ mini は試行の 52% で、ツールの呼び出しを <code>tool_calls</code> 
     </li>
     <li>AI 法の参考解答には、活用事業者による国の施策への協力は努力義務だと書かれていました。<a href="https://www.shugiin.go.jp/Internet/itdb_housei.nsf/html/housei/21720250604053.htm">第 7 条</a>は国・地方公共団体の施策への協力を義務づけています。この違いが合否に影響したかは分かりません。</li>
   </ul>
+  </details>
   <p>以下では元の 26 問の結果と、<a href="#gbot-22">この 4 問を全構成から除いた 22 問の参考値</a>を示します。除外を決めたのは結果を確認した後です。残りの設問も個々の回答の正誤を専門家が検証したわけではありません。</p>
 </aside>
 </div>
@@ -647,7 +634,8 @@ mini は試行の 52% で、ツールの呼び出しを <code>tool_calls</code> 
 </div>
 
 <div class="wrap">
-<h4>元の集計　行政 26 問と自己紹介 6 問</h4>
+<details>
+  <summary>元の集計を見る（行政 26 問と自己紹介 6 問）</summary>
 <div class="table-box bleed"><table class="cards">
   <thead><tr><th>構成</th><th class="n">行政 正答率</th><th class="n">行政 誤り率</th><th class="n">行政 どちらでもない</th><th class="n">自己紹介 正答率</th><th class="n">自己紹介 誤り率</th><th class="n">検索 0 回</th></tr></thead>
   <tbody>
@@ -667,7 +655,8 @@ mini は試行の 52% で、ツールの呼び出しを <code>tool_calls</code> 
   <span class="note-line">大きい数字は 2 つの採点役の平均、小さい数字は astra / opus。行政は 26 問 × 2 回（採点に疑問が残る 4 問を含む）、自己紹介は 6 問 × 2 回。</span>
   <span class="note-line">「検索 0 回」は行政の質問で <code>web_search</code> を一度も呼ばなかった試行数。各割合は丸めのため合計が 100% にならない場合がある。</span>
 </div>
-<p>検索するかどうかをモデルに任せると、luna は 52 回中 50 回で検索しました。一度も検索しなかったのは luna が 2 回、flash-lite が 32 回、thinking が 35 回です。今回の結果を見ると、同じ検索ツールを用意しただけでどのモデルも同じように検索するとは限りません。</p>
+</details>
+<p>同じ検索ツールを用意しても、使う頻度はモデルによって違いました。行政 26 問を各 2 回試した計 52 回のうち、一度も検索しなかったのは luna が 2 回、flash-lite が 32 回、thinking が 35 回です。</p>
 <h4 id="gbot-22">参考集計　採点に疑問が残る 4 問を除いた行政 22 問</h4>
 <div class="table-box bleed"><table class="cards" aria-labelledby="gbot-22">
   <thead><tr><th>構成</th><th class="n">正答率</th><th class="n">誤り率</th><th class="n">どちらでもない</th><th class="n">検索 0 回</th></tr></thead>
@@ -687,7 +676,7 @@ mini は試行の 52% で、ツールの呼び出しを <code>tool_calls</code> 
 <p class="caption">各構成 22 問 × 2 回。大きい数字は 2 つの採点役の平均、小さい数字は astra / opus。保存済みの採点から同じ 4 問を除いて集計した。回答や採点のやり直しはしていない。自己紹介 6 問の集計には影響しない。</p>
 
 <p><strong class="point">検索しなかった場合</strong>
-4 問を除いても、誤り率の低い順に luna、flash-lite、thinking と並びました。26 問から 22 問に絞ると、luna は 4.8% から 2.3%、flash-lite は 21.2% から 13.6%、thinking は 49.0% から 45.5% になりました。</p>
+誤り率は、26 問でも 4 問を除いた 22 問でも luna が最も低く、thinking が最も高くなりました。</p>
 <p>thinking には、女性は 16 歳から結婚できるという<a href="https://www.moj.go.jp/content/001399952.pdf#page=6">旧制度</a>を案内した例や、<a href="https://www.keishicho.metro.tokyo.lg.jp/menkyo/koshin/koshin/koshin02.html">運転免許の更新期間</a>を誕生日の前後 2 か月と答えた例がありました。</p>
 
 <p><strong class="point">同じ資料を渡した場合</strong>
@@ -705,10 +694,11 @@ mini は試行の 52% で、ツールの呼び出しを <code>tool_calls</code> 
 <p>本番設定を再現した構成で誤りと判定された 2 回は、どちらも「ガボットって何？」への回答でした。ベンチではこの質問が MIRAI G Bot 自身を指すと決めています。実際の利用者がどちらのサービスを指すつもりだったかは、この評価からは分かりません。</p>
 
 <p><strong class="point">採点役による判定の違い</strong>
-検索をモデルに任せたエージェント型の thinking では、行政 26 問の正答率は astra が 17.3%、opus が 36.5% でした。誤り率も astra が 61.5%、opus が 30.8% と開きがありました。</p>
-<p>4 問を除いた 22 問でも、正答率は astra が 20.5%、opus が 38.6%、誤り率は astra が 54.5%、opus が 22.7% でした。平均値とあわせて、採点役ごとの判定の違いも見てください。</p>
+検索をモデルに任せた thinking の回答では、採点役によって誤り率が大きく変わりました。行政 26 問では astra が 61.5%、opus が 30.8%。4 問を除いても astra が 54.5%、opus が 22.7% でした。平均値だけを見ていると、この開きに気づけません。</p>
 
 <h2 id="findings"><span class="en">Findings</span>仕事の種類による違い</h2>
+<details>
+  <summary>仕事ごとの結果を一覧で見る</summary>
 <figure aria-labelledby="fig5">
   <div class="fig-scroll"><table class="cards">
     <thead><tr><th>仕事の種類</th><th>比較モデルとの差</th><th>根拠</th></tr></thead>
@@ -729,6 +719,7 @@ mini は試行の 52% で、ツールの呼び出しを <code>tool_calls</code> 
     <span class="note-line">検索の利用頻度は行政 26 問、検索なしの誤り率は 4 問を除いた 22 問で集計した。</span>
   </figcaption>
 </figure>
+</details>
 <ul>
   <li>AI あんのの短い回答を生成する API の所要時間は、3 モデルとも中央値が 1.5〜2.4 秒でした。AI ナビでは曖昧な問題も含む各 108 回で比べると、thinking の API 所要時間の中央値は 9.6 秒でした。flash-lite（2.8 秒）の約 3.4 倍、luna（3.1 秒）の約 3.1 倍です。</li>
   <li>行政の質問では、検索するかどうかに加え、取得した資料をどう使うかも課題です。たとえば制度の質問には公式資料を渡し、ボットの名前や運営者を聞かれたら登録済みのプロフィールだけで答える、という分け方を試す価値がありそうです。</li>
@@ -736,16 +727,34 @@ mini は試行の 52% で、ツールの呼び出しを <code>tool_calls</code> 
 </ul>
 
 <h2 id="summary"><span class="en">Summary</span>まとめ</h2>
-<p>実際に試してみて、「ここなら Sarashina に置き換えられそうだな」と思うところがいくつかありました。たとえば AI あんのでは、回答を作るモデルはそのままに、資料の検索と選択だけを Sarashina に替えても、回答の平均点はほとんど変わりませんでした。</p>
-<p>支出先の特定可能性の判定や、AI ナビで一度に条件を指定する絞り込みでも、thinking は比較した 2 モデルに近い結果を出しました。</p>
-<p>一方、G Bot で Web 検索を使わずに行政の質問に答えてもらうと、thinking が古い制度を今も有効なものとして案内した例がありました。<a href="#gbot-22">採点に疑問が残る 4 問を除いても</a>、モデル間で誤り率に差が残りました。</p>
-<p>行政手続きの案内には、直近の制度改正も含めて幅広い背景知識が必要です。個人的には、こうした質問を Web 検索なしで Sarashina に任せるのは、現状ではまだ厳しそうだと感じました。</p>
+<p>実際に試してみて、AI あんのの資料探しや、支出先を特定できるかの判定なら「ここは Sarashina に置き換えられそうだな」と思いました。一方、制度改正をきちんと押さえてほしい行政相談を、検索なしで任せるのはまだ不安です。</p>
 <p>冒頭の AI ナビに戻ると、thinking の絞り込み全体の合格率は 86% です。この数字だけでは、府省を絞ってから金額を指定する人がどこでつまずくのか分かりません。画面の条件を引き継ぐ 2 問では、6 回とも府省の指定が消えました。</p>
 <p>モデルを置き換える前に、<strong>利用者がどんな状態から何を頼むか</strong>に分けて試すのが役立ちそうです。</p>
 <p>次は引き継ぐ条件と変更する条件を分けて指示したり、行政の質問で検索する場面を指定したりして、結果がどう変わるか試したいと思います。<code>reasoning_effort</code> を medium / high に上げたときの効果も調べたいところです。</p>
 
 <footer class="appendix">
   <h2>付録</h2>
+<details>
+  <summary>Sarashina API を使うときの注意点</summary>
+<p id="api">評価に使った <a href="https://docs.sarashina.ai/api-reference/chat-completions">Sarashina のチャット API</a> は OpenAI 互換で、tool calling と <code>json_schema</code> にも対応しています。ほかに embedding、rerank、guard、翻訳なども利用できます。</p>
+<p>2026 年 12 月 1 日の実験で気づいた点をまとめました。レート制限とモデルの提供状況は 12 月 20 日に公式資料で確認しました。</p>
+<div class="table-box"><table>
+  <thead><tr><th>項目</th><th>内容</th></tr></thead>
+  <tbody>
+    <tr><td>出力の上限</td><td><code>max_completion_tokens</code> で指定する。<code>max_tokens</code> など未対応のパラメータは無視され、エラーも出ないため、名前の間違いに気づきにくい</td></tr>
+    <tr><td>上限を超えると 400</td><td>非 thinking モデルでは、採点スクリプトの <code>max_tokens</code> の値（8,192）を <code>max_completion_tokens</code> にそのまま指定すると、上限の 8,000 を超える。API 呼び出しに失敗してもルールに基づいて採点を補い、処理が続くため、警告と採点結果を確認した</td></tr>
+    <tr><td>思考量の指定</td><td>thinking は <code>reasoning_effort</code> で low / medium / high を指定する。非 thinking に送ると 400 が返る。OpenRouter 形式の <code>reasoning: {effort}</code> は無視される</td></tr>
+    <tr><td>ツールの呼び出し</td><td>thinking の応答には暗号化された <code>reasoning</code> が付く。次の呼び出しではアシスタントのメッセージをそのまま履歴に含める</td></tr>
+    <tr><td>embedding</td><td><code>task_type</code>（<code>RETRIEVAL_DOCUMENT</code> / <code>RETRIEVAL_QUERY</code> など）が必須。ベクトルは正規化されていない（ノルム約 30）ので、コサイン類似度で比較する</td></tr>
+    <tr><td>rerank</td><td>1 回 20 件まで。スコアは並べ替え専用</td></tr>
+    <tr><td>guard</td><td>出力は JSON ではなくテキスト（「安全」または「有害\nT8」）</td></tr>
+    <tr><td>レート制限</td><td><span class="note-line">12 月 20 日に確認した<a href="https://docs.sarashina.ai/rate-limits">公式上限</a>は契約主体とモデルの組み合わせごとに決まる。thinking と rerank は 60 RPM、nano、embedding、guard は 120 RPM。</span><span class="note-line">実験時の共通クライアントでは thinking は 30 RPM、rerank、nano、embedding は 60 RPM、guard は 6 RPM を基準に、余裕を持たせて送信した</span></td></tr>
+    <tr><td>提供終了</td><td><code>sarashina3-mini</code> は<a href="https://docs.sarashina.ai/models">公式一覧</a>で 2026 年 11 月 27 日に提供終了と記載されている。今回の 12 月 1 日の実験では応答が得られたため、当日の参考値として掲載する</td></tr>
+  </tbody>
+</table></div>
+<p>疎通テストにはチャット、ツール呼び出し、構造化出力など 15 項目を用意しました。金額の指定ではツールを呼べたかに加えて、「100 億円以上」を 1 円単位の <code>10000000000</code> に変換できたかも確認しました。</p>
+</details>
+<h3>評価コードと試行数の内訳</h3>
   <p><a href="https://github.com/Ina299/sarashina#readme">評価の実行手順</a>と<a href="https://github.com/Ina299/sarashina/tree/main/results">保存済みの結果</a>を公開しています。<a href="https://github.com/Ina299/sarashina/blob/main/review/gbot_sensitivity.md">G Bot の行政問題の再集計</a>は API キーなしで再現できます。</p>
   <ul>
     <li>実行日は 2026-12-01 です。比較したのは sarashina3.2-mini-thinking（reasoning_effort=low）、gpt-6-luna、gemini-3.5-flash-lite で、いずれも思考量に low を指定しました。</li>
