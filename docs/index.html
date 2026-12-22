@@ -153,6 +153,7 @@ tr > * + * { border-left: 1px solid var(--line-soft); }
   table.cards tr.group-start td { border-top: 2px solid var(--fg-faint); }
 }
 td.n, th.n { text-align: right; white-space: nowrap; font-family: var(--font-num); }
+td .nowrap { display: inline-block; white-space: nowrap; }
 tr.sara td:first-child { font-weight: 700; }
 td small, th small { display: block; font-size: 11px; font-weight: 400; color: var(--fg-faint); }
 tr.ref td { color: var(--fg-muted); }
@@ -185,9 +186,8 @@ tr.sara { background: color-mix(in srgb, var(--bg-alt) 55%, transparent); }
 figure { margin: 24px 0 28px; padding: 20px; background: var(--bg-alt); border-radius: 12px; }
 figure .fig-scroll { overflow-x: auto; }
 figcaption { font-size: 14px; line-height: 1.75; color: var(--fg-muted); margin-top: 16px; }
-figcaption b { color: var(--fg); }
 
-/* 図2: 差し替え箇所 */
+/* 差し替え箇所 */
 .swap { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
 .swap .col { background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 12px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
 .swap .prod { font-weight: 700; font-size: 14px; line-height: 1.4; }
@@ -205,7 +205,7 @@ figcaption b { color: var(--fg); }
 .legend .x::before { background: repeating-linear-gradient(135deg, var(--bar-extra) 0 4px, color-mix(in srgb, var(--bar-sara) 45%, var(--bg)) 4px 8px); }
 @media (max-width: 720px) { .swap { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
-/* 図3: AI ナビの往復 */
+/* AI ナビの往復 */
 .flow { display: flex; align-items: stretch; gap: 8px; flex-wrap: wrap; justify-content: center; }
 .flow .node { background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; font-size: 13px; line-height: 1.5; text-align: center; min-width: 0; flex: 1 1 0; max-width: 220px; }
 .flow .node b { display: block; font-size: 14px; }
@@ -229,7 +229,7 @@ figcaption b { color: var(--fg); }
 .axis { display: grid; grid-template-columns: 13.5em minmax(0, 1fr) 6.5em; gap: 10px; font-size: 13px; color: var(--fg-faint); font-family: var(--font-num); }
 .axis .ticks { display: flex; justify-content: space-between; }
 
-/* 図5: G Bot 4 段比較 */
+/* G Bot 4 段比較 */
 .stages { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 20px; }
 .stage { background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 12px; font-size: 13px; line-height: 1.6; min-width: 0; }
 .stage .t { font-weight: 700; font-size: 14px; margin-bottom: 4px; }
@@ -363,7 +363,7 @@ h4 { font-size: 16px; margin: 28px 0 12px; }
     <tr><th scope="row">同じ資料で自己紹介に誤り</th><td class="n">4/12</td><td class="n top-score">0/12</td><td class="n">10/12</td></tr>
   </tbody>
 </table></div>
-<figcaption id="fig5"><b>図1</b> 4 機能の評価結果。色付きの太字は各行の最高値（誤りは最低値）。一致率の範囲と検索頻度は強調していない。「ほぼ特定可」は 2 つの採点役がともにそう判定した 54 件。G Bot の検索なしの誤り率は、行政 26 問から<a href="#gbot-check">採点に疑問が残る 4 問</a>を除いた参考値。</figcaption>
+<figcaption id="fig5">4 機能の評価結果。色付きの太字は各行の最高値（誤りは最低値）。一致率の範囲と検索頻度は強調していない。「ほぼ特定可」は 2 つの採点役がともにそう判定した 54 件。G Bot の検索なしの誤り率は、行政 26 問から<a href="#gbot-check">採点に疑問が残る 4 問</a>を除いた参考値。</figcaption>
 </figure>
 </details>
 </section>
@@ -391,7 +391,7 @@ h4 { font-size: 16px; margin: 28px 0 12px; }
     <div class="col"><div class="prod">MIRAI G Bot</div><div class="box keep">本番プロンプト＋付属ベンチ</div><div class="arrow">↓</div><div class="box llm">luna / flash-lite / Sarashina（検索の渡し方を 3 通り）</div><div class="box">32 問 × 2 回</div></div>
   </div>
   <div class="legend"><span class="k">元の実装・プロンプト</span><span class="l">比較した構成</span></div>
-  <figcaption id="fig1"><b>図2</b> 3 つのプロダクトの 4 つの AI 機能で差し替えた箇所。予算ビューの 2 機能は本番の処理を利用した。AI あんのは本家のプロンプトを読み込む形で再実装し、G Bot は本番の設定を再現した構成と検索条件を変えた構成で評価した。</figcaption>
+  <figcaption id="fig1">3 つのプロダクトの 4 つの AI 機能で差し替えた箇所。予算ビューの 2 機能は本番の処理を利用した。AI あんのは本家のプロンプトを読み込む形で再実装し、G Bot は本番の設定を再現した構成と検索条件を変えた構成で評価した。</figcaption>
 </figure>
 </div>
 
@@ -519,7 +519,7 @@ h4 { font-size: 16px; margin: 28px 0 12px; }
     <div class="link">→</div>
     <div class="node"><b>図に適用</b>事業を表示</div>
   </div>
-  <figcaption id="fig2"><b>図3</b> AI ナビで絞り込むときの流れ。ページ移動用のツールは省略した。</figcaption>
+  <figcaption id="fig2">AI ナビで絞り込むときの流れ。ページ移動用のツールは省略した。</figcaption>
 </figure>
 </div>
 
@@ -561,7 +561,7 @@ h4 { font-size: 16px; margin: 28px 0 12px; }
   </div>
   <div class="legend"><span class="p">gpt-6-luna</span><span class="g">gemini-3.5-flash-lite</span><span class="s">Sarashina（本番コードのまま）</span><span class="x">寛容なパーサで再実行した構成との差</span></div>
   <figcaption id="fig2b">
-    <span class="note-line"><b>図4</b> AI ナビの合格数。曖昧な 4 問を除いた 32 問を各 3 回試した。96 回には同じ設問の繰り返しを含む。小さい数字は astra / opus による合格数。本番で予備に使う gpt-5.6-luna は 90 回（89 / 91）だった。</span>
+    <span class="note-line">AI ナビの合格数。曖昧な 4 問を除いた 32 問を各 3 回試した。96 回には同じ設問の繰り返しを含む。小さい数字は astra / opus による合格数。本番で予備に使う gpt-5.6-luna は 90 回（89 / 91）だった。</span>
     <span class="note-line">API の所要時間は曖昧な 4 問も含む各 108 回で集計した。中央値は flash-lite が 2.8 秒、luna が 3.1 秒、Sarashina thinking が 9.6 秒、mini と nano が各 0.8 秒。mini と nano にはツールの呼び出しに失敗して早く終わった回も含む。</span>
     <span class="note-line">タイムアウトは 180 秒、再試行は 3 回までとし、失敗時に予備のモデルへ切り替える処理は使っていない。本番サービスとは応答時間を測る条件が異なる。</span>
   </figcaption>
@@ -611,7 +611,7 @@ h4 { font-size: 16px; margin: 28px 0 12px; }
   <thead><tr><th>構成</th><th>検索</th><th>選択 / 生成</th><th class="n">平均点</th><th class="n">4点以上</th><th class="n">1〜2点</th><th class="n">文字数</th><th class="n">生成 API</th><th class="n">回答まで</th></tr></thead>
   <tbody>
     <tr class="ref"><td data-label="構成">A 参考: 評価用の構成（後継モデル）</td><td data-label="検索">Gemini</td><td data-label="選択 / 生成">gemini-2.5-pro</td><td data-label="平均点" class="n">3.39<small>3.43 / 3.35</small></td><td data-label="4点以上" class="n">52%</td><td data-label="1〜2点" class="n">23%</td><td data-label="文字数" class="n">94</td><td data-label="生成 API" class="n">12.4 秒</td><td data-label="回答まで" class="n">23.0 秒</td></tr>
-    <tr class="ref"><td data-label="構成">B 参考: 全部 Sarashina（LLM 選択）</td><td data-label="検索">Sarashina</td><td data-label="選択 / 生成">sarashina3.2-mini-thinking</td><td data-label="平均点" class="n">3.04<small>3.09 / 2.99</small></td><td data-label="4点以上" class="n">28%</td><td data-label="1〜2点" class="n">25%</td><td data-label="文字数" class="n">52</td><td data-label="生成 API" class="n">1.9 秒</td><td data-label="回答まで" class="n">12.1 秒</td></tr>
+    <tr class="ref"><td data-label="構成">B 参考: 全部 Sarashina<span class="nowrap">（LLM 選択）</span></td><td data-label="検索">Sarashina</td><td data-label="選択 / 生成">sarashina3.2-mini-thinking</td><td data-label="平均点" class="n">3.04<small>3.09 / 2.99</small></td><td data-label="4点以上" class="n">28%</td><td data-label="1〜2点" class="n">25%</td><td data-label="文字数" class="n">52</td><td data-label="生成 API" class="n">1.9 秒</td><td data-label="回答まで" class="n">12.1 秒</td></tr>
     <tr class="sara"><td data-label="構成">C 全部 Sarashina</td><td data-label="検索">Sarashina</td><td data-label="選択 / 生成">rerank / sarashina3.2-mini-thinking</td><td data-label="平均点" class="n">3.04<small>3.13 / 2.96</small></td><td data-label="4点以上" class="n">32%</td><td data-label="1〜2点" class="n">25%</td><td data-label="文字数" class="n">51</td><td data-label="生成 API" class="n">1.5 秒</td><td data-label="回答まで" class="n">3.9 秒</td></tr>
     <tr class="ref"><td data-label="構成">D 参考: 生成だけ Sarashina</td><td data-label="検索">Gemini</td><td data-label="選択 / 生成">gemini-2.5-pro / sarashina3.2-mini-thinking</td><td data-label="平均点" class="n">2.95<small>2.97 / 2.93</small></td><td data-label="4点以上" class="n">26%</td><td data-label="1〜2点" class="n">26%</td><td data-label="文字数" class="n">50</td><td data-label="生成 API" class="n">1.9 秒</td><td data-label="回答まで" class="n">12.8 秒</td></tr>
     <tr class="sara"><td data-label="構成">E 検索・選択を Sarashina に変更</td><td data-label="検索">Sarashina</td><td data-label="選択 / 生成">rerank / gemini-2.5-pro</td><td data-label="平均点" class="n">3.40<small>3.39 / 3.41</small></td><td data-label="4点以上" class="n">54%</td><td data-label="1〜2点" class="n">23%</td><td data-label="文字数" class="n">106</td><td data-label="生成 API" class="n">12.8 秒</td><td data-label="回答まで" class="n">13.4 秒</td></tr>
@@ -742,7 +742,7 @@ h4 { font-size: 16px; margin: 28px 0 12px; }
     <div class="axis" aria-hidden="true"><span></span><div class="ticks"><span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div><span></span></div>
   </div>
   <div class="legend"><span class="p">gpt-6-luna</span><span class="g">gemini-3.5-flash-lite</span><span class="s">Sarashina</span></div>
-  <figcaption id="fig3"><b>図5</b> 行政 26 問 × 2 回の正答率。採点に疑問が残る 4 問を含む。棒は 2 採点役の平均、小さい数字は astra / opus。設問は 26 問に限られるため、数ポイントの差で優劣は決められない。<a href="#gbot-22">4 問を除いた結果も見る</a>。</figcaption>
+  <figcaption id="fig3">行政 26 問 × 2 回の正答率。採点に疑問が残る 4 問を含む。棒は 2 採点役の平均、小さい数字は astra / opus。設問は 26 問に限られるため、数ポイントの差で優劣は決められない。<a href="#gbot-22">4 問を除いた結果も見る</a>。</figcaption>
 </figure>
 </div>
 
@@ -805,7 +805,7 @@ h4 { font-size: 16px; margin: 28px 0 12px; }
 </details>
 
 <h2 id="summary"><span class="en">Summary</span>まとめ</h2>
-<p>実際に試してみて、AI あんのの資料探しなら「ここは Sarashina に置き換えられそうだな」と思いました。ただ、どんな質問で回答を控えるかは、資料が見つかったかどうかとは別に決めておきたいです。</p>
+<p>実際に試してみて、AI あんのの資料探しなら「ここは Sarashina の embedding と rerank に置き換えられそうだな」と思いました。ただ、どんな質問で回答を控えるかは、資料が見つかったかどうかとは別に決めておきたいです。</p>
 <p>一方、制度改正をきちんと押さえてほしい行政相談を、検索なしで任せるのはまだ不安です。</p>
 <p>冒頭の AI ナビに戻ると、Sarashina の絞り込み全体の合格率は 86% です。この数字だけでは、府省を絞ってから金額を指定する人がどこでつまずくのか分かりません。画面の条件を引き継ぐ 2 問では、6 回とも府省の指定が消えました。</p>
 <p>モデルを置き換える前に、<strong>利用者がどんな状態から何を頼むか</strong>に分けて試すのが役立ちそうです。</p>
