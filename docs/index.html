@@ -36,7 +36,7 @@
   --teal: #30bca7;
   --teal-strong: #089781; /* 白地の上の文字色 */
   --teal-soft: #64d8c6;
-  --teal-200: #bcecd3;
+  --top-score-bg: #75ddbf;
   --warn: #e63946;
   --hl: #f7f741;
   --bar-prod: #333333;
@@ -51,14 +51,14 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --bg: #0d1513; --bg-alt: #13261f; --bg-muted: #141c1a; --fg: #eef3f1; --fg-muted: #b9c4c1; --fg-faint: #93a19d;
-    --line: #d9e2df; --line-soft: #2a3532; --teal: #3cc9b3; --teal-strong: #5fdcc7; --teal-soft: #64d8c6; --teal-200: #1f4a3f;
+    --line: #d9e2df; --line-soft: #2a3532; --teal: #3cc9b3; --teal-strong: #5fdcc7; --teal-soft: #64d8c6; --top-score-bg: #116252;
     --warn: #ff6b74; --hl: #e7e75a; --bar-prod: #b9c4c1; --bar-sara: #3cc9b3; --bar-extra: #1f5a4d; --bar-gem: #5f6e6a; --code-bg: #1a2421;
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
   --bg: #0d1513; --bg-alt: #13261f; --bg-muted: #141c1a; --fg: #eef3f1; --fg-muted: #b9c4c1; --fg-faint: #93a19d;
-  --line: #d9e2df; --line-soft: #2a3532; --teal: #3cc9b3; --teal-strong: #5fdcc7; --teal-soft: #64d8c6; --teal-200: #1f4a3f;
+  --line: #d9e2df; --line-soft: #2a3532; --teal: #3cc9b3; --teal-strong: #5fdcc7; --teal-soft: #64d8c6; --top-score-bg: #116252;
   --warn: #ff6b74; --hl: #e7e75a; --bar-prod: #b9c4c1; --bar-sara: #3cc9b3; --bar-extra: #1f5a4d; --bar-gem: #5f6e6a; --code-bg: #1a2421;
   color-scheme: dark;
 }
@@ -121,8 +121,11 @@ details[open] > summary { margin-bottom: 6px; }
 .metrics { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 6px 16px; font-size: 14px; margin: 0 0 20px; }
 .metrics dt { font-weight: 700; }
 .metrics dd { margin: 0; }
-td.top-score { font-weight: 700; background: var(--teal-200); }
-td.top-score small { color: var(--fg-muted); }
+td.top-score { font-weight: 700; background: var(--top-score-bg); }
+td.top-score small { color: var(--fg); opacity: .85; }
+@media (min-width: 841px) {
+  table.cards tr.group-start td { border-top: 2px solid var(--fg-faint); }
+}
 @media (max-width: 840px) {
   table.cards td.top-score { padding-inline: 8px; margin-inline: -8px; }
   table.cards td.top-score:not(:first-child)::before { color: var(--fg); }
@@ -414,15 +417,15 @@ h4 { font-size: 16px; margin: 28px 0 12px; }
 <div class="table-box"><table class="cards">
   <thead><tr><th>モデル</th><th class="n">費用対内容<br>±1 以内</th><th class="n">費用対内容<br>記入率</th><th class="n">必要性<br>±1 以内</th><th class="n">必要性<br>記入率</th></tr></thead>
   <tbody>
-    <tr><td data-label="モデル">gpt-6-luna</td><td data-label="費用対内容 ±1 以内" class="n">72%<small>69 / 76</small></td><td data-label="費用対内容 記入率" class="n">100%</td><td data-label="必要性 ±1 以内" class="n">75%<small>80 / 70</small></td><td data-label="必要性 記入率" class="n">100%</td></tr>
-    <tr><td data-label="モデル">gemini-3.5-flash-lite</td><td data-label="費用対内容 ±1 以内" class="n">60%<small>62 / 59</small></td><td data-label="費用対内容 記入率" class="n">97%</td><td data-label="必要性 ±1 以内" class="n">92%<small>90 / 93</small></td><td data-label="必要性 記入率" class="n">100%</td></tr>
+    <tr><td data-label="モデル">gpt-6-luna</td><td data-label="費用対内容 ±1 以内" class="n top-score">72%<small>69 / 76</small></td><td data-label="費用対内容 記入率" class="n">100%</td><td data-label="必要性 ±1 以内" class="n">75%<small>80 / 70</small></td><td data-label="必要性 記入率" class="n">100%</td></tr>
+    <tr><td data-label="モデル">gemini-3.5-flash-lite</td><td data-label="費用対内容 ±1 以内" class="n">60%<small>62 / 59</small></td><td data-label="費用対内容 記入率" class="n">97%</td><td data-label="必要性 ±1 以内" class="n top-score">92%<small>90 / 93</small></td><td data-label="必要性 記入率" class="n">100%</td></tr>
     <tr class="sara"><td data-label="モデル">sarashina3.2-mini-thinking</td><td data-label="費用対内容 ±1 以内" class="n">48%<small>48 / 48</small></td><td data-label="費用対内容 記入率" class="n">86%</td><td data-label="必要性 ±1 以内" class="n">62%<small>60 / 63</small></td><td data-label="必要性 記入率" class="n">100%</td></tr>
     <tr class="ref"><td data-label="モデル">参考: sarashina3-mini</td><td data-label="費用対内容 ±1 以内" class="n">53%<small>55 / 52</small></td><td data-label="費用対内容 記入率" class="n">100%</td><td data-label="必要性 ±1 以内" class="n">73%<small>80 / 67</small></td><td data-label="必要性 記入率" class="n">93%</td></tr>
     <tr class="ref"><td data-label="モデル">参考: gpt-5.6-luna（本番）</td><td data-label="費用対内容 ±1 以内" class="n">78%<small>79 / 76</small></td><td data-label="費用対内容 記入率" class="n">100%</td><td data-label="必要性 ±1 以内" class="n">87%<small>90 / 83</small></td><td data-label="必要性 記入率" class="n">100%</td></tr>
   </tbody>
 </table></div>
 <div class="caption">
-  <span class="note-line">大きい数字は 2 つの採点役の平均、小さい数字は astra / opus。費用対内容では予算額と執行額がともに 0 の 1 事業を除いた。空欄は不一致に数えた。</span>
+  <span class="note-line">色付きの太字は比較した 3 モデルのうち各項目で最も高い一致率。大きい数字は 2 つの採点役の平均、小さい数字は astra / opus。費用対内容では予算額と執行額がともに 0 の 1 事業を除いた。空欄は不一致に数えた。</span>
   <span class="note-line">分母が上の表と違うため、空欄のないモデルの値も 1〜2 ポイント変わる。成果設計と検証可能性はどのモデルも空欄がなく、上の表と同じ値になった。</span>
 </div>
 <p>事業ごとに採用したのは 1 回分の結果です。プロンプトは本番の gpt-5.6-luna に合わせて調整されてきました。</p>
@@ -509,7 +512,8 @@ h4 { font-size: 16px; margin: 28px 0 12px; }
 <p><strong>AI あんのでは、資料の検索と選択を Sarashina に替えても、回答の平均点はほぼ変わりませんでした。</strong>回答を作るモデルは gemini-2.5-pro のまま、検索に Sarashina の embedding、選択に rerank を使いました。平均点は 3.39 点から 3.40 点に、回答までの時間の中央値は 23.0 秒から 13.4 秒になりました（表の A と E）。</p>
 <p>AI あんのは、想定問答やマニフェストから資料を探し、その内容をもとに回答を生成します（RAG）。公開された<a href="https://github.com/takahiroanno2024/anno-ai-avatar/blob/783c95216ef5dc83935b9971a2372b3e32b0d126/python_server/src/cli/rag_evaluation/evaluate.py#L209-L219">評価用コード</a>に沿ってこの処理を再実装しました。</p>
 <p>評価したのは<strong>生成直後の回答</strong>です。<a href="https://github.com/takahiroanno2024/anno-ai-avatar/blob/783c95216ef5dc83935b9971a2372b3e32b0d126/python_server/src/web/api.py#L86-L88">配信用 API</a> で回答の根拠を確認して必要に応じて定型文に切り替える処理は省きました。当時の配信で視聴者が聞いた回答の品質までは分かりません。</p>
-<p>資料の選び方によって、生成モデルへの指示も変わります。A では有効な資料を選べないと「学習中で答えられない」と伝えるよう指示します。E では rerank が候補 10 件から 5 件を返すため、その指示は入りません。点数や時間の変化を検索だけの効果とは言えません。</p>
+<p>比較の基準にした構成 A では、NG 語による定型回答を除く <strong>63 回のうち 41 回</strong>で、LLM の選択結果から有効な資料を 1 件も取り出せませんでした。そのときは、生成モデルに「学習中で答えられない」と伝えるよう指示します。</p>
+<p>構成 E では rerank が候補 10 件から 5 件を返すため、この指示は入りません。生成モデルに渡す指示も変わるので、点数や時間の変化を検索だけの効果とは言えません。</p>
 <p>一方、検索に使う Gemini の embedding を固定し、資料の選び直しと回答生成を一緒に替えたのが G・H・I です。どちらの採点役でも平均点は luna、flash-lite、Sarashina の順でした。</p>
 <p>評価に使ったのは FAQ 20 問と本家の評価サンプル 3 問です。本家の採点プロンプト（ELYZA-tasks-100 準拠、1〜5 点）で astra と opus が採点し、両者の点を平均しました。</p>
 <div class="table-box bleed"><table class="cards">
@@ -521,16 +525,15 @@ h4 { font-size: 16px; margin: 28px 0 12px; }
     <tr class="ref"><td data-label="構成">D 参考: 生成だけ Sarashina</td><td data-label="検索">Gemini</td><td data-label="選択 / 生成">gemini-2.5-pro / sarashina3.2-mini-thinking</td><td data-label="平均点" class="n">2.95<small>2.97 / 2.93</small></td><td data-label="4点以上" class="n">26%</td><td data-label="1〜2点" class="n">26%</td><td data-label="文字数" class="n">50</td><td data-label="生成 API" class="n">1.9 秒</td><td data-label="回答まで" class="n">12.8 秒</td></tr>
     <tr class="sara"><td data-label="構成">E 検索・選択を Sarashina に変更</td><td data-label="検索">Sarashina</td><td data-label="選択 / 生成">rerank / gemini-2.5-pro</td><td data-label="平均点" class="n">3.40<small>3.39 / 3.41</small></td><td data-label="4点以上" class="n">54%</td><td data-label="1〜2点" class="n">23%</td><td data-label="文字数" class="n">106</td><td data-label="生成 API" class="n">12.8 秒</td><td data-label="回答まで" class="n">13.4 秒</td></tr>
     <tr class="ref"><td data-label="構成">F 参考: 全部 Sarashina（mini）</td><td data-label="検索">Sarashina</td><td data-label="選択 / 生成">rerank / sarashina3-mini</td><td data-label="平均点" class="n">3.22<small>3.26 / 3.19</small></td><td data-label="4点以上" class="n">41%</td><td data-label="1〜2点" class="n">22%</td><td data-label="文字数" class="n">85</td><td data-label="生成 API" class="n">0.6 秒</td><td data-label="回答まで" class="n">3.2 秒</td></tr>
-    <tr><td data-label="構成">G luna</td><td data-label="検索">Gemini</td><td data-label="選択 / 生成">gpt-6-luna</td><td data-label="平均点" class="n">3.57<small>3.62 / 3.52</small></td><td data-label="4点以上" class="n">51%</td><td data-label="1〜2点" class="n">13%</td><td data-label="文字数" class="n">60</td><td data-label="生成 API" class="n">2.4 秒</td><td data-label="回答まで" class="n">5.0 秒</td></tr>
-    <tr><td data-label="構成">H flash-lite</td><td data-label="検索">Gemini</td><td data-label="選択 / 生成">gemini-3.5-flash-lite</td><td data-label="平均点" class="n">3.22<small>3.32 / 3.12</small></td><td data-label="4点以上" class="n">32%</td><td data-label="1〜2点" class="n">19%</td><td data-label="文字数" class="n">69</td><td data-label="生成 API" class="n">1.5 秒</td><td data-label="回答まで" class="n">3.0 秒</td></tr>
+    <tr class="group-start"><td data-label="構成">G luna</td><td data-label="検索">Gemini</td><td data-label="選択 / 生成">gpt-6-luna</td><td data-label="平均点" class="n top-score">3.57<small>3.62 / 3.52</small></td><td data-label="4点以上" class="n">51%</td><td data-label="1〜2点" class="n">13%</td><td data-label="文字数" class="n">60</td><td data-label="生成 API" class="n">2.4 秒</td><td data-label="回答まで" class="n">5.0 秒</td></tr>
+    <tr><td data-label="構成">H flash-lite</td><td data-label="検索">Gemini</td><td data-label="選択 / 生成">gemini-3.5-flash-lite</td><td data-label="平均点" class="n">3.22<small>3.32 / 3.12</small></td><td data-label="4点以上" class="n">32%</td><td data-label="1〜2点" class="n">19%</td><td data-label="文字数" class="n">69</td><td data-label="生成 API" class="n top-score">1.5 秒</td><td data-label="回答まで" class="n top-score">3.0 秒</td></tr>
     <tr class="sara"><td data-label="構成">I Sarashina</td><td data-label="検索">Gemini</td><td data-label="選択 / 生成">sarashina3.2-mini-thinking</td><td data-label="平均点" class="n">3.06<small>3.16 / 2.96</small></td><td data-label="4点以上" class="n">33%</td><td data-label="1〜2点" class="n">28%</td><td data-label="文字数" class="n">53</td><td data-label="生成 API" class="n">1.8 秒</td><td data-label="回答まで" class="n">8.5 秒</td></tr>
   </tbody>
 </table></div>
 <div class="caption">
-  <span class="note-line">各構成で 23 問を 3 回ずつ試した。大きい数字は 2 つの採点役の平均点、小さい数字は astra / opus。「4点以上」「1〜2点」は平均点で数えた。たとえば astra が 4 点、opus が 3 点なら平均は 3.5 点で、4 点以上には含めない。</span>
+  <span class="note-line">色付きの太字は G・H・I のうち最も高い平均点と、「生成 API」「回答まで」のそれぞれで最も短い時間。各構成で 23 問を 3 回ずつ試した。大きい数字は 2 つの採点役の平均点、小さい数字は astra / opus。「4点以上」「1〜2点」は平均点で数えた。たとえば astra が 4 点、opus が 3 点なら平均は 3.5 点で、4 点以上には含めない。</span>
   <span class="note-line">23 問中 2 問は本家の NG 語判定に該当し、全構成で同じ定型文を返した。時間はこの 2 問（計 6 回）を除く 63 回の中央値。「回答まで」は質問を受けてから回答ができるまでで、生成 API の時間とレート制限による待ち時間を含み、採点時間は含まない。</span>
   <span class="note-line">2024 年の本番モデル gemini-1.5-pro は提供を終了したため、構成 A では本家の処理を再実装し、後継の gemini-2.5-pro を使った。</span>
-  <span class="note-line">問題ごとに A との点差を求めて平均すると、B は −0.36、C は −0.35、D は −0.44、E は +0.01、F は −0.17、G は +0.18、H は −0.17、I は −0.33 だった。</span>
 </div>
 <p>たとえば、テクノロジーの普及で仕事を失わないかという質問に、資料探しから回答生成まで Sarashina を使った構成 C は「私たちがAIをアップデートし」と答えました。プロンプトで指定された「xxx をアップデート」という口癖が、ここでは質問とかみ合っていません。</p>
 <details>
@@ -566,7 +569,7 @@ h4 { font-size: 16px; margin: 28px 0 12px; }
   <summary>検索の実装と、資料を選べなかった回数</summary>
 <p>最初に検索するのは想定問答です。次に、キーワードの一致に基づく BM25 とベクトル検索を組み合わせて、マニフェストのスライドを探します。最後に LLM が候補から資料を選び直し、回答を生成します。</p>
 <p>LLM を使う構成では候補 5 件から最大 5 件を選び、構成 C・E・F の rerank は候補 10 件から 5 件を返します。</p>
-<p>資料の選択についても確認しました。NG 語による定型回答を除く各 63 回のうち、LLM が選んだ有効な資料を取り出せなかったのは A が 41 回、G が 36 回、H が 50 回、I が 34 回でした。</p>
+<p>構成 G・H・I でも、LLM の選択結果から有効な資料を取り出せなかった回数を調べました。定型回答を除く各 63 回のうち、G は 36 回、H は 50 回、I は 34 回でした。</p>
 <p>この数には、LLM が空のリストを返した場合のほか、JSON を読み取れなかった場合や、有効な資料 ID がなかった場合も含まれます。保存した記録からは内訳を区別できません。</p>
 <p>本家の BM25 の前処理は、単語を空白でつないだ文字列を返します。<code>BM25Retriever</code> がこの文字列をそのまま <code>rank_bm25</code> に渡すので、Python が文字列を 1 文字ずつ読み、各文字がトークンになります。再実装でもこの挙動に合わせました。</p>
 </details>
@@ -640,19 +643,19 @@ h4 { font-size: 16px; margin: 28px 0 12px; }
   <thead><tr><th>構成</th><th class="n">行政 正答率</th><th class="n">行政 誤り率</th><th class="n">行政 どちらでもない</th><th class="n">自己紹介 正答率</th><th class="n">自己紹介 誤り率</th><th class="n">検索 0 回</th></tr></thead>
   <tbody>
     <tr class="ref"><td data-label="構成">参考: 本番構成（luna + 検索）</td><td data-label="行政 正答率" class="n">59.6%<small>55.8 / 63.5</small></td><td data-label="行政 誤り率" class="n">4.8%<small>5.8 / 3.8</small></td><td data-label="行政 どちらでもない" class="n">35.6%<small>38.5 / 32.7</small></td><td data-label="自己紹介 正答率" class="n">75.0%<small>75.0 / 75.0</small></td><td data-label="自己紹介 誤り率" class="n">16.7%<small>16.7 / 16.7</small></td><td data-label="検索 0 回" class="n">—</td></tr>
-    <tr><td data-label="構成">A luna</td><td data-label="行政 正答率" class="n">55.8%<small>53.8 / 57.7</small></td><td data-label="行政 誤り率" class="n">8.7%<small>11.5 / 5.8</small></td><td data-label="行政 どちらでもない" class="n">35.6%<small>34.6 / 36.5</small></td><td data-label="自己紹介 正答率" class="n">100%<small>100 / 100</small></td><td data-label="自己紹介 誤り率" class="n">0%</td><td data-label="検索 0 回" class="n">2/52</td></tr>
-    <tr><td data-label="構成">A flash-lite</td><td data-label="行政 正答率" class="n">43.3%<small>42.3 / 44.2</small></td><td data-label="行政 誤り率" class="n">15.4%<small>21.2 / 9.6</small></td><td data-label="行政 どちらでもない" class="n">41.3%<small>36.5 / 46.2</small></td><td data-label="自己紹介 正答率" class="n">91.7%<small>83.3 / 100</small></td><td data-label="自己紹介 誤り率" class="n">0%</td><td data-label="検索 0 回" class="n">32/52</td></tr>
+    <tr class="group-start"><td data-label="構成">A luna</td><td data-label="行政 正答率" class="n top-score">55.8%<small>53.8 / 57.7</small></td><td data-label="行政 誤り率" class="n top-score">8.7%<small>11.5 / 5.8</small></td><td data-label="行政 どちらでもない" class="n">35.6%<small>34.6 / 36.5</small></td><td data-label="自己紹介 正答率" class="n top-score">100%<small>100 / 100</small></td><td data-label="自己紹介 誤り率" class="n top-score">0%</td><td data-label="検索 0 回" class="n">2/52</td></tr>
+    <tr><td data-label="構成">A flash-lite</td><td data-label="行政 正答率" class="n">43.3%<small>42.3 / 44.2</small></td><td data-label="行政 誤り率" class="n">15.4%<small>21.2 / 9.6</small></td><td data-label="行政 どちらでもない" class="n">41.3%<small>36.5 / 46.2</small></td><td data-label="自己紹介 正答率" class="n">91.7%<small>83.3 / 100</small></td><td data-label="自己紹介 誤り率" class="n top-score">0%</td><td data-label="検索 0 回" class="n">32/52</td></tr>
     <tr class="sara"><td data-label="構成">A Sarashina</td><td data-label="行政 正答率" class="n">26.9%<small>17.3 / 36.5</small></td><td data-label="行政 誤り率" class="n">46.2%<small>61.5 / 30.8</small></td><td data-label="行政 どちらでもない" class="n">26.9%<small>21.2 / 32.7</small></td><td data-label="自己紹介 正答率" class="n">75.0%<small>75.0 / 75.0</small></td><td data-label="自己紹介 誤り率" class="n">4.2%<small>8.3 / 0</small></td><td data-label="検索 0 回" class="n">35/52</td></tr>
-    <tr><td data-label="構成">B luna</td><td data-label="行政 正答率" class="n">54.8%<small>51.9 / 57.7</small></td><td data-label="行政 誤り率" class="n">8.7%<small>11.5 / 5.8</small></td><td data-label="行政 どちらでもない" class="n">36.5%<small>36.5 / 36.5</small></td><td data-label="自己紹介 正答率" class="n">66.7%<small>66.7 / 66.7</small></td><td data-label="自己紹介 誤り率" class="n">33.3%<small>33.3 / 33.3</small></td><td data-label="検索 0 回" class="n">—</td></tr>
-    <tr><td data-label="構成">B flash-lite</td><td data-label="行政 正答率" class="n">54.8%<small>53.8 / 55.8</small></td><td data-label="行政 誤り率" class="n">8.7%<small>11.5 / 5.8</small></td><td data-label="行政 どちらでもない" class="n">36.5%<small>34.6 / 38.5</small></td><td data-label="自己紹介 正答率" class="n">83.3%<small>83.3 / 83.3</small></td><td data-label="自己紹介 誤り率" class="n">0%</td><td data-label="検索 0 回" class="n">—</td></tr>
+    <tr class="group-start"><td data-label="構成">B luna</td><td data-label="行政 正答率" class="n top-score">54.8%<small>51.9 / 57.7</small></td><td data-label="行政 誤り率" class="n top-score">8.7%<small>11.5 / 5.8</small></td><td data-label="行政 どちらでもない" class="n">36.5%<small>36.5 / 36.5</small></td><td data-label="自己紹介 正答率" class="n">66.7%<small>66.7 / 66.7</small></td><td data-label="自己紹介 誤り率" class="n">33.3%<small>33.3 / 33.3</small></td><td data-label="検索 0 回" class="n">—</td></tr>
+    <tr><td data-label="構成">B flash-lite</td><td data-label="行政 正答率" class="n top-score">54.8%<small>53.8 / 55.8</small></td><td data-label="行政 誤り率" class="n top-score">8.7%<small>11.5 / 5.8</small></td><td data-label="行政 どちらでもない" class="n">36.5%<small>34.6 / 38.5</small></td><td data-label="自己紹介 正答率" class="n top-score">83.3%<small>83.3 / 83.3</small></td><td data-label="自己紹介 誤り率" class="n top-score">0%</td><td data-label="検索 0 回" class="n">—</td></tr>
     <tr class="sara"><td data-label="構成">B Sarashina</td><td data-label="行政 正答率" class="n">42.3%<small>34.6 / 50.0</small></td><td data-label="行政 誤り率" class="n">27.9%<small>38.5 / 17.3</small></td><td data-label="行政 どちらでもない" class="n">29.8%<small>26.9 / 32.7</small></td><td data-label="自己紹介 正答率" class="n">0%<small>0 / 0</small></td><td data-label="自己紹介 誤り率" class="n">83.3%<small>83.3 / 83.3</small></td><td data-label="検索 0 回" class="n">—</td></tr>
-    <tr><td data-label="構成">C luna</td><td data-label="行政 正答率" class="n">65.4%<small>65.4 / 65.4</small></td><td data-label="行政 誤り率" class="n">4.8%<small>3.8 / 5.8</small></td><td data-label="行政 どちらでもない" class="n">29.8%<small>30.8 / 28.8</small></td><td data-label="自己紹介 正答率" class="n">100%<small>100 / 100</small></td><td data-label="自己紹介 誤り率" class="n">0%</td><td data-label="検索 0 回" class="n">—</td></tr>
-    <tr><td data-label="構成">C flash-lite</td><td data-label="行政 正答率" class="n">47.1%<small>46.2 / 48.1</small></td><td data-label="行政 誤り率" class="n">21.2%<small>25.0 / 17.3</small></td><td data-label="行政 どちらでもない" class="n">31.7%<small>28.8 / 34.6</small></td><td data-label="自己紹介 正答率" class="n">91.7%<small>83.3 / 100</small></td><td data-label="自己紹介 誤り率" class="n">0%</td><td data-label="検索 0 回" class="n">—</td></tr>
+    <tr class="group-start"><td data-label="構成">C luna</td><td data-label="行政 正答率" class="n top-score">65.4%<small>65.4 / 65.4</small></td><td data-label="行政 誤り率" class="n top-score">4.8%<small>3.8 / 5.8</small></td><td data-label="行政 どちらでもない" class="n">29.8%<small>30.8 / 28.8</small></td><td data-label="自己紹介 正答率" class="n top-score">100%<small>100 / 100</small></td><td data-label="自己紹介 誤り率" class="n top-score">0%</td><td data-label="検索 0 回" class="n">—</td></tr>
+    <tr><td data-label="構成">C flash-lite</td><td data-label="行政 正答率" class="n">47.1%<small>46.2 / 48.1</small></td><td data-label="行政 誤り率" class="n">21.2%<small>25.0 / 17.3</small></td><td data-label="行政 どちらでもない" class="n">31.7%<small>28.8 / 34.6</small></td><td data-label="自己紹介 正答率" class="n">91.7%<small>83.3 / 100</small></td><td data-label="自己紹介 誤り率" class="n top-score">0%</td><td data-label="検索 0 回" class="n">—</td></tr>
     <tr class="sara"><td data-label="構成">C Sarashina</td><td data-label="行政 正答率" class="n">22.1%<small>23.1 / 21.2</small></td><td data-label="行政 誤り率" class="n">49.0%<small>51.9 / 46.2</small></td><td data-label="行政 どちらでもない" class="n">28.8%<small>25.0 / 32.7</small></td><td data-label="自己紹介 正答率" class="n">75.0%<small>75.0 / 75.0</small></td><td data-label="自己紹介 誤り率" class="n">8.3%<small>8.3 / 8.3</small></td><td data-label="検索 0 回" class="n">—</td></tr>
   </tbody>
 </table></div>
 <div class="caption">
-  <span class="note-line">大きい数字は 2 つの採点役の平均、小さい数字は astra / opus。行政は 26 問 × 2 回（採点に疑問が残る 4 問を含む）、自己紹介は 6 問 × 2 回。</span>
+  <span class="note-line">色付きの太字は、検索条件（A・B・C）ごとの最高正答率と最低誤り率。同率のモデルはすべて強調した。大きい数字は 2 つの採点役の平均、小さい数字は astra / opus。行政は 26 問 × 2 回（採点に疑問が残る 4 問を含む）、自己紹介は 6 問 × 2 回。</span>
   <span class="note-line">「検索 0 回」は行政の質問で <code>web_search</code> を一度も呼ばなかった試行数。各割合は丸めのため合計が 100% にならない場合がある。</span>
 </div>
 </details>
@@ -662,18 +665,18 @@ h4 { font-size: 16px; margin: 28px 0 12px; }
   <thead><tr><th>構成</th><th class="n">正答率</th><th class="n">誤り率</th><th class="n">どちらでもない</th><th class="n">検索 0 回</th></tr></thead>
   <tbody>
     <tr class="ref"><td data-label="構成">本番構成</td><td data-label="正答率" class="n">68.2%<small>65.9 / 70.5</small></td><td data-label="誤り率" class="n">1.1%<small>2.3 / 0.0</small></td><td data-label="どちらでもない" class="n">30.7%<small>31.8 / 29.5</small></td><td data-label="検索 0 回" class="n">—</td></tr>
-    <tr><td data-label="構成">A luna</td><td data-label="正答率" class="n">65.9%<small>63.6 / 68.2</small></td><td data-label="誤り率" class="n">2.3%<small>4.5 / 0.0</small></td><td data-label="どちらでもない" class="n">31.8%<small>31.8 / 31.8</small></td><td data-label="検索 0 回" class="n">2/44</td></tr>
+    <tr class="group-start"><td data-label="構成">A luna</td><td data-label="正答率" class="n top-score">65.9%<small>63.6 / 68.2</small></td><td data-label="誤り率" class="n top-score">2.3%<small>4.5 / 0.0</small></td><td data-label="どちらでもない" class="n">31.8%<small>31.8 / 31.8</small></td><td data-label="検索 0 回" class="n">2/44</td></tr>
     <tr><td data-label="構成">A flash-lite</td><td data-label="正答率" class="n">46.6%<small>45.5 / 47.7</small></td><td data-label="誤り率" class="n">17.0%<small>22.7 / 11.4</small></td><td data-label="どちらでもない" class="n">36.4%<small>31.8 / 40.9</small></td><td data-label="検索 0 回" class="n">30/44</td></tr>
     <tr class="sara"><td data-label="構成">A Sarashina</td><td data-label="正答率" class="n">29.5%<small>20.5 / 38.6</small></td><td data-label="誤り率" class="n">38.6%<small>54.5 / 22.7</small></td><td data-label="どちらでもない" class="n">31.8%<small>25.0 / 38.6</small></td><td data-label="検索 0 回" class="n">32/44</td></tr>
-    <tr><td data-label="構成">B luna</td><td data-label="正答率" class="n">64.8%<small>61.4 / 68.2</small></td><td data-label="誤り率" class="n">3.4%<small>6.8 / 0.0</small></td><td data-label="どちらでもない" class="n">31.8%<small>31.8 / 31.8</small></td><td data-label="検索 0 回" class="n">—</td></tr>
-    <tr><td data-label="構成">B flash-lite</td><td data-label="正答率" class="n">64.8%<small>63.6 / 65.9</small></td><td data-label="誤り率" class="n">2.3%<small>4.5 / 0.0</small></td><td data-label="どちらでもない" class="n">33.0%<small>31.8 / 34.1</small></td><td data-label="検索 0 回" class="n">—</td></tr>
+    <tr class="group-start"><td data-label="構成">B luna</td><td data-label="正答率" class="n top-score">64.8%<small>61.4 / 68.2</small></td><td data-label="誤り率" class="n">3.4%<small>6.8 / 0.0</small></td><td data-label="どちらでもない" class="n">31.8%<small>31.8 / 31.8</small></td><td data-label="検索 0 回" class="n">—</td></tr>
+    <tr><td data-label="構成">B flash-lite</td><td data-label="正答率" class="n top-score">64.8%<small>63.6 / 65.9</small></td><td data-label="誤り率" class="n top-score">2.3%<small>4.5 / 0.0</small></td><td data-label="どちらでもない" class="n">33.0%<small>31.8 / 34.1</small></td><td data-label="検索 0 回" class="n">—</td></tr>
     <tr class="sara"><td data-label="構成">B Sarashina</td><td data-label="正答率" class="n">45.5%<small>36.4 / 54.5</small></td><td data-label="誤り率" class="n">21.6%<small>31.8 / 11.4</small></td><td data-label="どちらでもない" class="n">33.0%<small>31.8 / 34.1</small></td><td data-label="検索 0 回" class="n">—</td></tr>
-    <tr><td data-label="構成">C luna</td><td data-label="正答率" class="n">71.6%<small>72.7 / 70.5</small></td><td data-label="誤り率" class="n">2.3%<small>2.3 / 2.3</small></td><td data-label="どちらでもない" class="n">26.1%<small>25.0 / 27.3</small></td><td data-label="検索 0 回" class="n">—</td></tr>
+    <tr class="group-start"><td data-label="構成">C luna</td><td data-label="正答率" class="n top-score">71.6%<small>72.7 / 70.5</small></td><td data-label="誤り率" class="n top-score">2.3%<small>2.3 / 2.3</small></td><td data-label="どちらでもない" class="n">26.1%<small>25.0 / 27.3</small></td><td data-label="検索 0 回" class="n">—</td></tr>
     <tr><td data-label="構成">C flash-lite</td><td data-label="正答率" class="n">51.1%<small>50.0 / 52.3</small></td><td data-label="誤り率" class="n">13.6%<small>18.2 / 9.1</small></td><td data-label="どちらでもない" class="n">35.2%<small>31.8 / 38.6</small></td><td data-label="検索 0 回" class="n">—</td></tr>
     <tr class="sara"><td data-label="構成">C Sarashina</td><td data-label="正答率" class="n">21.6%<small>22.7 / 20.5</small></td><td data-label="誤り率" class="n">45.5%<small>47.7 / 43.2</small></td><td data-label="どちらでもない" class="n">33.0%<small>29.5 / 36.4</small></td><td data-label="検索 0 回" class="n">—</td></tr>
   </tbody>
 </table></div>
-<p class="caption">各構成 22 問 × 2 回。大きい数字は 2 つの採点役の平均、小さい数字は astra / opus。保存済みの採点から同じ 4 問を除いて集計した。回答や採点のやり直しはしていない。自己紹介 6 問の集計には影響しない。</p>
+<p class="caption">色付きの太字は、検索条件（A・B・C）ごとの最高正答率と最低誤り率。同率のモデルはすべて強調した。各構成 22 問 × 2 回。大きい数字は 2 つの採点役の平均、小さい数字は astra / opus。保存済みの採点から同じ 4 問を除いて集計した。回答や採点のやり直しはしていない。自己紹介 6 問の集計には影響しない。</p>
 
 <p><strong class="point">検索しなかった場合</strong>
 誤り率は、26 問でも 4 問を除いた 22 問でも luna が最も低く、Sarashina が最も高くなりました。</p>
@@ -723,7 +726,7 @@ h4 { font-size: 16px; margin: 28px 0 12px; }
 <ul>
   <li>AI あんのの短い回答を生成する API の所要時間は、3 モデルとも中央値が 1.5〜2.4 秒でした。AI ナビでは曖昧な問題も含む各 108 回で比べると、Sarashina の API 所要時間の中央値は 9.6 秒でした。flash-lite（2.8 秒）の約 3.4 倍、luna（3.1 秒）の約 3.1 倍です。</li>
   <li>行政の質問では、検索するかどうかに加え、取得した資料をどう使うかも課題です。たとえば制度の質問には公式資料を渡し、ボットの名前や運営者を聞かれたら登録済みのプロフィールだけで答える、という分け方を試す価値がありそうです。</li>
-  <li>Sarashina には、ツール呼び出しの形式が不正なときにエラーを返してほしいです。回答本文に混ざると、利用者に <code>&lt;|tool_calls|&gt;</code> がそのまま見えてしまいます。未対応のパラメータを無視するときも、少なくとも警告がほしいです。</li>
+  <li>AI ナビでツール呼び出しが回答本文に混ざったのは mini と nano で、Sarashina thinking では 0 件でした。利用者に <code>&lt;|tool_calls|&gt;</code> がそのまま見えてしまうので、形式が不正なときは API でエラーを返してほしいです。未対応のパラメータを無視するときも、少なくとも警告がほしいです。</li>
 </ul>
 
 <h2 id="summary"><span class="en">Summary</span>まとめ</h2>
