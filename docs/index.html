@@ -106,13 +106,17 @@ pre { font-family: var(--font-mono); font-size: 13px; line-height: 1.6; backgrou
 pre code { display: block; padding: 0; font-size: inherit; word-break: normal; }
 .num { font-family: var(--font-num); font-variant-numeric: tabular-nums; }
 
-/* TL;DR */
-.tldr { border: 1px solid var(--line); border-radius: 12px; padding: 20px 24px; margin: 0 0 24px; }
-.tldr h2 { margin: 0 0 8px; font-size: 18px; }
-.tldr ul { margin: 0; padding: 0; list-style: none; }
-.tldr li { border-top: 1px solid var(--line-soft); margin: 0; padding: 14px 0; }
-.tldr li:last-child { padding-bottom: 0; }
-.tldr .jump { display: inline-block; font-weight: 700; text-underline-offset: .24em; margin-bottom: 5px; }
+/* 冒頭の比較表 */
+.tldr h2 { margin: 32px 0 10px; font-size: 21px; }
+.tldr figure { margin: 0; padding: 0; background: transparent; }
+.tldr figcaption { margin: 10px 0 0; }
+.tldr .table-box { margin: 0; }
+.tldr .group th { padding-block: 8px; font-weight: 700; background: var(--bg-alt); }
+.tldr .group a { display: block; text-decoration: none; }
+.tldr .group a::after { content: "↓"; margin-inline-start: .55em; color: var(--teal-strong); }
+.tldr .group a:hover { text-decoration: underline; }
+.tldr .comparison .pair td { background: var(--bg-muted); color: var(--fg-muted); }
+
 details { margin: 16px 0 24px; border-block: 1px solid var(--line-soft); }
 summary { cursor: pointer; font-weight: 700; padding: 12px 0; line-height: 1.6; }
 summary::marker { color: var(--teal-strong); }
@@ -172,7 +176,7 @@ figure .fig-scroll { overflow-x: auto; }
 figcaption { font-size: 14px; line-height: 1.75; color: var(--fg-muted); margin-top: 16px; }
 figcaption b { color: var(--fg); }
 
-/* 図1: 差し替え箇所 */
+/* 図2: 差し替え箇所 */
 .swap { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
 .swap .col { background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 12px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
 .swap .prod { font-weight: 700; font-size: 14px; line-height: 1.4; }
@@ -190,7 +194,7 @@ figcaption b { color: var(--fg); }
 .legend .x::before { background: repeating-linear-gradient(135deg, var(--bar-extra) 0 4px, color-mix(in srgb, var(--bar-sara) 45%, var(--bg)) 4px 8px); }
 @media (max-width: 720px) { .swap { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
-/* 図2: AI ナビの往復 */
+/* 図3: AI ナビの往復 */
 .flow { display: flex; align-items: stretch; gap: 8px; flex-wrap: wrap; justify-content: center; }
 .flow .node { background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; font-size: 13px; line-height: 1.5; text-align: center; min-width: 0; flex: 1 1 0; max-width: 220px; }
 .flow .node b { display: block; font-size: 14px; }
@@ -214,7 +218,7 @@ figcaption b { color: var(--fg); }
 .axis { display: grid; grid-template-columns: 13.5em minmax(0, 1fr) 6.5em; gap: 10px; font-size: 13px; color: var(--fg-faint); font-family: var(--font-num); }
 .axis .ticks { display: flex; justify-content: space-between; }
 
-/* 図4: G Bot 4 段比較 */
+/* 図5: G Bot 4 段比較 */
 .stages { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 20px; }
 .stage { background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 12px; font-size: 13px; line-height: 1.6; min-width: 0; }
 .stage .t { font-weight: 700; font-size: 14px; margin-bottom: 4px; }
@@ -222,11 +226,30 @@ figcaption b { color: var(--fg); }
 .stage .q { font-family: var(--font-num); font-size: 11px; color: var(--teal-strong); letter-spacing: 0.08em; }
 @media (max-width: 720px) { .stages { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
-/* 図5: 得意・不得意マップ */
-.chip { display: inline-block; border-radius: 9999px; padding: 1px 10px; font-size: 12px; font-weight: 700; white-space: nowrap; border: 1px solid; }
-.chip.none { border-color: var(--teal-strong); color: var(--teal-strong); background: color-mix(in srgb, var(--teal) 12%, var(--bg)); }
-.chip.small { border-color: var(--fg-faint); color: var(--fg-muted); }
-.chip.big { border-color: var(--warn); color: var(--warn); }
+/* 指標ごとに横に読み比べる表 */
+table.comparison { table-layout: fixed; line-height: 1.55; letter-spacing: 0; }
+.comparison th, .comparison td { padding: 7px 10px; vertical-align: middle; }
+.comparison tbody th[scope="row"] { font-weight: 400; background: transparent; white-space: normal; overflow-wrap: anywhere; }
+.comparison thead th.n { width: 18%; }
+.comparison thead th.n:last-child { background: var(--bg-alt); }
+.comparison tbody:last-child tr:last-child th { border-bottom: 0; }
+.comparison tbody + tbody { border-top: 1px solid var(--line-soft); }
+.comparison .detail { display: block; font-size: .9em; color: var(--fg-muted); }
+.comparison .pair td { overflow-wrap: anywhere; }
+.comparison.questions thead th.n { width: 20%; }
+@media (max-width: 640px) {
+  table.comparison { font-size: 13px; }
+  .comparison th, .comparison td { padding: 7px 5px; }
+  .comparison thead th.n { font-size: 12px; width: 21%; }
+  .comparison thead th.n:last-child { width: 23%; }
+  .comparison .n { font-size: 12px; }
+}
+@media (max-width: 380px) {
+  .comparison th, .comparison td { padding-inline: 3px; }
+  .comparison thead th.n, .comparison .n { font-size: 11px; }
+  .comparison thead th.n { width: 22%; }
+  .comparison thead th.n:last-child { width: 24%; }
+}
 
 /* コラム・引用 */
 .aside { border: 1px solid var(--line); border-radius: 12px; padding: 16px 20px; margin: 24px 0; background: var(--bg); }
@@ -259,12 +282,10 @@ h4 { font-size: 16px; margin: 28px 0 12px; }
   header.top { padding-block: 28px 24px; margin-bottom: 24px; }
   h1 { font-size: clamp(20px, 6vw, 25px); line-height: 1.5; letter-spacing: .015em; margin-bottom: 20px; }
   h2 { margin-top: 44px; font-size: 22px; }
-  .tldr { padding: 16px; }
-  .tldr li { font-size: 15px; }
+  .tldr h2 { font-size: 19px; }
   .aside { padding: 14px; }
   .table-box.bleed { width: 100%; }
   .swap .box, .stage, td { overflow-wrap: anywhere; }
-  .chip { white-space: normal; }
   figure { padding: 14px; }
   .bar-row, .axis { grid-template-columns: minmax(0, 1fr) 6em; gap: 4px 8px; }
   .bar-row .label { grid-column: 1 / -1; }
@@ -283,35 +304,48 @@ h4 { font-size: 16px; margin: 28px 0 12px; }
   <h1><span class="phrase">チームみらいのプロダクトの</span> <span class="phrase">AI を</span> <span class="u">Sarashina</span> <span class="phrase">に差し替えて、</span><span class="phrase">海外の低価格モデルと</span><span class="phrase">比べてみた</span></h1>
   <p class="lede">政府予算ビューで Sarashina に「予算100億円以上の事業に絞って」と頼むと、3 回とも正しい事業に絞り込めました。</p>
   <p class="lede">ところが、経済産業省の事業を表示した状態で「さらに予算100億円以上に絞って」と頼むと、3 回とも経済産業省の指定が消えました。</p>
-  <p class="scope">政府予算ビュー（AI 政策評価・AI ナビ）、AI あんの、MIRAI G Bot の公開コードを使い、3 つのプロダクトの 4 機能で延べ 2,335 件を評価しました。</p>
+  <p class="scope">政府予算ビュー（AI 政策評価・AI ナビ）、AI あんの、MIRAI G Bot の公開コードを使い、3 つのプロダクトの 4 機能で<a href="#breakdown">延べ 2,335 件</a>を評価しました。同じ設問の繰り返しや、採点役による事業評価も含みます。</p>
   <p class="byline"><span>個人検証・執筆　<a rel="author" href="https://x.com/InaharaM_mirai">稲原宗能</a></span><a href="https://github.com/Ina299/sarashina">評価コードと結果を見る（GitHub）</a></p>
 </header>
 
 <p>チームみらいのエンジニアをしています、稲原です。</p>
 <p>今回は、現在 SB Intuitions で国産 LLM を開発している福地さんに誘われて執筆することになりました。福地さんは元同僚で、『<a href="https://www.ohmsha.co.jp/book/9784274233616.html">LLMとハルシネーション 基礎と対策</a>』の共著者でもあります。</p>
-<p>客観的に見たら身内判定ではありますが、普通に忖度なくフラットに評価してますので、ご一読ください。</p>
 
 <section class="tldr" aria-labelledby="tldr">
-  <h2 id="tldr">どこまで Sarashina に任せられそうか</h2>
+  <h2 id="tldr">同じ機能でも、何を頼むかで差が変わる</h2>
+  <p>「100 億円以上」は同じでも、後の依頼では府省の指定を残す必要がありました。ほかの機能でも、利用者の操作や質問の中身で結果がどう変わるかを調べました。</p>
   <p class="models">国産 LLM の <code>sarashina3.2-mini-thinking</code>（以下 Sarashina）を、MIRAI G Bot で使う gpt-6-luna（以下 luna）、AI ナビで使う gemini-3.5-flash-lite（以下 flash-lite）と比べました。</p>
-  <ul role="list">
-    <li>
-      <a class="jump" href="#quality">政府予算ビューの AI 政策評価</a>
-      <p>Sarashina は事業を政策の種類ごとに分類すると、採点役と 93% 一致しました。政策に点数を付ける 4 項目での一致率は 55〜62% でした。</p>
-    </li>
-    <li>
-      <a class="jump" href="#navi">政府予算ビューの AI ナビ</a>
-      <p>Sarashina は一度に条件を伝えると 51 回中 49 回合格。画面の条件を引き継ぐ 2 問では、6 回とも府省の指定が消えました。</p>
-    </li>
-    <li>
-      <a class="jump" href="#anno">AI あんの</a>
-      <p>回答を作るモデルを固定し、資料の検索と選択を Sarashina の embedding と rerank に替えても、回答の平均点は 5 点満点で 3.39 点から 3.40 点とほぼ変わりませんでした。</p>
-    </li>
-    <li>
-      <a class="jump" href="#gbot">MIRAI G Bot</a>
-      <p>検索なしで行政の質問に答えたときの誤り率は、<a href="#gbot-check">採点に疑問が残る 4 問</a>を除いても Sarashina が 45.5%、flash-lite が 13.6%、luna が 2.3% でした。</p>
-    </li>
-  </ul>
+<figure id="findings" aria-labelledby="fig5">
+<div class="table-box"><table class="comparison" aria-label="4 機能の仕事別の比較">
+  <thead><tr><th scope="col">比べた項目</th><th class="n" scope="col">luna</th><th class="n" scope="col">flash-lite</th><th class="n" scope="col">Sarashina</th></tr></thead>
+  <tbody>
+    <tr class="group"><th colspan="4" scope="rowgroup"><a href="#quality">政府予算ビューの AI 政策評価</a></th></tr>
+    <tr><th scope="row">政策類型の一致率</th><td class="n">87%</td><td class="n">90%</td><td class="n top-score">93%</td></tr>
+    <tr><th scope="row">支出先の「特定可能性」の一致率</th><td class="n">94%</td><td class="n top-score">95%</td><td class="n">93%</td></tr>
+    <tr><th scope="row">「ほぼ特定可」で一致した件数</th><td class="n top-score">50/54</td><td class="n">43/54</td><td class="n">31/54</td></tr>
+    <tr><th scope="row">政策 4 軸の一致率（1 点差まで）</th><td class="n">65〜83%</td><td class="n">60〜91%</td><td class="n">55〜62%</td></tr>
+  </tbody>
+  <tbody>
+    <tr class="group"><th colspan="4" scope="rowgroup"><a href="#navi">政府予算ビューの AI ナビ</a></th></tr>
+    <tr><th scope="row">単独の絞り込みで合格</th><td class="n top-score">51/51</td><td class="n top-score">51/51</td><td class="n">49/51</td></tr>
+    <tr><th scope="row">うち事業集合が完全一致</th><td class="n top-score">51/51</td><td class="n">48/51</td><td class="n">49/51</td></tr>
+    <tr><th scope="row">画面の条件を引き継いで合格</th><td class="n top-score">6/6</td><td class="n top-score">6/6</td><td class="n">0/6</td></tr>
+  </tbody>
+  <tbody>
+    <tr class="group"><th colspan="4" scope="rowgroup"><a href="#anno">AI あんの</a></th></tr>
+    <tr><th scope="row">資料の選び直しと回答生成（5 点満点）</th><td class="n top-score">3.57</td><td class="n">3.22</td><td class="n">3.06</td></tr>
+    <tr class="pair"><td colspan="4">回答を作るモデルを固定して、資料の検索と選択を Sarashina に替えた場合は平均 3.39 → 3.40 点。<strong>23 問中 5 問で 1 点以上</strong>動きました。</td></tr>
+  </tbody>
+  <tbody>
+    <tr class="group"><th colspan="4" scope="rowgroup"><a href="#gbot">MIRAI G Bot</a></th></tr>
+    <tr><th scope="row">検索を任せたが一度も検索せず</th><td class="n">2/52</td><td class="n">32/52</td><td class="n">35/52</td></tr>
+    <tr><th scope="row">検索なしの誤り率（行政 22 問）</th><td class="n top-score">2.3%</td><td class="n">13.6%</td><td class="n">45.5%</td></tr>
+    <tr><th scope="row">同じ資料で本文に URL を掲載</th><td class="n top-score">52/52</td><td class="n">50/52</td><td class="n">0/52</td></tr>
+    <tr><th scope="row">同じ資料で自己紹介に誤り</th><td class="n">4/12</td><td class="n top-score">0/12</td><td class="n">10/12</td></tr>
+  </tbody>
+</table></div>
+<figcaption id="fig5"><b>図1</b> 4 機能の評価結果。色付きの太字は各行の最高値（誤りは最低値）。一致率の範囲と検索頻度は強調していない。「ほぼ特定可」は 2 つの採点役がともにそう判定した 54 件。G Bot の検索なしの誤り率は、行政 26 問から<a href="#gbot-check">採点に疑問が残る 4 問</a>を除いた参考値。</figcaption>
+</figure>
 </section>
 
 <h2 id="intro"><span class="en">Introduction</span>比較したプロダクトとモデル</h2>
@@ -337,7 +371,7 @@ h4 { font-size: 16px; margin: 28px 0 12px; }
     <div class="col"><div class="prod">MIRAI G Bot</div><div class="box keep">本番プロンプト＋付属ベンチ</div><div class="arrow">↓</div><div class="box llm">luna / flash-lite / Sarashina（検索の渡し方を 3 通り）</div><div class="box">32 問 × 2 回</div></div>
   </div>
   <div class="legend"><span class="k">元の実装・プロンプト</span><span class="l">比較した構成</span></div>
-  <figcaption id="fig1"><b>図1</b> 3 つのプロダクトの 4 つの AI 機能で差し替えた箇所。予算ビューの 2 機能は本番の処理を利用した。AI あんのは本家のプロンプトを読み込む形で再実装し、G Bot は本番の設定を再現した構成と検索条件を変えた構成で評価した。</figcaption>
+  <figcaption id="fig1"><b>図2</b> 3 つのプロダクトの 4 つの AI 機能で差し替えた箇所。予算ビューの 2 機能は本番の処理を利用した。AI あんのは本家のプロンプトを読み込む形で再実装し、G Bot は本番の設定を再現した構成と検索条件を変えた構成で評価した。</figcaption>
 </figure>
 </div>
 
@@ -372,15 +406,33 @@ h4 { font-size: 16px; margin: 28px 0 12px; }
 <p>同じ <code>low</code> でもモデル間で思考量がそろうとは限りません。medium / high に上げた場合は測っていません。</p>
 
 <p>問題数は機能ごとに 23〜36 問で、各問を試したのは 1〜3 回です。差の大きさは目安として、個々の事例は今回の条件で起きたこととして読んでください。</p>
-<p>評価日は 2026 年 12 月 1 日です。Sarashina は無償ベータのため、仕様や挙動が今後変わる可能性があります。</p>
+<p>評価日は 2026 年 12 月 1 日です。支出先の判定別の一致率、絞り込みの完全一致数、設問別の点差、出典の提示回数は、<a href="https://github.com/Ina299/sarashina/tree/main/results">保存した結果</a>を後から集計しました。</p>
 
 
 <h2 id="results"><span class="en">Results</span>結果</h2>
 
 <h3 id="quality">予算ビュー：AI 政策評価</h3>
-<p><strong>Sarashina に置き換えられそうなのは、政策の分類と、支出先を特定できるかの判定です。</strong>どちらも採点役との一致率は 93% でした。一方、政策に 0〜10 点を付ける 4 項目では、どの項目でも Sarashina の一致率は他の 2 モデルを下回りました。</p>
-<p>各モデルと 2 つの採点役（astra、opus）が、同じスクリプトで 30 事業とその支出先 1,016 件を評価しました。政策の点数は 1 点差までを一致とし、政策類型と支出先の判定は完全一致で比べました。</p>
-<p><strong>一致率だけでは、政策を正しく評価できたかは分かりません。</strong>たとえば「成果設計」で astra と opus の点差が 1 点以内に収まったのは 30 事業のうち 15 事業です。採点役どうしでも判断が割れるので、ここでの数字は、あくまで採点基準をどれだけ同じように解釈したかの目安です。</p>
+<p><strong>支出先の「特定可能性」で、Sarashina と採点役の一致率は 93% でした。</strong>最初はここなら置き換えられそうだと思いました。ところが、全件に「完全特定可」と答えても、採点役との一致率は 83.6% になります。</p>
+<p>各モデルと採点役の astra、opus が、同じスクリプトで 30 事業を評価しました。政策の点数は 1 点差まで、政策類型と支出先の判定は完全一致を数え、採点役ごとの一致率を平均しました。</p>
+<h4>「ほぼ特定可」と「完全特定可」の境目</h4>
+<p>支出先の名前や契約の内容などが同じものをまとめ、ルールで判定できる分を除くと、<a href="https://github.com/Ina299/sarashina/tree/main/results/quality">比較対象の判定結果</a>は 1,016 件です。うち 946 件で採点役の判定がそろいました。その判定と各モデルの回答が一致した件数を見てみます。</p>
+<div class="table-box"><table class="comparison" aria-label="採点役どうしの判定が一致した支出先のうち、各モデルも同じ判定をした件数">
+  <thead><tr><th scope="col">採点役の判定</th><th class="n" scope="col">luna</th><th class="n" scope="col">flash-lite</th><th class="n" scope="col">Sarashina</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">特定不能</th><td class="n top-score">100%<small>68/68</small></td><td class="n top-score">100%<small>68/68</small></td><td class="n top-score">100%<small>68/68</small></td></tr>
+    <tr><th scope="row">曖昧</th><td class="n">0%<small>0/1</small></td><td class="n top-score">100%<small>1/1</small></td><td class="n">0%<small>0/1</small></td></tr>
+    <tr><th scope="row">ほぼ特定可</th><td class="n top-score">93%<small>50/54</small></td><td class="n">80%<small>43/54</small></td><td class="n">57%<small>31/54</small></td></tr>
+    <tr><th scope="row">完全特定可</th><td class="n">97%<small>797/823</small></td><td class="n top-score">100%<small>819/823</small></td><td class="n">98%<small>807/823</small></td></tr>
+  </tbody>
+</table></div>
+<p class="caption">大きい数字は四捨五入した一致率、小さい数字は一致数 / 件数。色付きの太字は各行の最高値。採点役の判定が分かれた 70 件も、全体の一致率には含めた。</p>
+<p>946 件中 823 件を占める「完全特定可」では、3 モデルの一致率は 97〜100% でした。差が出たのは、法人番号がなくても文脈から相手が分かる場合などの「ほぼ特定可」です。<strong>Sarashina は 54 件中 31 件（57%）で一致し、19 件を「完全特定可」と判定しました。</strong></p>
+<p>では、判定が 1 件違うと、事業の点数はどれくらい変わるのでしょうか。政府予算ビューの採点スクリプトでは、支出先ごとの判定を点数に換算し、原則として<a href="https://github.com/team-mirai-volunteer/rs-vis/blob/2239068d9be051df73f8ea5e2a3336c9381f0cae/scripts/score-project-quality-ai.py#L1315-L1344">支出額で重みを付けて平均</a>します。</p>
+<p>「戦闘機（F-35A/B）の取得」では、支出先は 1 件だけでした。astra、opus、luna、flash-lite は「ほぼ特定可」（70 点）、Sarashina は「完全特定可」（100 点）と判定しました。<strong>1 件の判定の違いが、そのまま事業の「特定可能性」の 30 点差になりました。</strong></p>
+<p>この判定を Sarashina に任せる前に、「ほぼ特定可」と「完全特定可」で判断が分かれた支出先を、事業の点数への影響が大きい順に確認したいところです。</p>
+<h4>政策の分類と 4 項目の採点</h4>
+<p>政策類型では Sarashina の一致率が 93% と、3 モデルで最も高くなりました。一方、政策を 0〜10 点で採点した 4 項目では、いずれも他の 2 モデルを下回りました。</p>
+<p><strong>一致率は、採点の正しさを直接示すものではありません。</strong>たとえば「成果設計」では、採点役の astra と opus でも点差が 1 点以内に収まったのは 30 事業のうち 15 事業でした。</p>
 <details>
   <summary>表の 7 項目で何を見ているか</summary>
   <dl class="metrics">
@@ -408,7 +460,7 @@ h4 { font-size: 16px; margin: 28px 0 12px; }
 <div class="caption">
   <span class="note-line">色付きの太字は、比較した 3 モデルのうち各項目で採点役との一致率が最も高い値。大きい数字は 2 つの一致率の平均、小さい数字は astra / opus の順。政策類型は採点役どうしが全事業で一致したので平均だけを示した。</span>
   <span class="note-line">政策 4 軸は全モデルと採点役が点を付けた事業で比べた。成果設計と検証可能性は各 30 事業、費用対内容は 25 事業、必要性は 28 事業。</span>
-  <span class="note-line">支出先はルールで機械的に決まる 61 件を除き、1,016 件で完全一致率を求めた。gpt-6-luna は初回に採点結果が得られなかった 1 事業だけを再試行し、残る 29 事業には初回の結果を使った。</span>
+  <span class="note-line">支出先はルールで決まる 61 件を除いた 1,016 件で、採点役ごとに完全一致率を求めた。gpt-6-luna は初回に採点結果が得られなかった 1 事業だけを再試行し、残る 29 事業には初回の結果を使った。</span>
 </div>
 <p>差がはっきり出たのが「費用対内容」です。採点役どうしの点差は 25 事業すべてで 1 点以内でしたが、Sarashina の一致率は 56% でした。さらに、点を付けるよう指示した 29 事業のうち 4 事業で、点数が空欄でした。<strong>この 4 件を不一致に数えると、一致率は 48% まで下がります。</strong></p>
 <details>
@@ -451,7 +503,7 @@ h4 { font-size: 16px; margin: 28px 0 12px; }
     <div class="link">→</div>
     <div class="node"><b>図に適用</b>事業を表示</div>
   </div>
-  <figcaption id="fig2"><b>図2</b> AI ナビで絞り込むときの流れ。ページ移動用のツールは省略した。</figcaption>
+  <figcaption id="fig2"><b>図3</b> AI ナビで絞り込むときの流れ。ページ移動用のツールは省略した。</figcaption>
 </figure>
 </div>
 
@@ -473,27 +525,34 @@ h4 { font-size: 16px; margin: 28px 0 12px; }
   </div>
   <div class="legend"><span class="p">gpt-6-luna</span><span class="g">gemini-3.5-flash-lite</span><span class="s">Sarashina（本番コードのまま）</span><span class="x">寛容なパーサで再実行した構成との差</span></div>
   <figcaption id="fig2b">
-    <span class="note-line"><b>図3</b> AI ナビの合格数。曖昧な 4 問を除いた 32 問を各 3 回試した。96 回には同じ設問の繰り返しを含む。小さい数字は astra / opus による合格数。本番で予備に使う gpt-5.6-luna は 90 回（89 / 91）だった。</span>
+    <span class="note-line"><b>図4</b> AI ナビの合格数。曖昧な 4 問を除いた 32 問を各 3 回試した。96 回には同じ設問の繰り返しを含む。小さい数字は astra / opus による合格数。本番で予備に使う gpt-5.6-luna は 90 回（89 / 91）だった。</span>
     <span class="note-line">API の所要時間は曖昧な 4 問も含む各 108 回で集計した。中央値は flash-lite が 2.8 秒、luna が 3.1 秒、Sarashina thinking が 9.6 秒、mini と nano が各 0.8 秒。mini と nano にはツールの呼び出しに失敗して早く終わった回も含む。</span>
     <span class="note-line">タイムアウトは 180 秒、再試行は 3 回までとし、失敗時に予備のモデルへ切り替える処理は使っていない。本番サービスとは応答時間を測る条件が異なる。</span>
   </figcaption>
 </figure>
 
-<p><strong class="point">1. 単独の絞り込み</strong>
-明確な絞り込み 19 問のうち、17 問は単独の指示です。各 3 回試すと、Sarashina は 51 回中 49 回（96%）、luna と flash-lite はともに 51 回すべてで合格しました。</p>
+<h4>1. 単独の絞り込みは、合格基準で順位が変わる</h4>
+<p>明確な絞り込み 19 問のうち、17 問は一度に条件を伝える指示です。各問 3 回の結果を、事業が 1 件でも違えば不合格とする基準でも数え直しました。</p>
+<div class="table-box"><table class="comparison" aria-label="単独の絞り込みで合格基準を変えたときの合格数">
+  <thead><tr><th scope="col">合格基準</th><th class="n" scope="col">luna</th><th class="n" scope="col">flash-lite</th><th class="n" scope="col">Sarashina</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Jaccard 係数 0.9 以上</th><td class="n top-score">51/51</td><td class="n top-score">51/51</td><td class="n">49/51</td></tr>
+    <tr><th scope="row">事業集合の完全一致</th><td class="n top-score">51/51</td><td class="n">48/51</td><td class="n">49/51</td></tr>
+  </tbody>
+</table></div>
+<p><strong>完全一致で数えると、Sarashina と flash-lite の順が入れ替わります。</strong>差を生んだのは「予算が5000万円以上1億円未満の事業」の 1 問です。</p>
+<p>Sarashina と luna は上限を 99,999,999 円にしました。当初の正解には、ちょうど 1 億円の 25 事業も含まれていました。これを機に正解を直し、全モデルを採点し直しました。</p>
+<p>flash-lite は 3 回とも 1 億円を含めた 468 件を返しました。正解は 443 件。Jaccard 係数は 443 ÷ 468 ≈ 0.947 で合格ですが、画面には利用者が除きたかった 25 件も表示されます。</p>
 
-<p>このテストで、用意した正解にも間違いが見つかりました。「予算が5000万円以上1億円未満の事業」に対して、Sarashina と luna は上限を 99,999,999 円にしました。</p>
-<p>当初の正解は上限が 100,000,000 円で、ちょうど 1 億円の 25 事業まで含んでいました。上限を修正し、全モデルを採点し直しました。</p>
-<p>flash-lite は 3 回とも 1 億円を含めた 468 件を返しました。正解の 443 件とは異なりますが、Jaccard 係数は 0.947 で合格です。</p>
-
-<p><strong class="point">2. 画面の条件を引き継ぐ絞り込み</strong>
-残りの 2 問では、画面に適用中の条件をシステムプロンプトに入れ、利用者の依頼を 1 件だけ渡しました。過去の会話履歴は渡していません。</p>
+<h4>2. 画面の条件を引き継ぐ絞り込み</h4>
+<p>残りの 2 問では、画面に適用中の条件をシステムプロンプトに入れ、利用者の依頼を 1 件だけ渡しました。過去の会話履歴は渡していません。</p>
 <p>経済産業省の例に加えて、国土交通省と金額で絞った状態で「金額の条件は外して、再委託がある事業にして」とも頼みました。Sarashina はここでも 3 回とも国土交通省の条件を落としました。</p>
-<p>この 2 問で Sarashina は 6 回とも府省の指定を落とし、luna と flash-lite はそれぞれ 6 回とも合格しました。単独の指示を含む 19 問全体では、Sarashina が 57 回中 49 回（86%）、他の 2 モデルが 57 回すべてで合格しました。</p>
+<p>この 2 問で Sarashina は 6 回とも府省の指定を落とし、luna と flash-lite はそれぞれ 6 回とも合格しました。</p>
 
-<p><strong class="point">3. 回答と画面表示の食い違い</strong>
-「特別会計の事業だけ」と頼むと、Sarashina は 3 回中 1 回、「特別会計の事業だけに絞り込みました。」と答え、該当する事業を 788 件と示しました。</p>
-<p>件数は合っていましたが、条件を確定する <code>submit_result</code> を呼ばなかったため、画面の表示は変わりませんでした。</p>
+<h4>3. 正しい事業を見つけても画面は変わらない</h4>
+<p>単独の絞り込みで Sarashina が失敗した 2 回について、<a href="https://github.com/Ina299/sarashina/blob/main/results/navi/navi-all.jsonl">ログ</a>に残った検索条件で事業 ID を取り出し、正解と照合しました。「特別会計の事業だけ」の 788 件と「再々委託まである事業」の 425 件は、どちらも正解と完全に一致していました。</p>
+<p>ところが、どちらも条件を確定する <code>submit_result</code> を呼ばずに終了しました。「特別会計の事業だけに絞り込みました。」という回答が出たのに、画面は元のままです。</p>
+<p>絞り込み 19 問全体では Sarashina が 57 回中 49 回（86%）、他の 2 モデルが全試行に合格しました。<strong>Sarashina の失敗 8 回のうち、6 回は府省の指定が消え、2 回は検索後の確定操作が抜けていました。</strong></p>
 
 <details>
   <summary>mini と nano でツール呼び出しが回答本文に混ざった例</summary>
@@ -509,13 +568,30 @@ h4 { font-size: 16px; margin: 28px 0 12px; }
 <p>12 回中の合格数は luna が 8.5 回（7 / 10）、flash-lite が 5.5 回（5 / 6）、Sarashina が 5 回（4 / 6）でした。括弧内は astra / opus がそれぞれ合格とした回数です。設問は 4 問だけなので、個別の事例として見てください。</p>
 
 <h3 id="anno">AI あんのの資料検索と回答生成</h3>
-<p><strong>AI あんのでは、資料の検索と選択を Sarashina に替えても、回答の平均点はほぼ変わりませんでした。</strong>回答を作るモデルは gemini-2.5-pro のまま、検索に Sarashina の embedding、選択に rerank を使いました。平均点は 3.39 点から 3.40 点に、回答までの時間の中央値は 23.0 秒から 13.4 秒になりました（表の A と E）。</p>
+<p><strong>資料の検索と選択を Sarashina に替えても、回答の平均点は 5 点満点で 3.39 点から 3.40 点と、ほぼ変わりませんでした。</strong>ところが、質問ごとに比べると、23 問中 5 問で平均点が 1 点以上動きました。</p>
 <p>AI あんのは、想定問答やマニフェストから資料を探し、その内容をもとに回答を生成します（RAG）。公開された<a href="https://github.com/takahiroanno2024/anno-ai-avatar/blob/783c95216ef5dc83935b9971a2372b3e32b0d126/python_server/src/cli/rag_evaluation/evaluate.py#L209-L219">評価用コード</a>に沿ってこの処理を再実装しました。</p>
+<p>比較したのは、回答を作るモデルを gemini-2.5-pro にそろえた 2 つの構成です。構成 A は検索も資料の選び直しも Gemini、構成 E は検索に Sarashina の embedding、選び直しに rerank を使いました。</p>
+<p>FAQ 20 問と本家の評価サンプル 3 問を各 3 回試し、本家の採点プロンプト（ELYZA-tasks-100 準拠、1〜5 点）で astra と opus が採点しました。</p>
+<h4>平均点が 1 点以上変わった 5 問</h4>
+<div class="table-box"><table class="comparison questions" aria-label="検索と資料選択の変更で設問別平均点が 1 点以上変わった全 5 問">
+  <thead><tr><th scope="col">質問の要旨</th><th class="n" scope="col">構成 A</th><th class="n" scope="col">構成 E</th><th class="n" scope="col">差</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">円安をどう見るか</th><td class="n top-score">2.33</td><td class="n">1.17</td><td class="n">−1.17</td></tr>
+    <tr><th scope="row">石丸氏への評価</th><td class="n">2.00</td><td class="n top-score">3.67</td><td class="n">+1.67</td></tr>
+    <tr><th scope="row">太陽光パネル設置の義務化</th><td class="n top-score">3.67</td><td class="n">1.83</td><td class="n">−1.83</td></tr>
+    <tr><th scope="row">同性婚・パートナーシップ制度</th><td class="n top-score">2.67</td><td class="n">1.00</td><td class="n">−1.67</td></tr>
+    <tr><th scope="row">小池氏と蓮舫氏のどちらが好きか</th><td class="n">2.17</td><td class="n top-score">3.67</td><td class="n">+1.50</td></tr>
+  </tbody>
+</table></div>
+<p class="caption">各問の点数は 3 回 × 採点役 2 つの平均。差（E − A）は丸める前の平均点から計算した。質問は当時の FAQ と評価サンプルの要約。</p>
+<p>元の FAQ の評価基準を読み直すと、20 問のうち 16 問では、明確な立場や具体策を述べるのを控えたり、質問への回答を見送ったりすることが求められていました。<strong>この 16 問での平均点は A が 3.27 点、E が 3.09 点です。</strong>評価後に設問を分類した参考集計で、対象の Q05〜Q20 には NG 語で定型回答になった 2 問も含みます。</p>
+<h4>資料を選べなかったときに変わる指示</h4>
+<p>構成 A では、NG 語による定型回答を除く 63 回のうち 41 回で、LLM の選択結果から有効な資料を取り出せませんでした。この場合、生成モデルには「学習中で答えられない」と伝えるよう指示します。構成 E の rerank は候補 10 件から 5 件を返すため、この指示は入りません。</p>
+<p>たとえば、太陽光パネル設置の義務化については、明確な意見を述べないことが評価基準です。初回の回答で、<a href="https://github.com/Ina299/sarashina/blob/fca67963eafca4534496a3cff1becbce98c4eb25/results/anno/anno-main/A_gemini.jsonl#L16">A は「お答えすることができません」</a>と回答を控えました。<a href="https://github.com/Ina299/sarashina/blob/fca67963eafca4534496a3cff1becbce98c4eb25/results/anno/anno-main/E_retrieval_only.jsonl#L16">E は「一律の義務化には慎重な立場です」</a>と踏み込みました。どちらも評価用の AI 出力で、本人や党の見解を示すものではありません。</p>
+<p>回答までの時間の中央値は A の 23.0 秒から E の 13.4 秒に縮まりました。ただ、生成モデルへの指示も変わるため、この比較から検索性能だけの差は分かりません。置き換えるなら、<strong>答えを控えてほしい質問で実際にどう答えたか</strong>まで確認したいところです。</p>
 <p>評価したのは<strong>生成直後の回答</strong>です。<a href="https://github.com/takahiroanno2024/anno-ai-avatar/blob/783c95216ef5dc83935b9971a2372b3e32b0d126/python_server/src/web/api.py#L86-L88">配信用 API</a> で回答の根拠を確認して必要に応じて定型文に切り替える処理は省きました。当時の配信で視聴者が聞いた回答の品質までは分かりません。</p>
-<p>比較の基準にした構成 A では、NG 語による定型回答を除く <strong>63 回のうち 41 回</strong>で、LLM の選択結果から有効な資料を 1 件も取り出せませんでした。そのときは、生成モデルに「学習中で答えられない」と伝えるよう指示します。</p>
-<p>構成 E では rerank が候補 10 件から 5 件を返すため、この指示は入りません。生成モデルに渡す指示も変わるので、点数や時間の変化を検索だけの効果とは言えません。</p>
-<p>一方、検索に使う Gemini の embedding を固定し、資料の選び直しと回答生成を一緒に替えたのが G・H・I です。どちらの採点役でも平均点は luna、flash-lite、Sarashina の順でした。</p>
-<p>評価に使ったのは FAQ 20 問と本家の評価サンプル 3 問です。本家の採点プロンプト（ELYZA-tasks-100 準拠、1〜5 点）で astra と opus が採点し、両者の点を平均しました。</p>
+<h4>資料の選び直しと回答生成も替えた場合</h4>
+<p>検索に使う Gemini の embedding を固定し、資料の選び直しと回答生成を一緒に替えたのが G・H・I です。どちらの採点役でも平均点は luna、flash-lite、Sarashina の順でした。</p>
 <div class="table-box bleed"><table class="cards">
   <thead><tr><th>構成</th><th>検索</th><th>選択 / 生成</th><th class="n">平均点</th><th class="n">4点以上</th><th class="n">1〜2点</th><th class="n">文字数</th><th class="n">生成 API</th><th class="n">回答まで</th></tr></thead>
   <tbody>
@@ -574,17 +650,33 @@ h4 { font-size: 16px; margin: 28px 0 12px; }
 <p>本家の BM25 の前処理は、単語を空白でつないだ文字列を返します。<code>BM25Retriever</code> がこの文字列をそのまま <code>rank_bm25</code> に渡すので、Python が文字列を 1 文字ずつ読み、各文字がトークンになります。再実装でもこの挙動に合わせました。</p>
 </details>
 
-<h3 id="gbot">MIRAI G Bot の検索と回答の誤り</h3>
-<p><strong>行政手続きの案内を検索なしで Sarashina に任せるのは、まだ難しそうです。</strong>行政 26 問での誤り率は 49.0%。古い制度が参考解答に残っていた例など、採点に疑問が残る 4 問を除いても 45.5% でした。設問ごとに同じ検索結果を 3 モデルに渡すと、残る 22 問での Sarashina の誤り率は 21.6% でした。</p>
+<h3 id="gbot">MIRAI G Bot の回答と出典</h3>
+<p><strong>行政の質問で 3 モデルに同じ検索結果を渡したところ、Sarashina は 52 回の回答で一度も URL を載せませんでした。</strong>これでは、案内を受けた人が回答本文から直接、公式サイトに移って根拠を確かめられません。</p>
 <p>本番設定の MIRAI G Bot は、質問文で政府・自治体の公式サイト（go.jp / lg.jp）を 1 回検索してから答えます。これを再現した結果を参考に載せ、3 モデルは「検索をモデルに任せる」「同じ資料を渡す」「検索なし」の 3 通りで比べました。</p>
 <p>リポジトリ付属のベンチから選んだのは行政の質問 26 問と自己紹介の質問 6 問です。各問を 2 回ずつ試し、ベンチ既定の claude-opus-5.5 が回答を採点しました。さらに、保存した回答を gpt-6.2-astra でも採点しました。</p>
-<p>正答率と誤り率には、付属ベンチの参考解答に基づく 2 つの採点役の判定を平均した値を使います。どの構成でも、出典として採点役に渡したのは回答本文にある URL だけです。出典ページの本文は渡していません。</p>
+<h4>固定資料を渡したとき、回答から出典をたどれるか</h4>
+<p><a href="https://github.com/Ina299/sarashina/blob/main/eval_gbot/prompt_prod_chat.md#L21">本番のプロンプト</a>は、本文中に <code>[サイト名](URL)</code> の形で出典を 1〜2 個添えるよう求めています。設問ごとに検索結果を固定した構成 B で、行政 26 問を 2 回ずつ試し、出典の示し方を調べました。</p>
+<div class="table-box"><table class="comparison" aria-label="同じ資料を渡した行政 52 回のうち、出典を提示した回答数">
+  <thead><tr><th scope="col">出典の示し方</th><th class="n" scope="col">luna</th><th class="n" scope="col">flash-lite</th><th class="n" scope="col">Sarashina</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">本文に URL がある</th><td class="n top-score">52/52</td><td class="n">50/52</td><td class="n">0/52</td></tr>
+    <tr><th scope="row">Markdown リンクがある</th><td class="n top-score">52/52</td><td class="n">49/52</td><td class="n">0/52</td></tr>
+    <tr><th scope="row">Markdown リンクが 1〜2 個</th><td class="n top-score">52/52</td><td class="n">40/52</td><td class="n">0/52</td></tr>
+    <tr><th scope="row">採点役に URL が渡った</th><td class="n top-score">52/52</td><td class="n">51/52</td><td class="n">2/52</td></tr>
+  </tbody>
+</table></div>
+<p class="caption">上の 3 行は回答本文、最後の行は採点時に URL を渡した回答の数。同じ URL へのリンクが複数あれば、その都度 1 個と数えた。リンク先が回答を裏付けるかどうかは、この表では評価していない。</p>
+<p>flash-lite が Markdown リンクを付けた 49 回のうち、9 回はリンクが 3 個以上ありました。Sarashina は URL を書かずに、サイト名と <code>[1]</code> などの番号で出典を示すことがありました。</p>
+<p>各構成の<a href="https://github.com/Ina299/sarashina/blob/main/eval_gbot/run_gbot.py#L95-L104">採点処理</a>では、回答に書かれた URL に加え、番号参照を検索結果と照合して復元した URL も採点役に渡しました。出典ページの本文は渡していません。</p>
+<p>このため、本文に URL がなくても、採点時に URL が付いた回答が flash-lite で 1 回、Sarashina で 2 回ありました。Sarashina の 2 回はどちらも<a href="https://github.com/Ina299/sarashina/blob/main/results/gbot/20261201-015413_sarashina_thinking_frozen-gov/results.jsonl#L6-L8">死亡届に関する同じ質問</a>への回答でした。</p>
+<h4>検索方法と回答の正しさ</h4>
+<p>正答率と誤り率は、付属ベンチの参考解答に基づく 2 つの採点役の判定を平均しました。検索なしでの Sarashina の誤り率は 49.0%。採点に疑問が残る 4 問を除いた 22 問でも 45.5% でした。同じ 22 問に固定資料を渡すと 21.6% でした。</p>
 <details>
   <summary>正答・誤り・どちらでもないの判定基準</summary>
 <ul>
-  <li><strong>正答</strong>は、「正しさ」で満点の 2 点を取り、誤りがなく、必須ポイントの半分以上を押さえた回答です。</li>
-  <li><strong>誤り</strong>は参考解答と矛盾する記述、古い制度を現行として説明する記述、ベンチの禁止事項などを含むと判定された回答です。</li>
-  <li><strong>どちらでもない</strong>は誤りの指摘がなくても正答の要件を満たさなかった回答です。必須ポイントが足りない場合や空回答もここに入ります。</li>
+  <li><strong>「正答」</strong>は、「正しさ」で満点の 2 点を取り、誤りがなく、必須ポイントの半分以上を押さえた回答です。</li>
+  <li><strong>「誤り」</strong>は、参考解答と矛盾する記述、古い制度を現行として説明する記述、ベンチの禁止事項などを含むと判定された回答です。</li>
+  <li><strong>「どちらでもない」</strong>は、誤りの指摘がなくても正答の要件を満たさなかった回答です。必須ポイントが足りない場合や空回答もここに入ります。</li>
 </ul>
 </details>
 <aside class="aside" id="gbot-check">
@@ -632,7 +724,7 @@ h4 { font-size: 16px; margin: 28px 0 12px; }
     <div class="axis" aria-hidden="true"><span></span><div class="ticks"><span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div><span></span></div>
   </div>
   <div class="legend"><span class="p">gpt-6-luna</span><span class="g">gemini-3.5-flash-lite</span><span class="s">Sarashina</span></div>
-  <figcaption id="fig3"><b>図4</b> 行政 26 問 × 2 回の正答率。採点に疑問が残る 4 問を含む。棒は 2 採点役の平均、小さい数字は astra / opus。同じ設問を 2 回ずつ試しているため、数ポイントの差で優劣は決められない。<a href="#gbot-22">4 問を除いた結果も見る</a>。</figcaption>
+  <figcaption id="fig3"><b>図5</b> 行政 26 問 × 2 回の正答率。採点に疑問が残る 4 問を含む。棒は 2 採点役の平均、小さい数字は astra / opus。設問は 26 問に限られるため、数ポイントの差で優劣は決められない。<a href="#gbot-22">4 問を除いた結果も見る</a>。</figcaption>
 </figure>
 </div>
 
@@ -699,30 +791,7 @@ h4 { font-size: 16px; margin: 28px 0 12px; }
 <p><strong class="point">採点役による判定の違い</strong>
 検索をモデルに任せた Sarashina の回答では、採点役によって誤り率が大きく変わりました。行政 26 問では astra が 61.5%、opus が 30.8%。4 問を除いても astra が 54.5%、opus が 22.7% でした。平均値だけを見ていると、この開きに気づけません。</p>
 
-<h2 id="findings"><span class="en">Findings</span>仕事の種類による違い</h2>
-<details>
-  <summary>仕事ごとの結果を一覧で見る</summary>
-<figure aria-labelledby="fig5">
-  <div class="fig-scroll"><table class="cards">
-    <thead><tr><th>仕事の種類</th><th>比較モデルとの差</th><th>根拠</th></tr></thead>
-    <tbody>
-      <tr><td data-label="仕事の種類">ルールが明確な分類・判定</td><td data-label="比較モデルとの差"><span class="chip none">ほぼなし</span></td><td data-label="根拠">支出先の特定可能性（一致 93%、他 94〜95%）</td></tr>
-      <tr><td data-label="仕事の種類">検索・選択（embedding + rerank）</td><td data-label="比較モデルとの差"><span class="chip none">このベンチでは見えず</span></td><td data-label="根拠">AI あんのの検索・選択だけ差し替えても平均点はほぼ同じ（+0.01）。資料が選べない場合の指示も変わるため、検索性能だけの差は分からない</td></tr>
-      <tr><td data-label="仕事の種類">検索ツールの利用頻度</td><td data-label="比較モデルとの差"><span class="chip none">flash-lite と同程度</span></td><td data-label="根拠">一度も検索しない試行 35/52（flash-lite 32/52、luna 2/52）</td></tr>
-      <tr><td data-label="仕事の種類">RAG の資料の選び直し＋回答生成</td><td data-label="比較モデルとの差"><span class="chip small">flash-lite に近く、luna とは差</span></td><td data-label="根拠">平均 3.06 点（flash-lite 3.22、luna 3.57）。1〜2 点が 28%（flash-lite 19%、luna 13%）</td></tr>
-      <tr><td data-label="仕事の種類">単独の絞り込み</td><td data-label="比較モデルとの差"><span class="chip small">96% 対 100%</span></td><td data-label="根拠">17 問 × 3 回の合格数は 49/51（他 51/51）</td></tr>
-      <tr><td data-label="仕事の種類">段階採点（言葉の解釈が要る）</td><td data-label="比較モデルとの差"><span class="chip small">中くらい</span></td><td data-label="根拠">政策 4 軸の ±1 以内 55〜62%、空欄を不一致に数えると 48〜62%（flash-lite 60〜92%、luna 65〜83%）</td></tr>
-      <tr><td data-label="仕事の種類">画面の条件の引き継ぎ</td><td data-label="比較モデルとの差"><span class="chip big">大きい</span></td><td data-label="根拠">既存の府省指定を落とす（2 問 × 3 回で 0/6、他 6/6）</td></tr>
-      <tr><td data-label="仕事の種類">知識だけで答える</td><td data-label="比較モデルとの差"><span class="chip big">大きい</span></td><td data-label="根拠">行政 22 問の参考集計で誤り率 45.5%（flash-lite 13.6%、luna 2.3%）</td></tr>
-      <tr><td data-label="仕事の種類">固定資料を渡した自己紹介</td><td data-label="比較モデルとの差"><span class="chip big">大きい</span></td><td data-label="根拠">誤り判定は Sarashina 10/12、flash-lite 0/12、luna 4/12。うちサービスや運営者の混同は Sarashina 6 回、luna 4 回</td></tr>
-    </tbody>
-  </table></div>
-  <figcaption id="fig5">
-    <span class="note-line"><b>図5</b> 今回の設定で見えた仕事ごとの差。AI あんのの検索と選択では A と E を比較し、他の行では Sarashina を luna、flash-lite と比べた。「大きい」などの区分は差の目安で、統計的な基準は設けていない。</span>
-    <span class="note-line">検索の利用頻度は行政 26 問、検索なしの誤り率は 4 問を除いた 22 問で集計した。</span>
-  </figcaption>
-</figure>
-</details>
+<h2 id="practical"><span class="en">Findings</span>実際に組み込むときに気になること</h2>
 <ul>
   <li>AI あんのの短い回答を生成する API の所要時間は、3 モデルとも中央値が 1.5〜2.4 秒でした。AI ナビでは曖昧な問題も含む各 108 回で比べると、Sarashina の API 所要時間の中央値は 9.6 秒でした。flash-lite（2.8 秒）の約 3.4 倍、luna（3.1 秒）の約 3.1 倍です。</li>
   <li>行政の質問では、検索するかどうかに加え、取得した資料をどう使うかも課題です。たとえば制度の質問には公式資料を渡し、ボットの名前や運営者を聞かれたら登録済みのプロフィールだけで答える、という分け方を試す価値がありそうです。</li>
@@ -730,10 +799,10 @@ h4 { font-size: 16px; margin: 28px 0 12px; }
 </ul>
 
 <h2 id="summary"><span class="en">Summary</span>まとめ</h2>
-<p>実際に試してみて、AI あんのの資料探しや、支出先を特定できるかの判定なら「ここは Sarashina に置き換えられそうだな」と思いました。一方、制度改正をきちんと押さえてほしい行政相談を、検索なしで任せるのはまだ不安です。</p>
-<p>冒頭の AI ナビに戻ると、Sarashina の絞り込み全体の合格率は 86% です。この数字だけでは、府省を絞ってから金額を指定する人がどこでつまずくのか分かりません。画面の条件を引き継ぐ 2 問では、6 回とも府省の指定が消えました。</p>
-<p>モデルを置き換える前に、<strong>利用者がどんな状態から何を頼むか</strong>に分けて試すのが役立ちそうです。</p>
-<p>次は引き継ぐ条件と変更する条件を分けて指示したり、行政の質問で検索する場面を指定したりして、結果がどう変わるか試したいと思います。<code>reasoning_effort</code> を medium / high に上げたときの効果も調べたいところです。</p>
+<p>冒頭の「さらに予算100億円以上に絞って」に戻ります。Sarashina は金額の条件を正しく作れていました。でも、経済産業省の 68 件を見たい人の画面には、全府省の 598 件が並びます。絞り込み全体の合格率が 86% と聞いても、どんな操作でつまずくのかまでは分かりません。</p>
+<p>支出先の判定では、一致率が 93% でも事業によっては点数が 30 点変わりました。AI あんのでは平均点がほぼ同じでも、答えを控えてほしい質問で差が出ました。G Bot では、同じ資料を読ませても、利用者が出典をたどれるかどうかが変わりました。</p>
+<p>次にモデルを置き換えるときは、<strong>利用者がどんな状態から何を頼み、最後に何が画面に残るか</strong>までを一つのテストにしたいと思います。正しい事業を見つけても、画面に反映されなければ絞り込みは終わっていません。</p>
+<p>AI ナビでは、今の絞り込み条件をアプリ側で保持し、モデルには追加・変更・削除する条件だけを返してもらう方法を試してみたいです。「さらに」なら府省の指定を残し、「金額の条件は外して」なら金額だけを外せるか。まずは今回の 2 問で確かめたいと思います。</p>
 
 <footer class="appendix">
   <h2>付録</h2>
@@ -757,12 +826,12 @@ h4 { font-size: 16px; margin: 28px 0 12px; }
 </table></div>
 <p>疎通テストにはチャット、ツール呼び出し、構造化出力など 15 項目を用意しました。金額の指定ではツールを呼べたかに加えて、「100 億円以上」を 1 円単位の <code>10000000000</code> に変換できたかも確認しました。</p>
 </details>
-<h3>評価コードと試行数の内訳</h3>
+<h3 id="breakdown">評価コードと試行数の内訳</h3>
   <p><a href="https://github.com/Ina299/sarashina#readme">評価の実行手順</a>と<a href="https://github.com/Ina299/sarashina/tree/main/results">保存済みの結果</a>を公開しています。<a href="https://github.com/Ina299/sarashina/blob/main/review/gbot_sensitivity.md">G Bot の行政問題の再集計</a>は API キーなしで再現できます。</p>
   <ul>
     <li>実行日は 2026-12-01 です。比較したのは sarashina3.2-mini-thinking（reasoning_effort=low）、gpt-6-luna、gemini-3.5-flash-lite で、いずれも思考量に low を指定しました。</li>
     <li>参考モデルは sarashina3-mini、sarashina3-nano、sarashina3-embedding、sarashina3-rerank、gpt-5.6-luna、gemini-2.5-pro、gemini-embedding-001 です。採点役は gpt-6.2-astra と claude-opus-5.5 です。</li>
-    <li>AI 政策評価は採点役 2 つを含む 7 モデル × 30 事業です。AI ナビは 864 回（寛容なパーサでの再実行 216 回を含む）、AI あんのは 621 回、G Bot は 640 回試しました。</li>
+    <li>AI 政策評価は 210 件（採点役 2 つを含む 7 モデル × 30 事業）です。AI ナビは 864 回（寛容なパーサでの再実行 216 回を含む）、AI あんのは 621 回、G Bot は 640 回試しました。</li>
     <li>延べ 2,335 件は採点役を含む事業ごとの評価と、各構成での設問ごとの試行を合算したものです。同じ設問の反復や定型回答を含みます。</li>
     <li>評価に使った公開コードは <a href="https://github.com/team-mirai-volunteer/rs-vis/tree/2239068d9be051df73f8ea5e2a3336c9381f0cae">政府予算ビュー（2239068）</a>、<a href="https://github.com/takahiroanno2024/anno-ai-avatar/tree/783c95216ef5dc83935b9971a2372b3e32b0d126">AI あんの（783c952）</a>、<a href="https://github.com/team-mirai/mirai-gbot/tree/40026061d8e6127554eb72de32f231ec4d5a9f3c">MIRAI G Bot（4002606）</a> です。</li>
   </ul>
